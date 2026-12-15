@@ -1,4 +1,7 @@
 {
- "endpoint": "",
- "preview_emails": ["an.nguyen@example.com", "binh.le@example.com"]
+ "endpoint": "https://script.google.com/macros/s/AKfycbxms-_1dAliPUzR8L49zRcsjpfdYM5Srmp8ibEcKw0FpqIgjg0AT0uQmVX7JOU_dOIW2A/exec",
+ "preview_emails": [
+  "an.nguyen@example.com",
+  "binh.le@example.com"
+ ]
 }

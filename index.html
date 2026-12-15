@@ -304,7 +304,7 @@ const KEY = 'sss.v1';
 /* When the site is published, ENDPOINT is the teacher's Apps Script web-app URL.
    It checks emails against the private Students tab and records progress.
    While it is empty, the preview build lets in only SAMPLE_EMAILS and the live build lets in no one. */
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxms-_1dAliPUzR8L49zRcsjpfdYM5Srmp8ibEcKw0FpqIgjg0AT0uQmVX7JOU_dOIW2A/exec';
 const SAMPLE_EMAILS = [];
 const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false }, store.get(KEY + '.settings', {}));
 if (S.student && !S.student.email) S.student = null;   // older name+class sign-ins
