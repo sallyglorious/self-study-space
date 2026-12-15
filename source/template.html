@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Study Space</title>
+<meta name="claude:search" content="Self-Study Space is a self-practice website for Global Success 10 students, Units 2 to 5. Students sign in with their name and a registered email, choose units, and review vocabulary and phrase flashcards with Vietnamese meanings, IPA and word families, or read short grammar notes. It looks like a blue and white study notebook with highlighter-yellow marks, like a Quizlet-style flashcard app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#141a33,#eef1ff);--blue:light-dark(#2340c9,#2a45d6);--blue-ink:light-dark(#2340c9,#9fb0ff);--hl:#ffe14d;--soft:light-dark(#eef1fc,#161e46);--line:light-dark(#d5dbf3,#2b3670);--muted:light-dark(#4a5482,#aeb7e0);--ok:light-dark(#127a4a,#5fd69b);--hlm:light-dark(#ffe14d,rgba(255,225,77,.32));--on-ok:light-dark(#fff,#0d1330);--warn:light-dark(#b4421d,#ff9b73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ipa{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-weight:400}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Lexend,sans-serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:26px;height:20px;border-radius:4px;background:var(--hl);position:relative;display:block;transform:rotate(-6deg)}
+.brand i::after{content:"";position:absolute;inset:4px -4px -4px 4px;border:2px solid #fff;border-radius:4px}
+.who{display:flex;align-items:center;gap:8px;font-size:15px}
+.who b{font-weight:600}
+.link{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#setup"><i></i>Self-Study Space</a>
+  <div class="who" id="who" hidden><span>Hi, <b id="whoName"></b></span><button class="link" id="changeName" type="button">Sign out</button></div>
+</div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:700}
+.hero h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+.hero p.lead{font-size:18px;max-width:34em;margin:16px 0 24px;color:#e3e8ff}
+form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:560px}
+.demo{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:#e3e8ff;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}
+.join label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#e3e8ff}
+.join input{min-height:48px;border-radius:10px;border:2px solid transparent;padding:0 14px;font-size:16px;background:#fff;color:#141a33}
+.join input:focus{border-color:var(--hl);outline:none}
+.join .go{grid-column:1/-1;justify-self:start}
+.err{grid-column:1/-1;color:var(--hl);font-size:14px;margin:0;min-height:1.2em}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.y{background:var(--hl);border-color:var(--hl);color:#141a33}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stack{position:relative;height:clamp(250px,32vw,330px);max-width:460px;width:100%;justify-self:center}
+.stack .c{position:absolute;inset:0 8% 8% 0;border-radius:18px;background:#fff;color:#141a33;box-shadow:0 18px 40px rgba(5,12,50,.35);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;justify-content:center}
+.stack .c:nth-child(1){transform:translate(14%,10%) rotate(7deg);background:#dfe5ff}
+.stack .c:nth-child(2){transform:translate(7%,5%) rotate(3deg);background:#f4f6ff}
+.stack .c:nth-child(3){transform:rotate(-3deg)}
+.stack .w{font-family:Lexend,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700}
+.stack .w span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 3px}
+.stack .p{color:#4a5482;margin-top:6px}
+.stack .m{margin-top:18px;padding-top:14px;border-top:2px dashed #d5dbf3;font-size:18px}
+.stack .t{position:absolute;top:16px;right:18px;font-size:13px;font-weight:600;color:#2340c9}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:220px;max-width:340px}form.join{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-start" class="hero" hidden><div class="wrap">
+  <div>
+    <h1>Your own space to <mark>practise</mark> English</h1>
+    <p class="lead">Global Success 10, Units 2–5. Type your name and the email your teacher registered for you. Your progress is saved so your teacher can follow it.</p>
+    <form class="join" id="joinForm" novalidate>
+      <label for="inName">Full name<input id="inName" name="name" autocomplete="name" placeholder="e.g. Nguyễn Minh Anh" maxlength="60"></label>
+      <label for="inEmail">Email<input id="inEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="e.g. minhanh@gmail.com" maxlength="120"></label>
+      <p class="err" id="joinErr" role="alert"></p>
+      <button class="btn y go" type="submit" id="joinBtn">Start studying</button>
+      <p class="demo" id="demoNote" hidden></p>
+    </form>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="c"></div><div class="c"></div>
+    <div class="c"><span class="t">Unit 2</span><div class="w"><span>sustainable</span></div><div class="p">(a) <span class="ipa">/səˈsteɪnəbəl/</span></div><div class="m">bền vững, lâu dài</div></div>
+  </div>
+</div></section>
+
+<style>
+.page{padding-block:clamp(24px,4vw,48px) 64px}
+.page h2{font-size:clamp(28px,4vw,40px)}
+.step{margin-top:32px}
+.step h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.step h3 .n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 14px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.unit{display:grid;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.unit b{font-family:Lexend,sans-serif;font-size:17px}
+.unit small{color:var(--muted);font-size:14px}
+.unit[aria-pressed=true]{border-color:var(--blue-ink);background:var(--soft);box-shadow:inset 6px 0 0 var(--blue-ink)}
+.unit.all{border-style:dashed}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mode{position:relative;text-align:left;padding:18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:grid;gap:6px;align-content:start;min-height:120px}
+.mode b{font-family:Lexend,sans-serif;font-size:19px}
+.mode span{color:var(--muted);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--blue-ink);background:var(--soft)}
+.mode:disabled{cursor:not-allowed;opacity:.62}
+.mode em{position:absolute;top:14px;right:14px;font-style:normal;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.mode svg{width:30px;height:30px;color:var(--blue-ink)}
+.switch{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--line);border-radius:14px;max-width:560px;cursor:pointer}
+.switch input{appearance:none;width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked{background:var(--blue-ink)}
+.switch input:checked::after{transform:translateX(22px)}
+.switch b{display:block}.switch small{color:var(--muted);font-size:14px}
+.go-row{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.go-row p{color:var(--muted);margin:0;font-size:15px}
+</style>
+<section id="v-setup" class="page" hidden><div class="wrap">
+  <h2>What do you want to study?</h2>
+  <div class="step">
+    <h3><span class="n">1</span>Choose units</h3>
+    <p class="hint">Pick one or more units, or all of them.</p>
+    <div class="units" id="unitPick"></div>
+  </div>
+  <div class="step">
+    <h3><span class="n">2</span>Choose a mode</h3>
+    <div class="modes" id="modePick">
+      <button type="button" class="mode" data-mode="review" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="8" width="20" height="16" rx="3"/><path d="M9 4h17a3 3 0 0 1 3 3v13"/></svg><b>Review</b><span>Flashcards for words and phrases, plus short grammar notes.</span></button>
+      <button type="button" class="mode" data-mode="practice" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 17l6 6L26 9"/></svg><b>Practice</b><span>Choose question types, get tips and explanations.</span></button>
+      <button type="button" class="mode" data-mode="game" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="10" width="26" height="14" rx="7"/><path d="M10 14v6M7 17h6"/><circle cx="21" cy="15.5" r="1.4" fill="currentColor"/><circle cx="24" cy="18.5" r="1.4" fill="currentColor"/></svg><b>Game</b><span>Learn while you relax.</span></button>
+      <button type="button" class="mode" data-mode="exam" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><b>Exam</b><span>Five full practice tests with a timer.</span></button>
+    </div>
+  </div>
+  <div class="step">
+    <h3><span class="n">3</span>Advanced (optional)</h3>
+    <p class="hint">Turn this on if you want challenging content too.</p>
+    <label class="switch" for="advToggle"><input type="checkbox" id="advToggle"><span><b>Include advanced content</b><small>Adds the sections marked Advanced.</small></span></label>
+  </div>
+  <div class="go-row"><button class="btn" id="goMode" type="button">Start</button><p id="setupMsg"></p></div>
+</div></section>
+
+<style>
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--muted);margin-bottom:12px}
+.crumbs a{color:var(--blue-ink);font-weight:600;text-underline-offset:3px;padding:10px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
+.tag.adv{background:var(--hl);color:#141a33}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.tile{display:grid;gap:10px;align-content:start;text-align:left;padding:22px;border-radius:18px;border:0;background:var(--soft);color:var(--ink);min-height:200px}
+.tile:hover{box-shadow:inset 0 0 0 2px var(--blue-ink)}
+.tile h3{font-size:22px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+.tile .big{font-family:Lexend,sans-serif;font-size:44px;font-weight:700;line-height:1;color:var(--blue-ink)}
+.tile .big small{font-size:16px;color:var(--muted);font-weight:500;margin-left:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;width:0}
+.tile .meta{font-size:14px;color:var(--muted)}
+</style>
+<section id="v-review" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#setup">Change units or mode</a><span id="revUnits"></span></div>
+  <h2>Review</h2>
+  <p class="hint">Go through the flashcards, mark what you know, and come back to the rest. Your progress is saved on this device.</p>
+  <div class="tiles">
+    <button class="tile" type="button" data-go="vocab"><h3>Vocabulary</h3><div class="big" id="tVocab"></div><div class="bar"><i id="bVocab"></i></div><p class="meta" id="mVocab"></p><p>Words with IPA, meaning and word family.</p></button>
+    <button class="tile" type="button" data-go="phrases"><h3>Phrases and collocations</h3><div class="big" id="tPhr"></div><div class="bar"><i id="bPhr"></i></div><p class="meta" id="mPhr"></p><p>Phrasal verbs, collocations and structures that mean the same.</p></button>
+    <button class="tile" type="button" data-go="grammar"><h3>Grammar notes</h3><div class="big" id="tGram"></div><p class="meta" id="mGram"></p><p>Short theory with formulas and examples.</p></button>
+  </div>
+</div></section>
+
+<style>
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.deckbar .grow{margin-right:auto;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.deckbar h2{font-size:clamp(24px,3.4vw,34px)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.prog .bar{flex:1;height:8px}
+.prog .bar i{background:var(--blue-ink)}
+.cardzone{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:clamp(8px,2vw,20px);align-items:center;max-width:820px;margin:0 auto}
+.card{perspective:1400px;min-height:clamp(320px,46vh,420px);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card .in{position:relative;height:100%;min-height:inherit;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;padding:clamp(20px,4vw,40px);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--blue);color:#fff;justify-content:center;align-items:center;text-align:center}
+.back{background:var(--soft);color:var(--ink);transform:rotateY(180deg);box-shadow:inset 0 0 0 2px var(--line)}
+.face .u{position:absolute;top:14px;left:18px;font-size:13px;font-weight:600;opacity:.8}
+.face .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;opacity:.75}
+.front .w{font-family:Lexend,sans-serif;font-size:clamp(30px,5.5vw,52px);font-weight:700;line-height:1.1}
+.front .w.vi{font-family:"Be Vietnam Pro",sans-serif;font-size:clamp(24px,4vw,36px)}
+.front .ph{font-family:Lexend,sans-serif;font-size:clamp(20px,3.2vw,30px);font-weight:500;line-height:1.3;display:grid;gap:6px}
+.front .ph div:not(:first-child){font-size:.78em;opacity:.9}
+.front .pos{margin-top:10px;font-size:18px;color:#e3e8ff}
+.front .say{margin-top:18px;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.front .say svg{width:20px;height:20px}
+.back .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-right:60px}
+.back .head b{font-family:Lexend,sans-serif;font-size:22px}
+.back .head span{color:var(--muted)}
+.back .mean{font-size:clamp(20px,3vw,26px);font-weight:600;margin:10px 0 4px;line-height:1.35}
+.back .mean mark{background:linear-gradient(transparent 60%,var(--hlm) 60%);color:inherit}
+.back .lab{font-size:13px;font-weight:700;color:var(--blue-ink);margin:16px 0 6px}
+.back ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.back li{padding-left:16px;position:relative;font-size:15.5px}
+.back li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue-ink)}
+.back li b{font-weight:600}
+.back .pair{display:grid;gap:2px}
+.back .pair small{color:var(--muted);font-size:14px}
+.back .say2{position:absolute;top:12px;right:12px}
+.rate{display:flex;justify-content:center;gap:12px;margin:20px auto 8px;flex-wrap:wrap}
+.rate .btn{min-width:160px;justify-content:center}
+.rate .no{background:var(--bg);color:var(--warn);border-color:var(--warn)}
+.rate .yes{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.keys{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+.done{max-width:620px;margin:10px auto;text-align:center;background:var(--soft);border-radius:22px;padding:clamp(24px,5vw,44px)}
+.done h3{font-size:28px}
+.done .nums{display:flex;justify-content:center;gap:clamp(20px,6vw,56px);margin:22px 0}
+.done .nums b{display:block;font-family:Lexend,sans-serif;font-size:46px;line-height:1}
+.done .nums .g{color:var(--ok)}.done .nums .r{color:var(--warn)}
+.done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rate .mob{display:none}
+@media(max-width:600px){.cardzone{grid-template-columns:minmax(0,1fr)}.cardzone>.iconbtn{display:none}.rate{flex-wrap:nowrap;gap:8px}.rate .btn{min-width:0;flex:1;padding:0 10px}.rate .mob{display:inline-grid;align-self:center}.keys{display:none}}
+</style>
+<section id="v-cards" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#review">Review</a><span>›</span><span id="deckName"></span></div>
+  <div class="deckbar">
+    <div class="grow"><h2 id="deckTitle"></h2><span class="tag" id="deckUnits"></span></div>
+    <div class="seg" role="group" aria-label="Which cards"><button type="button" id="fAll" aria-pressed="true">All cards</button><button type="button" id="fLearn" aria-pressed="false">Still learning</button></div>
+    <div class="seg" role="group" aria-label="Front of card"><button type="button" id="sideEn" aria-pressed="true">English first</button><button type="button" id="sideVi" aria-pressed="false">Tiếng Việt first</button></div>
+    <button type="button" class="iconbtn" id="shuffle" aria-pressed="false" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button>
+  </div>
+  <div id="deckArea">
+    <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div><span id="progKnown"></span></div>
+    <div class="cardzone">
+      <button type="button" class="iconbtn" id="prev" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard: tap to flip"><div class="in"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>
+      <button type="button" class="iconbtn" id="next" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="rate"><button type="button" class="iconbtn mob" id="prev2" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn no" id="rateNo">Still learning</button><button type="button" class="btn yes" id="rateYes">Got it</button><button type="button" class="iconbtn mob" id="next2" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p class="keys">Space: flip · 1: still learning · 2: got it · ← →: move · On a phone, swipe right for got it and left for still learning.</p>
+  </div>
+  <div class="done" id="doneBox" hidden>
+    <h3 id="doneTitle">Deck finished</h3>
+    <div class="nums"><div><b class="g" id="dGot">0</b>got it</div><div><b class="r" id="dLearn">0</b>still learning</div></div>
+    <div class="row"><button type="button" class="btn" id="againLearn">Practise the cards I'm still learning</button><button type="button" class="btn ghost" id="againAll">Start the deck again</button></div>
+  </div>
+</div></section>
+
+<style>
+.gunit{margin-top:28px}
+.gunit h3{font-size:15px;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-weight:600;margin-bottom:10px}
+details.topic{border-radius:18px;background:var(--soft);margin-bottom:12px}
+details.topic summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:12px;align-items:center;min-height:44px;font-family:Lexend,sans-serif;font-size:20px;font-weight:700}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary::after{content:"";margin-left:auto;width:12px;height:12px;border-right:3px solid var(--blue-ink);border-bottom:3px solid var(--blue-ink);transform:rotate(45deg);flex:none;transition:transform .2s}
+details.topic[open] summary::after{transform:rotate(-135deg)}
+.tbody{padding:0 20px 20px;display:grid;gap:14px}
+.sec{background:var(--bg);border-radius:14px;padding:18px clamp(14px,3vw,24px);max-width:100%}
+.sec h4{margin:0 0 10px;font-family:Lexend,sans-serif;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec p{margin:8px 0}
+.sec ul{margin:8px 0;padding-left:22px}
+.sec li{margin:5px 0}
+.sec ul.cols{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:6px 12px}
+@media(max-width:600px){.sec ul.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sec ul.cols li{font-size:14px;padding:6px 8px}}
+.sec ul.cols li{margin:0;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:15px}
+.sec .eg{margin:4px 0 10px 22px;font-style:italic;color:var(--muted)}
+.sec .eg b{color:var(--ink);font-style:normal}
+.sec .note{background:var(--hl);color:#141a33;border-radius:10px;padding:10px 14px}
+.sec .sub{font-weight:700;color:var(--blue-ink);margin-top:14px}
+.sec code{font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:.95em;background:var(--soft);color:var(--blue-ink);border-radius:6px;padding:1px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
+.sec .note code{background:rgba(255,255,255,.6);color:#141a33}
+.sec .scroll{overflow-x:auto;margin:8px 0}
+.sec table{border-collapse:collapse;min-width:520px;width:100%;font-size:15px}
+.sec th,.sec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sec th{font-family:Lexend,sans-serif;font-weight:500;background:var(--soft)}
+.hidden-adv{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:15px;padding:12px 0}
+</style>
+<section id="v-grammar" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#review">Review</a><span>›</span><span>Grammar notes</span></div>
+  <h2>Grammar notes</h2>
+  <div id="gramList"></div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:22px}
+</style>
+<footer class="foot"><div class="wrap">Self-Study Space · Global Success 10 · Units 2–5</div></footer>
+
+<script type="application/json" id="content">/*CONTENT*/</script>
+<script>
+{
+const C = JSON.parse(document.getElementById('content').textContent);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const KEY = 'sss.v1';
+/* When the site is published, ENDPOINT is the teacher's Apps Script web-app URL.
+   It checks emails against the private Students tab and records progress.
+   While it is empty, the preview build lets in only SAMPLE_EMAILS and the live build lets in no one. */
+const ENDPOINT = '/*ENDPOINT*/';
+const SAMPLE_EMAILS = /*SAMPLES*/;
+const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false }, store.get(KEY + '.settings', {}));
+if (S.student && !S.student.email) S.student = null;   // older name+class sign-ins
+const slug = st => st.email.toLowerCase().trim();
+async function checkEmail(email) {
+  if (!ENDPOINT) return SAMPLE_EMAILS.length ? { ok: SAMPLE_EMAILS.includes(email) } : { ok: false, closed: true };
+  const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ action: 'check', email, name: S.student?.name || pendingName }) });
+  return r.json();   // { ok: true, name, cls, progress } or { ok: false }
+}
+let pendingName = '';
+/* ---------- progress sync with the teacher's sheet ---------- */
+const pend = { log: null, n: 0 };
+function mergeServer(pr) {
+  if (!pr) return;
+  (pr.known || []).forEach(id => { P.known[id] = 1; delete P.learning[id]; });
+  (pr.learning || []).forEach(id => { if (!P.known[id]) P.learning[id] = 1; });
+  saveP();
+}
+function sync(beacon) {
+  if (!ENDPOINT || !S.student) return;
+  const body = JSON.stringify({ action: 'sync', email: S.student.email, name: S.student.name,
+    progress: { known: Object.keys(P.known), learning: Object.keys(P.learning) }, log: pend.log });
+  pend.log = null; pend.n = 0;
+  try {
+    if (beacon && navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
+    fetch(ENDPOINT, { method: 'POST', body, mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch {}
+}
+function noteDeck() {   // turn the current flashcard session into one log row
+  if (!D.got && !D.learn) return;
+  const all = rowsOf(D.kind).filter(inScope), known = all.filter(r => P.known[r.id]).length;
+  pend.log = { mode: 'Review', units: unitLabel(), activity: D.kind === 'vocab' ? 'Vocabulary flashcards' : 'Phrase flashcards',
+    result: `${D.got} got it, ${D.learn} still learning`, details: `Known ${known}/${all.length} cards in these units` };
+  D.got = 0; D.learn = 0;
+}
+let gramStart = 0;
+function noteGrammar() {
+  if (!gramStart) return; const sec = Math.round((Date.now() - gramStart) / 1000); gramStart = 0;
+  if (sec >= 15) pend.log = { mode: 'Review', units: unitLabel(), activity: 'Grammar notes', result: `${Math.max(1, Math.round(sec / 60))} min`, details: '' };
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') { if (cur === 'grammar') gramStart = Date.now(); return; }
+  if (cur === 'vocab' || cur === 'phrases') noteDeck();
+  if (cur === 'grammar') noteGrammar();
+  sync(true);
+});
+let P = { known: {}, learning: {} };
+const loadP = () => { P = Object.assign({ known: {}, learning: {} }, S.student ? store.get(KEY + '.p.' + slug(S.student), {}) : {}); };
+const saveS = () => store.set(KEY + '.settings', S);
+// Later: also send progress to the teacher's Google Sheet (Apps Script endpoint).
+const saveP = () => { if (S.student) store.set(KEY + '.p.' + slug(S.student), Object.assign(P, { updated: new Date().toLocaleString() })); };
+loadP();
+
+const inScope = r => r.units.some(u => S.units.includes(u)) && (S.adv || r.level !== 'Advanced');
+const unitTag = r => (r.units.length > 1 ? 'Units ' : 'Unit ') + r.units.join(' & ');
+const unitLabel = () => S.units.length === C.units.length ? 'All units' : 'Unit ' + S.units.slice().sort().join(', ');
+
+/* ---------- header ---------- */
+function renderWho() {
+  $('#who').hidden = !S.student;
+  if (S.student) $('#whoName').textContent = S.student.name;
+}
+$('#changeName').addEventListener('click', () => {
+  if (cur === 'vocab' || cur === 'phrases') noteDeck(); sync();
+  $('#inName').value = ''; $('#inEmail').value = '';
+  S.student = null; saveS(); renderWho(); go('start');
+});
+
+/* ---------- start ---------- */
+$('#demoNote').hidden = !!ENDPOINT || !SAMPLE_EMAILS.length;
+if (!$('#demoNote').hidden) $('#demoNote').innerHTML = 'Preview only: the real class list is not connected yet. To try it, use ' + SAMPLE_EMAILS.map(e => `<b>${esc(e)}</b>`).join(' or ') + '.';
+$('#joinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = m => { $('#joinErr').textContent = m; };
+  const name = $('#inName').value.trim().replace(/\s+/g, ' ');
+  const email = $('#inEmail').value.trim().toLowerCase();
+  if (name.split(' ').length < 2) { err('Please type your full name (family name and given name).'); $('#inName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err('Please type your email, for example minhanh@gmail.com.'); $('#inEmail').focus(); return; }
+  err(''); $('#joinBtn').disabled = true; $('#joinBtn').textContent = 'Checking…';
+  let res;
+  pendingName = name;
+  try { res = await checkEmail(email); } catch { res = null; }
+  $('#joinBtn').disabled = false; $('#joinBtn').textContent = 'Start studying';
+  if (!res) { err('Could not connect. Check your internet and try again.'); return; }
+  if (res.closed) { err('The class list is not connected yet. Please try again later.'); return; }
+  if (!res.ok) { err('This email is not on the class list. Check the spelling, or ask your teacher to add it.'); $('#inEmail').focus(); return; }
+  S.student = { name, email, cls: res.cls || '' }; saveS(); loadP(); mergeServer(res.progress); renderWho(); go('setup');
+});
+
+/* ---------- setup ---------- */
+const countFor = n => C.vocab.filter(r => r.units.includes(n)).length + C.phrases.filter(r => r.units.includes(n)).length;
+function renderSetup() {
+  const all = S.units.length === C.units.length;
+  $('#unitPick').innerHTML = C.units.map(u =>
+    `<button type="button" class="unit" data-u="${u.n}" aria-pressed="${S.units.includes(u.n)}"><b>Unit ${u.n}</b><small>${esc(u.title)} · ${countFor(u.n)} cards</small></button>`).join('') +
+    `<button type="button" class="unit all" data-u="all" aria-pressed="${all}"><b>All units</b><small>Units 2–5 together</small></button>`;
+  $$('#modePick .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  $('#advToggle').checked = S.adv;
+  $('#goMode').disabled = !S.units.length;
+  $('#setupMsg').textContent = S.units.length ? 'Studying: ' + unitLabel() + (S.adv ? ' · with Advanced' : '') : 'Choose at least one unit.';
+}
+$('#unitPick').addEventListener('click', e => {
+  const b = e.target.closest('.unit'); if (!b) return;
+  if (b.dataset.u === 'all') S.units = S.units.length === C.units.length ? [] : C.units.map(u => u.n);
+  else { const n = +b.dataset.u; S.units = S.units.includes(n) ? S.units.filter(x => x !== n) : [...S.units, n].sort(); }
+  saveS(); renderSetup();
+});
+$('#modePick').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.disabled) return; S.mode = b.dataset.mode; saveS(); renderSetup(); });
+$('#advToggle').addEventListener('change', e => { S.adv = e.target.checked; saveS(); renderSetup(); });
+$('#goMode').addEventListener('click', () => go(S.mode));
+
+/* ---------- review hub ---------- */
+function renderReview() {
+  $('#revUnits').textContent = '· ' + unitLabel() + (S.adv ? ' · Advanced on' : '');
+  const fill = (rows, t, b, m) => {
+    const known = rows.filter(r => P.known[r.id]).length;
+    $(t).innerHTML = `${known}<small>/ ${rows.length} known</small>`;
+    $(b).style.width = rows.length ? (known / rows.length * 100) + '%' : '0';
+    const learn = rows.filter(r => P.learning[r.id] && !P.known[r.id]).length;
+    $(m).textContent = learn ? learn + ' marked "still learning"' : (known ? 'Keep going!' : 'Not started yet');
+  };
+  fill(C.vocab.filter(inScope), '#tVocab', '#bVocab', '#mVocab');
+  fill(C.phrases.filter(inScope), '#tPhr', '#bPhr', '#mPhr');
+  const topics = new Set(C.grammar.filter(inScope).map(g => g.unit + g.topic));
+  $('#tGram').innerHTML = `${topics.size}<small>topics</small>`;
+  const hiddenAdv = new Set(C.grammar.filter(g => S.units.includes(g.unit) && g.level === 'Advanced' && !S.adv).map(g => g.unit + g.topic)).size;
+  $('#mGram').textContent = hiddenAdv ? `+ ${hiddenAdv} advanced topic hidden` : 'Units: ' + S.units.join(', ');
+}
+$$('.tile').forEach(t => t.addEventListener('click', () => go(t.dataset.go)));
+
+/* ---------- flashcards ---------- */
+const D = { kind: 'vocab', ids: [], i: 0, flip: false, onlyLearn: false, shuffle: false, side: store.get(KEY + '.side', 'en'), got: 0, learn: 0 };
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const ipaWrap = s => esc(s).replace(/\/[^/\s][^/]*?\//g, m => /[ˈˌːəɪʊʌæɒɔθðʃʒŋɜɑɡ]/.test(m) ? `<span class="ipa">${m}</span>` : m);
+const famLine = l => { const m = l.match(/\s[–-]\s/); return !m ? `<b>${ipaWrap(l)}</b>` : `<b>${ipaWrap(l.slice(0, m.index))}</b> – ${esc(l.slice(m.index + 3))}`; };
+const speakable = s => s.replace(/\(.*?\)/g, ' ').replace(/[=≠|/]/g, ', ').replace(/\s+/g, ' ').trim();
+const canSpeak = 'speechSynthesis' in window;
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function speak(text) {
+  if (!canSpeak) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(speakable(text));
+    const v = speechSynthesis.getVoices();
+    u.voice = v.find(x => x.lang === 'en-GB') || v.find(x => x.lang?.startsWith('en')) || null;
+    u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.speak(u);
+  } catch {}
+}
+const rowsOf = k => (k === 'vocab' ? C.vocab : C.phrases);
+const byId = id => C.vocab.find(r => r.id === id) || C.phrases.find(r => r.id === id);
+
+function buildDeck(kind, { keepOrder } = {}) {
+  D.kind = kind;
+  let rows = rowsOf(kind).filter(inScope);
+  if (D.onlyLearn) rows = rows.filter(r => !P.known[r.id]);
+  D.ids = rows.map(r => r.id);
+  if (D.shuffle && !keepOrder) for (let i = D.ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [D.ids[i], D.ids[j]] = [D.ids[j], D.ids[i]]; }
+  D.i = 0; D.flip = false; D.got = 0; D.learn = 0;
+}
+function faceEN(r, kind) {
+  if (kind === 'vocab') return `<div class="w">${esc(r.word)}</div><div class="pos">(${esc(r.pos)})${r.ipa ? ' &nbsp;' + ipaWrap(r.ipa) : ''}</div>` +
+    (canSpeak ? `<button type="button" class="say" data-say="${esc(r.word)}">${SPK}Listen</button>` : '');
+  return `<div class="ph">${lines(r.phrase).map(l => `<div>${esc(l)}</div>`).join('')}</div>` +
+    (canSpeak ? `<button type="button" class="say" data-say="${esc(lines(r.phrase)[0])}">${SPK}Listen</button>` : '');
+}
+function faceVI(r) { return `<div class="w vi">${lines(r.meaning).map(esc).join('<br>')}</div>`; }
+function backHTML(r, kind) {
+  const say = canSpeak ? `<button type="button" class="iconbtn say2" data-say="${esc(kind === 'vocab' ? r.word : lines(r.phrase)[0])}" aria-label="Listen">${SPK}</button>` : '';
+  let h = say;
+  if (kind === 'vocab') {
+    h += `<div class="head"><b>${esc(r.word)}</b><span>(${esc(r.pos)}) ${ipaWrap(r.ipa)}</span></div>`;
+    h += `<div class="mean">${lines(r.meaning).map(m => `<mark>${esc(m)}</mark>`).join('<br>')}</div>`;
+    if (r.notes) h += `<div class="lab">Collocations and notes</div><ul>${lines(r.notes).map(l => `<li>${famLine(l)}</li>`).join('')}</ul>`;
+    if (r.family) h += `<div class="lab">Word family and related words</div><ul>${lines(r.family).map(l => `<li>${famLine(l)}</li>`).join('')}</ul>`;
+  } else {
+    const ph = lines(r.phrase), mn = lines(r.meaning);
+    if (ph.length === mn.length && ph.length > 1) h += `<ul style="margin-top:8px">${ph.map((p, i) => `<li class="pair"><b>${esc(p)}</b><span>${esc(mn[i])}</span></li>`).join('')}</ul>`;
+    else h += `<div class="mean">${mn.map(m => `<mark>${esc(m)}</mark>`).join('<br>')}</div><ul style="margin-top:10px">${ph.map(p => `<li><b>${esc(p)}</b></li>`).join('')}</ul>`;
+    if (r.example) h += `<div class="lab">Example</div><ul>${lines(r.example).map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  }
+  return h;
+}
+function renderCard() {
+  const n = D.ids.length, done = D.i >= n;
+  $('#deckArea').hidden = done || !n; $('#doneBox').hidden = !done && n > 0;
+  $('#deckTitle').textContent = D.kind === 'vocab' ? 'Vocabulary' : 'Phrases and collocations';
+  $('#deckName').textContent = $('#deckTitle').textContent;
+  $('#deckUnits').textContent = unitLabel();
+  $('#fAll').setAttribute('aria-pressed', !D.onlyLearn); $('#fLearn').setAttribute('aria-pressed', D.onlyLearn);
+  $('#sideEn').setAttribute('aria-pressed', D.side === 'en'); $('#sideVi').setAttribute('aria-pressed', D.side === 'vi');
+  $('#shuffle').setAttribute('aria-pressed', D.shuffle);
+  const all = rowsOf(D.kind).filter(inScope), known = all.filter(r => P.known[r.id]).length;
+  $('#progKnown').textContent = `${known}/${all.length} known`;
+  if (!n) {
+    $('#doneBox').hidden = false; $('#deckArea').hidden = true;
+    $('#doneTitle').textContent = D.onlyLearn ? 'Nothing left to learn here. Well done!' : 'No cards for these units yet.';
+    $('#dGot').textContent = known; $('#dLearn').textContent = 0; $('#againLearn').hidden = true; return;
+  }
+  if (done) {
+    $('#doneTitle').textContent = 'Deck finished';
+    $('#dGot').textContent = D.got; $('#dLearn').textContent = D.learn;
+    $('#againLearn').hidden = !all.some(r => !P.known[r.id]); return;
+  }
+  const r = byId(D.ids[D.i]);
+  $('#progTxt').textContent = `${D.i + 1} / ${n}`;
+  $('#progBar').style.width = ((D.i) / n * 100) + '%';
+  const u = `<span class="u">${unitTag(r)}${r.level === 'Advanced' ? ' · Advanced' : ''}${P.known[r.id] ? ' · known' : ''}</span>`;
+  const tap = '<span class="tap">Tap to flip</span>';
+  $('#front').innerHTML = u + (D.side === 'en' ? faceEN(r, D.kind) : faceVI(r)) + tap;
+  $('#back').innerHTML = u.replace('class="u"', 'class="u" style="opacity:.6"') + `<div style="margin-top:18px">${backHTML(r, D.kind)}</div>`;
+  const card = $('#card'); card.style.minHeight = '';
+  const need = Math.max($('#front').scrollHeight, $('#back').scrollHeight);
+  if (need > card.clientHeight) card.style.minHeight = need + 'px';
+  card.classList.toggle('flip', D.flip);
+  $('#prev').disabled = $('#prev2').disabled = D.i === 0;
+}
+function flip() { D.flip = !D.flip; $('#card').classList.toggle('flip', D.flip); }
+function move(d) { D.i = Math.max(0, Math.min(D.ids.length, D.i + d)); D.flip = false; renderCard(); }
+function rate(ok) {
+  if (D.i >= D.ids.length) return;
+  const id = D.ids[D.i];
+  if (ok) { P.known[id] = 1; delete P.learning[id]; D.got++; } else { P.learning[id] = 1; delete P.known[id]; D.learn++; }
+  saveP(); move(1);
+  if (++pend.n >= 25) sync();
+  if (D.i >= D.ids.length) { noteDeck(); sync(); }
+}
+$('#card').addEventListener('click', e => { if (e.target.closest('[data-say]')) return; if (!swiped) flip(); });
+$('#card').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); flip(); } });
+document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
+['#prev', '#prev2'].forEach(b => $(b).addEventListener('click', () => move(-1)));
+['#next', '#next2'].forEach(b => $(b).addEventListener('click', () => move(1)));
+$('#rateYes').addEventListener('click', () => rate(true));
+$('#rateNo').addEventListener('click', () => rate(false));
+$('#fAll').addEventListener('click', () => { D.onlyLearn = false; buildDeck(D.kind); renderCard(); });
+$('#fLearn').addEventListener('click', () => { D.onlyLearn = true; buildDeck(D.kind); renderCard(); });
+$('#sideEn').addEventListener('click', () => { D.side = 'en'; store.set(KEY + '.side', 'en'); D.flip = false; renderCard(); });
+$('#sideVi').addEventListener('click', () => { D.side = 'vi'; store.set(KEY + '.side', 'vi'); D.flip = false; renderCard(); });
+$('#shuffle').addEventListener('click', () => { D.shuffle = !D.shuffle; buildDeck(D.kind); renderCard(); });
+$('#againLearn').addEventListener('click', () => { D.onlyLearn = true; buildDeck(D.kind); renderCard(); });
+$('#againAll').addEventListener('click', () => { D.onlyLearn = false; buildDeck(D.kind); renderCard(); });
+let sx = null, swiped = false;
+$('#card').addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+$('#card').addEventListener('pointerup', e => {
+  if (sx === null) return; const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 70 && e.pointerType !== 'mouse') { swiped = true; rate(dx > 0); setTimeout(() => swiped = false, 50); }
+});
+document.addEventListener('keydown', e => {
+  if (cur !== 'vocab' && cur !== 'phrases') return;
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === ' ' ) { e.preventDefault(); flip(); }
+  else if (e.key === '1') rate(false);
+  else if (e.key === '2') rate(true);
+  else if (e.key === 'ArrowLeft') move(-1);
+  else if (e.key === 'ArrowRight') move(1);
+});
+
+/* ---------- grammar ---------- */
+function inline(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
+function md(text) {
+  const L = text.split('\n'); let h = '', i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  while (i < L.length) {
+    const l = L[i].trim();
+    if (!l) { i++; continue; }
+    if (l.startsWith('|')) {
+      const rows = []; while (i < L.length && L[i].trim().startsWith('|')) rows.push(cells(L[i++]));
+      h += `<div class="scroll"><table><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    if (l.startsWith('* ') || l.startsWith('- ')) {
+      const mark = l[0], items = []; while (i < L.length && L[i].trim().startsWith(mark + ' ')) {
+        let it = inline(L[i++].trim().slice(2));
+        while (i < L.length && /^(E\.g\.|→)/.test(L[i].trim())) it += `<div class="eg">${inline(L[i++].trim())}</div>`;
+        items.push(it);
+      }
+      h += `<ul${mark === '*' ? ' class="cols"' : ''}>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      continue;
+    }
+    if (/^(E\.g\.|→)/.test(l)) h += `<p class="eg">${inline(l)}</p>`;
+    else if (l.startsWith('> ')) h += `<p class="note">${inline(l.slice(2))}</p>`;
+    else if (/^\*\*[^*]+\*\*$/.test(l)) h += `<p class="sub">${esc(l.slice(2, -2))}</p>`;
+    else h += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return h;
+}
+function renderGrammar() {
+  let h = '', first = true;
+  for (const u of C.units.filter(u => S.units.includes(u.n))) {
+    const rows = C.grammar.filter(g => g.unit === u.n);
+    const topics = [...new Set(rows.map(g => g.topic))];
+    let hiddenN = 0, body = '';
+    for (const t of topics) {
+      const secs = rows.filter(g => g.topic === t);
+      const vis = secs.filter(g => S.adv || g.level !== 'Advanced');
+      if (!vis.length) { hiddenN++; continue; }
+      const adv = vis.every(g => g.level === 'Advanced');
+      body += `<details class="topic"${first ? ' open' : ''}><summary>${esc(t)}${adv ? ' <span class="tag adv">Advanced</span>' : ''}</summary><div class="tbody">` +
+        vis.map(g => `<div class="sec"><h4>${esc(g.heading)}${g.level === 'Advanced' && !adv ? ' <span class="tag adv">Advanced</span>' : ''}</h4>${md(g.content)}</div>`).join('') + `</div></details>`;
+      first = false;
+    }
+    if (hiddenN) body += `<div class="hidden-adv">${hiddenN} advanced topic${hiddenN > 1 ? 's' : ''} hidden.<button type="button" class="btn ghost" data-adv-on>Show advanced</button></div>`;
+    h += `<div class="gunit"><h3>Unit ${u.n} · ${esc(u.title)}</h3>${body || '<p class="hint">No grammar notes yet.</p>'}</div>`;
+  }
+  $('#gramList').innerHTML = h;
+}
+$('#gramList').addEventListener('click', e => { if (e.target.closest('[data-adv-on]')) { S.adv = true; saveS(); renderGrammar(); } });
+
+/* ---------- routing ---------- */
+const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar' };
+let cur = null;
+function go(name) { if (location.hash !== '#' + name) location.hash = name; else show(); }
+function show() {
+  let name = location.hash.slice(1);
+  if (!VIEWS[name]) name = S.student ? 'setup' : 'start';
+  if (!S.student) name = 'start';
+  if (['review', 'vocab', 'phrases', 'grammar'].includes(name) && !S.units.length) name = 'setup';
+  const prev = cur; cur = name;
+  if (prev !== name && (prev === 'vocab' || prev === 'phrases')) { noteDeck(); sync(); }
+  if (prev === 'grammar' && name !== 'grammar') { noteGrammar(); sync(); }
+  if (name === 'grammar' && prev !== 'grammar') gramStart = Date.now();
+  Object.values(VIEWS).forEach(id => $('#' + id).hidden = true);
+  $('#' + VIEWS[name]).hidden = false;
+  if (name === 'setup') renderSetup();
+  if (name === 'review') renderReview();
+  if (name === 'vocab' || name === 'phrases') {
+    if (!(prev === name && restoring)) buildDeck(name);
+    if (restoring) { D.i = Math.min(restoring.i ?? 0, D.ids.length); restoring = null; }
+    renderCard();
+  }
+  if (name === 'grammar') renderGrammar();
+  if (prev !== name) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+
+let restoring = null;
+window.claude?.hot?.snapshot?.(() => ({ i: D.i, kind: D.kind, ids: D.ids, shuffle: D.shuffle, onlyLearn: D.onlyLearn }));
+function start(data) {
+  if (data && data.ids) { Object.assign(D, { shuffle: data.shuffle, onlyLearn: data.onlyLearn }); restoring = { i: data.i }; }
+  renderWho(); show();
+  if (S.student && ENDPOINT) checkEmail(S.student.email).then(r => { if (r && r.ok === false) { S.student = null; saveS(); renderWho(); go('start'); } else if (r && r.ok) { mergeServer(r.progress); if (cur === 'review') renderReview(); } }).catch(() => {});
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

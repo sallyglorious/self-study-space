@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Study Space</title>
+<meta name="claude:search" content="Self-Study Space is a self-practice website for Global Success 10 students, Units 2 to 5. Students sign in with their name and a registered email, choose units, and review vocabulary and phrase flashcards with Vietnamese meanings, IPA and word families, or read short grammar notes. It looks like a blue and white study notebook with highlighter-yellow marks, like a Quizlet-style flashcard app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#141a33,#eef1ff);--blue:light-dark(#2340c9,#2a45d6);--blue-ink:light-dark(#2340c9,#9fb0ff);--hl:#ffe14d;--soft:light-dark(#eef1fc,#161e46);--line:light-dark(#d5dbf3,#2b3670);--muted:light-dark(#4a5482,#aeb7e0);--ok:light-dark(#127a4a,#5fd69b);--hlm:light-dark(#ffe14d,rgba(255,225,77,.32));--on-ok:light-dark(#fff,#0d1330);--warn:light-dark(#b4421d,#ff9b73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ipa{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-weight:400}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-family:Lexend,sans-serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:26px;height:20px;border-radius:4px;background:var(--hl);position:relative;display:block;transform:rotate(-6deg)}
+.brand i::after{content:"";position:absolute;inset:4px -4px -4px 4px;border:2px solid #fff;border-radius:4px}
+.who{display:flex;align-items:center;gap:8px;font-size:15px}
+.who b{font-weight:600}
+.link{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;min-height:44px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#setup"><i></i>Self-Study Space</a>
+  <div class="who" id="who" hidden><span>Hi, <b id="whoName"></b></span><button class="link" id="changeName" type="button">Sign out</button></div>
+</div></header>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:700}
+.hero h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
+.hero p.lead{font-size:18px;max-width:34em;margin:16px 0 24px;color:#e3e8ff}
+form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:560px}
+.demo{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:#e3e8ff;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}
+.join label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#e3e8ff}
+.join input{min-height:48px;border-radius:10px;border:2px solid transparent;padding:0 14px;font-size:16px;background:#fff;color:#141a33}
+.join input:focus{border-color:var(--hl);outline:none}
+.join .go{grid-column:1/-1;justify-self:start}
+.err{grid-column:1/-1;color:var(--hl);font-size:14px;margin:0;min-height:1.2em}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.y{background:var(--hl);border-color:var(--hl);color:#141a33}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stack{position:relative;height:clamp(250px,32vw,330px);max-width:460px;width:100%;justify-self:center}
+.stack .c{position:absolute;inset:0 8% 8% 0;border-radius:18px;background:#fff;color:#141a33;box-shadow:0 18px 40px rgba(5,12,50,.35);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;justify-content:center}
+.stack .c:nth-child(1){transform:translate(14%,10%) rotate(7deg);background:#dfe5ff}
+.stack .c:nth-child(2){transform:translate(7%,5%) rotate(3deg);background:#f4f6ff}
+.stack .c:nth-child(3){transform:rotate(-3deg)}
+.stack .w{font-family:Lexend,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700}
+.stack .w span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 3px}
+.stack .p{color:#4a5482;margin-top:6px}
+.stack .m{margin-top:18px;padding-top:14px;border-top:2px dashed #d5dbf3;font-size:18px}
+.stack .t{position:absolute;top:16px;right:18px;font-size:13px;font-weight:600;color:#2340c9}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:220px;max-width:340px}form.join{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-start" class="hero" hidden><div class="wrap">
+  <div>
+    <h1>Your own space to <mark>practise</mark> English</h1>
+    <p class="lead">Global Success 10, Units 2–5. Type your name and the email your teacher registered for you. Your progress is saved so your teacher can follow it.</p>
+    <form class="join" id="joinForm" novalidate>
+      <label for="inName">Full name<input id="inName" name="name" autocomplete="name" placeholder="e.g. Nguyễn Minh Anh" maxlength="60"></label>
+      <label for="inEmail">Email<input id="inEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="e.g. minhanh@gmail.com" maxlength="120"></label>
+      <p class="err" id="joinErr" role="alert"></p>
+      <button class="btn y go" type="submit" id="joinBtn">Start studying</button>
+      <p class="demo" id="demoNote" hidden></p>
+    </form>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <div class="c"></div><div class="c"></div>
+    <div class="c"><span class="t">Unit 2</span><div class="w"><span>sustainable</span></div><div class="p">(a) <span class="ipa">/səˈsteɪnəbəl/</span></div><div class="m">bền vững, lâu dài</div></div>
+  </div>
+</div></section>
+
+<style>
+.page{padding-block:clamp(24px,4vw,48px) 64px}
+.page h2{font-size:clamp(28px,4vw,40px)}
+.step{margin-top:32px}
+.step h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.step h3 .n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:15px;flex:none}
+.hint{color:var(--muted);font-size:15px;margin:6px 0 14px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.unit{display:grid;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.unit b{font-family:Lexend,sans-serif;font-size:17px}
+.unit small{color:var(--muted);font-size:14px}
+.unit[aria-pressed=true]{border-color:var(--blue-ink);background:var(--soft);box-shadow:inset 6px 0 0 var(--blue-ink)}
+.unit.all{border-style:dashed}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mode{position:relative;text-align:left;padding:18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:grid;gap:6px;align-content:start;min-height:120px}
+.mode b{font-family:Lexend,sans-serif;font-size:19px}
+.mode span{color:var(--muted);font-size:15px}
+.mode[aria-pressed=true]{border-color:var(--blue-ink);background:var(--soft)}
+.mode:disabled{cursor:not-allowed;opacity:.62}
+.mode em{position:absolute;top:14px;right:14px;font-style:normal;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.mode svg{width:30px;height:30px;color:var(--blue-ink)}
+.switch{display:flex;align-items:center;gap:14px;padding:14px 18px;border:2px solid var(--line);border-radius:14px;max-width:560px;cursor:pointer}
+.switch input{appearance:none;width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked{background:var(--blue-ink)}
+.switch input:checked::after{transform:translateX(22px)}
+.switch b{display:block}.switch small{color:var(--muted);font-size:14px}
+.go-row{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.go-row p{color:var(--muted);margin:0;font-size:15px}
+</style>
+<section id="v-setup" class="page" hidden><div class="wrap">
+  <h2>What do you want to study?</h2>
+  <div class="step">
+    <h3><span class="n">1</span>Choose units</h3>
+    <p class="hint">Pick one or more units, or all of them.</p>
+    <div class="units" id="unitPick"></div>
+  </div>
+  <div class="step">
+    <h3><span class="n">2</span>Choose a mode</h3>
+    <div class="modes" id="modePick">
+      <button type="button" class="mode" data-mode="review" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="8" width="20" height="16" rx="3"/><path d="M9 4h17a3 3 0 0 1 3 3v13"/></svg><b>Review</b><span>Flashcards for words and phrases, plus short grammar notes.</span></button>
+      <button type="button" class="mode" data-mode="practice" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 17l6 6L26 9"/></svg><b>Practice</b><span>Choose question types, get tips and explanations.</span></button>
+      <button type="button" class="mode" data-mode="game" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="10" width="26" height="14" rx="7"/><path d="M10 14v6M7 17h6"/><circle cx="21" cy="15.5" r="1.4" fill="currentColor"/><circle cx="24" cy="18.5" r="1.4" fill="currentColor"/></svg><b>Game</b><span>Learn while you relax.</span></button>
+      <button type="button" class="mode" data-mode="exam" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><b>Exam</b><span>Five full practice tests with a timer.</span></button>
+    </div>
+  </div>
+  <div class="step">
+    <h3><span class="n">3</span>Advanced (optional)</h3>
+    <p class="hint">Turn this on if you want challenging content too.</p>
+    <label class="switch" for="advToggle"><input type="checkbox" id="advToggle"><span><b>Include advanced content</b><small>Adds the sections marked Advanced.</small></span></label>
+  </div>
+  <div class="go-row"><button class="btn" id="goMode" type="button">Start</button><p id="setupMsg"></p></div>
+</div></section>
+
+<style>
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--muted);margin-bottom:12px}
+.crumbs a{color:var(--blue-ink);font-weight:600;text-underline-offset:3px;padding:10px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:13px;font-weight:600}
+.tag.adv{background:var(--hl);color:#141a33}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.tile{display:grid;gap:10px;align-content:start;text-align:left;padding:22px;border-radius:18px;border:0;background:var(--soft);color:var(--ink);min-height:200px}
+.tile:hover{box-shadow:inset 0 0 0 2px var(--blue-ink)}
+.tile h3{font-size:22px}
+.tile p{margin:0;color:var(--muted);font-size:15px}
+.tile .big{font-family:Lexend,sans-serif;font-size:44px;font-weight:700;line-height:1;color:var(--blue-ink)}
+.tile .big small{font-size:16px;color:var(--muted);font-weight:500;margin-left:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;width:0}
+.tile .meta{font-size:14px;color:var(--muted)}
+</style>
+<section id="v-review" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#setup">Change units or mode</a><span id="revUnits"></span></div>
+  <h2>Review</h2>
+  <p class="hint">Go through the flashcards, mark what you know, and come back to the rest. Your progress is saved on this device.</p>
+  <div class="tiles">
+    <button class="tile" type="button" data-go="vocab"><h3>Vocabulary</h3><div class="big" id="tVocab"></div><div class="bar"><i id="bVocab"></i></div><p class="meta" id="mVocab"></p><p>Words with IPA, meaning and word family.</p></button>
+    <button class="tile" type="button" data-go="phrases"><h3>Phrases and collocations</h3><div class="big" id="tPhr"></div><div class="bar"><i id="bPhr"></i></div><p class="meta" id="mPhr"></p><p>Phrasal verbs, collocations and structures that mean the same.</p></button>
+    <button class="tile" type="button" data-go="grammar"><h3>Grammar notes</h3><div class="big" id="tGram"></div><p class="meta" id="mGram"></p><p>Short theory with formulas and examples.</p></button>
+  </div>
+</div></section>
+
+<style>
+.deckbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.deckbar .grow{margin-right:auto;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.deckbar h2{font-size:clamp(24px,3.4vw,34px)}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--ink);border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:inline-grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.prog .bar{flex:1;height:8px}
+.prog .bar i{background:var(--blue-ink)}
+.cardzone{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:clamp(8px,2vw,20px);align-items:center;max-width:820px;margin:0 auto}
+.card{perspective:1400px;min-height:clamp(320px,46vh,420px);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card .in{position:relative;height:100%;min-height:inherit;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;padding:clamp(20px,4vw,40px);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--blue);color:#fff;justify-content:center;align-items:center;text-align:center}
+.back{background:var(--soft);color:var(--ink);transform:rotateY(180deg);box-shadow:inset 0 0 0 2px var(--line)}
+.face .u{position:absolute;top:14px;left:18px;font-size:13px;font-weight:600;opacity:.8}
+.face .tap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;opacity:.75}
+.front .w{font-family:Lexend,sans-serif;font-size:clamp(30px,5.5vw,52px);font-weight:700;line-height:1.1}
+.front .w.vi{font-family:"Be Vietnam Pro",sans-serif;font-size:clamp(24px,4vw,36px)}
+.front .ph{font-family:Lexend,sans-serif;font-size:clamp(20px,3.2vw,30px);font-weight:500;line-height:1.3;display:grid;gap:6px}
+.front .ph div:not(:first-child){font-size:.78em;opacity:.9}
+.front .pos{margin-top:10px;font-size:18px;color:#e3e8ff}
+.front .say{margin-top:18px;background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;min-height:44px;padding:0 18px;display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.front .say svg{width:20px;height:20px}
+.back .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-right:60px}
+.back .head b{font-family:Lexend,sans-serif;font-size:22px}
+.back .head span{color:var(--muted)}
+.back .mean{font-size:clamp(20px,3vw,26px);font-weight:600;margin:10px 0 4px;line-height:1.35}
+.back .mean mark{background:linear-gradient(transparent 60%,var(--hlm) 60%);color:inherit}
+.back .lab{font-size:13px;font-weight:700;color:var(--blue-ink);margin:16px 0 6px}
+.back ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.back li{padding-left:16px;position:relative;font-size:15.5px}
+.back li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--blue-ink)}
+.back li b{font-weight:600}
+.back .pair{display:grid;gap:2px}
+.back .pair small{color:var(--muted);font-size:14px}
+.back .say2{position:absolute;top:12px;right:12px}
+.rate{display:flex;justify-content:center;gap:12px;margin:20px auto 8px;flex-wrap:wrap}
+.rate .btn{min-width:160px;justify-content:center}
+.rate .no{background:var(--bg);color:var(--warn);border-color:var(--warn)}
+.rate .yes{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.keys{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 0}
+.done{max-width:620px;margin:10px auto;text-align:center;background:var(--soft);border-radius:22px;padding:clamp(24px,5vw,44px)}
+.done h3{font-size:28px}
+.done .nums{display:flex;justify-content:center;gap:clamp(20px,6vw,56px);margin:22px 0}
+.done .nums b{display:block;font-family:Lexend,sans-serif;font-size:46px;line-height:1}
+.done .nums .g{color:var(--ok)}.done .nums .r{color:var(--warn)}
+.done .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rate .mob{display:none}
+@media(max-width:600px){.cardzone{grid-template-columns:minmax(0,1fr)}.cardzone>.iconbtn{display:none}.rate{flex-wrap:nowrap;gap:8px}.rate .btn{min-width:0;flex:1;padding:0 10px}.rate .mob{display:inline-grid;align-self:center}.keys{display:none}}
+</style>
+<section id="v-cards" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#review">Review</a><span>›</span><span id="deckName"></span></div>
+  <div class="deckbar">
+    <div class="grow"><h2 id="deckTitle"></h2><span class="tag" id="deckUnits"></span></div>
+    <div class="seg" role="group" aria-label="Which cards"><button type="button" id="fAll" aria-pressed="true">All cards</button><button type="button" id="fLearn" aria-pressed="false">Still learning</button></div>
+    <div class="seg" role="group" aria-label="Front of card"><button type="button" id="sideEn" aria-pressed="true">English first</button><button type="button" id="sideVi" aria-pressed="false">Tiếng Việt first</button></div>
+    <button type="button" class="iconbtn" id="shuffle" aria-pressed="false" title="Shuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/></svg></button>
+  </div>
+  <div id="deckArea">
+    <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div><span id="progKnown"></span></div>
+    <div class="cardzone">
+      <button type="button" class="iconbtn" id="prev" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="card" id="card" role="button" tabindex="0" aria-label="Flashcard: tap to flip"><div class="in"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div>
+      <button type="button" class="iconbtn" id="next" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="rate"><button type="button" class="iconbtn mob" id="prev2" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="btn no" id="rateNo">Still learning</button><button type="button" class="btn yes" id="rateYes">Got it</button><button type="button" class="iconbtn mob" id="next2" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p class="keys">Space: flip · 1: still learning · 2: got it · ← →: move · On a phone, swipe right for got it and left for still learning.</p>
+  </div>
+  <div class="done" id="doneBox" hidden>
+    <h3 id="doneTitle">Deck finished</h3>
+    <div class="nums"><div><b class="g" id="dGot">0</b>got it</div><div><b class="r" id="dLearn">0</b>still learning</div></div>
+    <div class="row"><button type="button" class="btn" id="againLearn">Practise the cards I'm still learning</button><button type="button" class="btn ghost" id="againAll">Start the deck again</button></div>
+  </div>
+</div></section>
+
+<style>
+.gunit{margin-top:28px}
+.gunit h3{font-size:15px;color:var(--muted);font-family:"Be Vietnam Pro",sans-serif;font-weight:600;margin-bottom:10px}
+details.topic{border-radius:18px;background:var(--soft);margin-bottom:12px}
+details.topic summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:12px;align-items:center;min-height:44px;font-family:Lexend,sans-serif;font-size:20px;font-weight:700}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary::after{content:"";margin-left:auto;width:12px;height:12px;border-right:3px solid var(--blue-ink);border-bottom:3px solid var(--blue-ink);transform:rotate(45deg);flex:none;transition:transform .2s}
+details.topic[open] summary::after{transform:rotate(-135deg)}
+.tbody{padding:0 20px 20px;display:grid;gap:14px}
+.sec{background:var(--bg);border-radius:14px;padding:18px clamp(14px,3vw,24px);max-width:100%}
+.sec h4{margin:0 0 10px;font-family:Lexend,sans-serif;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sec p{margin:8px 0}
+.sec ul{margin:8px 0;padding-left:22px}
+.sec li{margin:5px 0}
+.sec ul.cols{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:6px 12px}
+@media(max-width:600px){.sec ul.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.sec ul.cols li{font-size:14px;padding:6px 8px}}
+.sec ul.cols li{margin:0;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:15px}
+.sec .eg{margin:4px 0 10px 22px;font-style:italic;color:var(--muted)}
+.sec .eg b{color:var(--ink);font-style:normal}
+.sec .note{background:var(--hl);color:#141a33;border-radius:10px;padding:10px 14px}
+.sec .sub{font-weight:700;color:var(--blue-ink);margin-top:14px}
+.sec code{font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:.95em;background:var(--soft);color:var(--blue-ink);border-radius:6px;padding:1px 7px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.9}
+.sec .note code{background:rgba(255,255,255,.6);color:#141a33}
+.sec .scroll{overflow-x:auto;margin:8px 0}
+.sec table{border-collapse:collapse;min-width:520px;width:100%;font-size:15px}
+.sec th,.sec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sec th{font-family:Lexend,sans-serif;font-weight:500;background:var(--soft)}
+.hidden-adv{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:15px;padding:12px 0}
+</style>
+<section id="v-grammar" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#review">Review</a><span>›</span><span>Grammar notes</span></div>
+  <h2>Grammar notes</h2>
+  <div id="gramList"></div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:22px}
+</style>
+<footer class="foot"><div class="wrap">Self-Study Space · Global Success 10 · Units 2–5</div></footer>
+
+<script type="application/json" id="content">{"units": [{"n": 2, "title": "Humans and the Environment"}, {"n": 3, "title": "Music"}, {"n": 4, "title": "For a Better Community"}, {"n": 5, "title": "Inventions"}], "vocab": [{"id": "V2-01", "unit": 2, "units": [2], "word": "adopt", "pos": "v", "ipa": "/əˈdɒpt/", "meaning": "theo, chọn theo", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-02", "unit": 2, "units": [2], "word": "appliance", "pos": "n", "ipa": "/əˈplaɪəns/", "meaning": "thiết bị, dụng cụ", "family": "", "notes": "household/domestic appliances", "level": "Standard"}, {"id": "V2-03", "unit": 2, "units": [2], "word": "attend", "pos": "v", "ipa": "/əˈtend/", "meaning": "tham gia, tham dự", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-04", "unit": 2, "units": [2, 4], "word": "aware / awareness", "pos": "a / n", "ipa": "/əˈweə/ · /əˈweənəs/", "meaning": "nhận thức được, biết (a)\nsự nhận thức (n)", "family": "unaware (a) of – không biết", "notes": "aware of / awareness of\nenvironmental/social/political awareness\nraise sb's awareness about/of sth", "level": "Standard"}, {"id": "V2-05", "unit": 2, "units": [2], "word": "calculate", "pos": "v", "ipa": "/ˈkælkjəleɪt/", "meaning": "tính toán", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-06", "unit": 2, "units": [2], "word": "carbon footprint", "pos": "n", "ipa": "/ˌkɑːbən ˈfʊtprɪnt/", "meaning": "dấu chân carbon, vết carbon", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-07", "unit": 2, "units": [2], "word": "ceremony", "pos": "n", "ipa": "/ˈserəməni/", "meaning": "lễ, nghi lễ", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-08", "unit": 2, "units": [2], "word": "chemical", "pos": "n", "ipa": "/ˈkemɪkəl/", "meaning": "hoá chất", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-09", "unit": 2, "units": [2], "word": "compulsory", "pos": "a", "ipa": "/kəmˈpʌlsəri/", "meaning": "bắt buộc", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-10", "unit": 2, "units": [2], "word": "conclusion", "pos": "n", "ipa": "/kənˈkluːʒən/", "meaning": "sự kết luận, phần kết luận", "family": "", "notes": "in conclusion", "level": "Standard"}, {"id": "V2-11", "unit": 2, "units": [2], "word": "delivery", "pos": "n", "ipa": "/dɪˈlɪvəri/", "meaning": "việc vận chuyển, giao hàng", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-12", "unit": 2, "units": [2], "word": "difference", "pos": "n", "ipa": "/ˈdɪfərəns/", "meaning": "sự khác biệt", "family": "differ (v) from – khác biệt so với\ndifferent (a) from/to – khác biệt\nindifferent (a) to – [thái độ] thờ ơ, vô tâm\ndifferently (adv)\ndifferentiate (v) between – phân biệt, phân hoá\ndifferentiation (n)", "notes": "difference between/in", "level": "Standard"}, {"id": "V2-13", "unit": 2, "units": [2], "word": "eco-friendly", "pos": "a", "ipa": "/ˈiːkəʊ ˌfrendli/", "meaning": "thân thiện với môi trường", "family": "", "notes": "= environmentally-friendly", "level": "Standard"}, {"id": "V2-14", "unit": 2, "units": [2], "word": "electrical", "pos": "a", "ipa": "/ɪˈlektrɪkəl/", "meaning": "thuộc về điện; liên quan đến điện (kỹ thuật, mạch điện)", "family": "electric (a) – tạo ra điện, chạy bằng điện\nelectronic (a) – điện tử\nelectricity (n) – điện, điện năng\nelectrician (n) – thợ điện\nelectrify (v) – cung cấp điện\nelectrically (adv)", "notes": "electrical appliances, electrical engineer\nelectric vehicle (EV)", "level": "Standard"}, {"id": "V2-15", "unit": 2, "units": [2], "word": "emission", "pos": "n", "ipa": "/ɪˈmɪʃən/", "meaning": "sự thải ra, khí thải", "family": "emit (v) – phát ra, toả ra", "notes": "carbon/greenhouse gas emissions", "level": "Standard"}, {"id": "V2-16", "unit": 2, "units": [2], "word": "encourage", "pos": "v", "ipa": "/ɪnˈkʌrɪdʒ/", "meaning": "khuyến khích, động viên", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-17", "unit": 2, "units": [2], "word": "energy", "pos": "n", "ipa": "/ˈenədʒi/", "meaning": "năng lượng", "family": "", "notes": "energy bill", "level": "Standard"}, {"id": "V2-18", "unit": 2, "units": [2], "word": "estimate", "pos": "v", "ipa": "/ˈestɪmeɪt/", "meaning": "ước tính, ước lượng", "family": "", "notes": "estimate sth at sth – ước tính cái gì ở mức nào\nestimate (n) /ˈestəmət/", "level": "Standard"}, {"id": "V2-19", "unit": 2, "units": [2], "word": "explosion", "pos": "n", "ipa": "/ɪkˈspləʊʒən/", "meaning": "sự nổ, vụ nổ", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-20", "unit": 2, "units": [2], "word": "global", "pos": "a", "ipa": "/ˈɡləʊbl/", "meaning": "toàn cầu", "family": "globalize (v) – toàn cầu hóa\nglobalization (n) – sự toàn cầu hóa\nglobe (n) – quả địa cầu, thế giới\nglobally (adv) – trên phạm vi toàn cầu", "notes": "", "level": "Standard"}, {"id": "V2-21", "unit": 2, "units": [2], "word": "lifestyle", "pos": "n", "ipa": "/ˈlaɪfstaɪl/", "meaning": "lối sống", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-22", "unit": 2, "units": [2], "word": "material", "pos": "n", "ipa": "/məˈtɪəriəl/", "meaning": "vật liệu", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-23", "unit": 2, "units": [2], "word": "organic", "pos": "a", "ipa": "/ɔːˈɡænɪk/", "meaning": "hữu cơ", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-24", "unit": 2, "units": [2], "word": "reduce", "pos": "v", "ipa": "/rɪˈdjuːs/", "meaning": "làm giảm", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-25", "unit": 2, "units": [2], "word": "refillable", "pos": "a", "ipa": "/ˌriːˈfɪləbl/", "meaning": "có thể làm đầy lại", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-26", "unit": 2, "units": [2], "word": "reusable", "pos": "a", "ipa": "/ˌriːˈjuːzəbl/", "meaning": "có thể tái sử dụng", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-27", "unit": 2, "units": [2], "word": "sort", "pos": "v", "ipa": "/sɔːt/", "meaning": "phân loại", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-28", "unit": 2, "units": [2, 4], "word": "sustain / sustainable", "pos": "v / a", "ipa": "/səˈsteɪn/ · /səˈsteɪnəbəl/", "meaning": "duy trì, chống đỡ (v)\nbền vững, lâu dài; không gây hại cho môi trường (a)", "family": "sustainability (n) – sự bền vững, tính bền vững\nunsustainable (a) – không bền vững\nsustainably (adv) ≠ unsustainably (adv)", "notes": "", "level": "Standard"}, {"id": "V2-29", "unit": 2, "units": [2], "word": "temperature", "pos": "n", "ipa": "/ˈtemprətʃə/", "meaning": "nhiệt độ", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-30", "unit": 2, "units": [2], "word": "Youth Union", "pos": "n", "ipa": "/juːθ ˈjuːnjən/", "meaning": "Đoàn Thanh niên", "family": "", "notes": "", "level": "Standard"}, {"id": "V2-31", "unit": 2, "units": [2], "word": "achieve", "pos": "v", "ipa": "/əˈtʃiːv/", "meaning": "đạt được", "family": "achievement (n) – thành tựu, thành tích\nachievable (a) – có thể đạt được\nunachievable (a) – không thể đạt được", "notes": "", "level": "Standard"}, {"id": "V2-32", "unit": 2, "units": [2], "word": "action", "pos": "n", "ipa": "/ˈækʃn/", "meaning": "hành động", "family": "act (v) – hành động, diễn xuất\nactivity (n) – hoạt động\nactive (a) – năng động, tích cực\ninactive (a) – thụ động, không hoạt động\nactively (adv) ≠ inactively (adv)\nreact (v) to – phản ứng, phản xạ\nreaction (n) to", "notes": "take action on/against", "level": "Standard"}, {"id": "V2-33", "unit": 2, "units": [2, 5], "word": "affect / effect", "pos": "v / n", "ipa": "/əˈfekt/ · /ɪˈfekt/", "meaning": "ảnh hưởng đến (v)\ntác động, ảnh hưởng, hiệu ứng (n)", "family": "effective (a) ≠ ineffective (a) /ɪˈfektɪv/ – hiệu quả ≠ không hiệu quả\neffectively (adv) ≠ ineffectively (adv) /ɪˈfektɪvli/ – một cách hiệu quả\n(in)effectiveness (n) /ɪˈfektɪvnəs/ – tính hiệu quả", "notes": "effect (n) on/of\nhave a (positive/negative) effect on\ngreenhouse effect – hiệu ứng nhà kính\nside effect – tác dụng phụ, hậu quả không mong muốn", "level": "Standard"}, {"id": "V2-34", "unit": 2, "units": [2], "word": "avoid", "pos": "v", "ipa": "/əˈvɔɪd/", "meaning": "tránh, né tránh", "family": "avoidance (n) – sự né tránh\navoidable (a) – có thể tránh được\nunavoidable (a) – không thể tránh khỏi\nunavoidably (adv)", "notes": "avoid + Ving", "level": "Standard"}, {"id": "V2-35", "unit": 2, "units": [2], "word": "danger", "pos": "n", "ipa": "/ˈdeɪndʒə/", "meaning": "sự nguy hiểm", "family": "endanger (v) – gây nguy hiểm, làm nguy hiểm\ndangerous (a) – nguy hiểm\nendangered (a) – bị đe dọa, có nguy cơ tuyệt chủng\ndangerously (adv)", "notes": "danger of/from\nbe in danger of", "level": "Standard"}, {"id": "V2-36", "unit": 2, "units": [2], "word": "environment", "pos": "n", "ipa": "/ɪnˈvaɪrənmənt/", "meaning": "môi trường", "family": "environmentalist (n) – nhà hoạt động vì môi trường\nenvironmental (a) – thuộc về môi trường\nenvironmentally (adv)", "notes": "environmentally-friendly = eco-friendly", "level": "Standard"}, {"id": "V2-37", "unit": 2, "units": [2], "word": "nature", "pos": "n", "ipa": "/ˈneɪtʃə/", "meaning": "thiên nhiên, bản chất", "family": "natural (a) – tự nhiên\nunnatural (a) – không tự nhiên, gượng gạo\nnaturalness (n)\nnaturally (adv) ≠ unnaturally (adv)", "notes": "", "level": "Standard"}, {"id": "V2-38", "unit": 2, "units": [2], "word": "pollute", "pos": "v", "ipa": "/pəˈluːt/", "meaning": "làm ô nhiễm", "family": "pollution (n) – sự ô nhiễm\npollutant (n) – chất gây ô nhiễm\npolluted (a) – bị ô nhiễm\nunpolluted (a) – không bị ô nhiễm, trong lành", "notes": "pollute sth with sth", "level": "Standard"}, {"id": "V2-39", "unit": 2, "units": [2], "word": "produce", "pos": "v", "ipa": "/prəˈdjuːs/", "meaning": "sản xuất, tạo ra", "family": "produce (n, uncountable) – nông sản (agricultural/farm produce)\nproduct (n) – sản phẩm\nproduction (n) – sự sản xuất\nproducer (n) – nhà sản xuất\nproductive (a) – năng suất, hiệu quả\nunproductive (a) – không năng suất, không hiệu quả\ncounterproductive (a) – phản tác dụng\nproductively (adv)", "notes": "", "level": "Standard"}, {"id": "V2-40", "unit": 2, "units": [2], "word": "protect", "pos": "v", "ipa": "/prəˈtekt/", "meaning": "bảo vệ", "family": "protection (n) from/against – sự bảo vệ\nprotector (n) – người/vật bảo vệ\nprotective (a) of – mang tính bảo vệ, bảo hộ\nprotected (a) – được bảo vệ\nunprotected (a) – không được bảo vệ\nprotectively (adv)", "notes": "protect sb/sth from/against", "level": "Standard"}, {"id": "V3-01", "unit": 3, "units": [3], "word": "argument", "pos": "n", "ipa": "/ˈɑːɡjəmənt/", "meaning": "cuộc tranh cãi, lập luận", "family": "argue (v) with sb/about sth /ˈɑːɡjuː/ – tranh luận, cãi vả\nargumentative (a) /ˌɑːɡjəˈmentətɪv/ – mang tính tranh luận\narguable (a) /ˈɑːɡjuəbəl/ – đáng ngờ, có thể gây tranh cãi\narguably (adv)", "notes": "", "level": "Standard"}, {"id": "V3-02", "unit": 3, "units": [3], "word": "art", "pos": "n", "ipa": "/ɑːt/", "meaning": "nghệ thuật", "family": "artist (n) /ˈɑːtɪst/ – nghệ sĩ\nartistry (n) /ˈɑːtəstri/ – skill in a particular artistic activity\nartistic (a) /ɑːˈtɪstɪk/ – có tính nghệ thuật\nartistically (adv)", "notes": "", "level": "Standard"}, {"id": "V3-03", "unit": 3, "units": [3], "word": "award", "pos": "n", "ipa": "/əˈwɔːd/", "meaning": "giải thưởng, lễ trao giải", "family": "reward (n) /rɪˈwɔːd/ for (doing) sth / of $100 – phần thưởng (đền đáp công sức, lòng tốt)\nreward (v) sb with sth", "notes": "award (n) for\naward (v) sb sth / sth to sb", "level": "Standard"}, {"id": "V3-04", "unit": 3, "units": [3], "word": "bamboo clapper", "pos": "n", "ipa": "/bæmˈbuː ˈklæpər/", "meaning": "phách tre", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-05", "unit": 3, "units": [3], "word": "chant", "pos": "v", "ipa": "/tʃɑːnt/ (UK), /tʃænt/ (US)", "meaning": "tụng kinh, hát theo, hô khẩu hiệu", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-06", "unit": 3, "units": [3], "word": "compete", "pos": "v", "ipa": "/kəmˈpiːt/", "meaning": "thi đấu, cạnh tranh", "family": "competition (n) /ˌkɒmpəˈtɪʃən/ – cuộc thi, sự cạnh tranh\ncompetitor (n) /kəmˈpetɪtə/ – đối thủ cạnh tranh\ncompetitive (a) /kəmˈpetətɪv/ – mang tính cạnh tranh\ncompetitively (adv)", "notes": "compete against/with sb", "level": "Standard"}, {"id": "V3-07", "unit": 3, "units": [3], "word": "compose", "pos": "v", "ipa": "/kəmˈpəʊz/", "meaning": "sáng tác", "family": "composer (n) /kəmˈpəʊzə/ – nhà soạn nhạc\ncomposition (n) /ˌkɒmpəˈzɪʃən/ – bản nhạc, tác phẩm [C], việc sáng tác [U]", "notes": "", "level": "Standard"}, {"id": "V3-08", "unit": 3, "units": [3], "word": "costume", "pos": "n", "ipa": "/ˈkɒstʃuːm/ (UK), /ˈkɑːstuːm/ (US)", "meaning": "trang phục", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-09", "unit": 3, "units": [3], "word": "culture", "pos": "n", "ipa": "/ˈkʌltʃə/", "meaning": "văn hoá", "family": "cultural (a) /ˈkʌltʃərəl/ – thuộc về văn hoá\nculturally (adv) /ˈkʌltʃərəli/", "notes": "", "level": "Standard"}, {"id": "V3-10", "unit": 3, "units": [3], "word": "eliminate", "pos": "v", "ipa": "/ɪˈlɪməneɪt/", "meaning": "loại bỏ, loại trừ", "family": "elimination (n) /ɪˌlɪməˈneɪʃən/ – việc loại bỏ", "notes": "eliminate from\nbe eliminated from", "level": "Standard"}, {"id": "V3-11", "unit": 3, "units": [3], "word": "famous", "pos": "a", "ipa": "/ˈfeɪməs/", "meaning": "nổi tiếng", "family": "infamous (a) /ˈɪnfəməs/ – mang tiếng xấu\nfame (n) /feɪm/ – danh tiếng", "notes": "famous for sth / as sb", "level": "Standard"}, {"id": "V3-12", "unit": 3, "units": [3], "word": "gong", "pos": "n", "ipa": "/ɡɒŋ/ (UK), /ɡɑːŋ/ (US)", "meaning": "cồng, chiêng", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-13", "unit": 3, "units": [3], "word": "instrument", "pos": "n", "ipa": "/ˈɪnstrəmənt/", "meaning": "nhạc cụ, công cụ", "family": "instrumentalist (n) /ˌɪnstrəˈmentəlɪst/ – nhạc công\ninstrumental (a) /ˌɪnstrəˈmentəl/ – thuộc về nhạc cụ", "notes": "", "level": "Standard"}, {"id": "V3-14", "unit": 3, "units": [3], "word": "judge", "pos": "n, v", "ipa": "/dʒʌdʒ/", "meaning": "giám khảo (n); đánh giá, phán xét (v)", "family": "judgement/judgment (n) /ˈdʒʌdʒmənt/ – sự xem xét, sự đánh giá\njudgemental/judgmental (a) about /dʒʌdʒˈmentəl/ – hay phán xét", "notes": "", "level": "Standard"}, {"id": "V3-15", "unit": 3, "units": [3], "word": "moon-shaped lute", "pos": "n", "ipa": "/muːn ʃeɪpt luːt/", "meaning": "đàn nguyệt", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-16", "unit": 3, "units": [3], "word": "music", "pos": "n", "ipa": "/ˈmjuːzɪk/", "meaning": "âm nhạc", "family": "musician (n) /mjuːˈzɪʃən/ – nhạc sĩ\nmusical (n) /ˈmjuːzɪkəl/ – vở nhạc kịch\nmusical (a) – thuộc về âm nhạc, có năng khiếu về nhạc\nunmusical (a) /ˌʌnˈmjuːzɪkəl/ – không có năng khiếu âm nhạc, chói tai\nmusically ≠ unmusically (adv) /ˈmjuːzɪkli/", "notes": "", "level": "Standard"}, {"id": "V3-17", "unit": 3, "units": [3], "word": "participate", "pos": "v", "ipa": "/pɑːˈtɪsɪpeɪt/", "meaning": "take part in, join", "family": "", "notes": "participate in", "level": "Standard"}, {"id": "V3-18", "unit": 3, "units": [3], "word": "perform", "pos": "v", "ipa": "/pəˈfɔːm/", "meaning": "biểu diễn, thực hiện", "family": "performance (n) of /pəˈfɔːməns/ – màn biểu diễn\nperformer (n) /pəˈfɔːmə/ – người biểu diễn", "notes": "", "level": "Standard"}, {"id": "V3-19", "unit": 3, "units": [3], "word": "popular", "pos": "a", "ipa": "/ˈpɒpjələ/", "meaning": "liked by a lot of people", "family": "unpopular (a) with/among – not liked by most people\npopularity (n) of – sự phổ biến\npopularize (v) – đại chúng hóa, làm cho phổ biến\npopularly ≠ unpopularly (adv)", "notes": "popular with/among sb\ngain/grow/increase in popularity", "level": "Standard"}, {"id": "V3-20", "unit": 3, "units": [3], "word": "praise", "pos": "v", "ipa": "/preɪz/", "meaning": "khen ngợi", "family": "praise (n) – lời khen", "notes": "praise sb/sth for (doing) sth", "level": "Standard"}, {"id": "V3-21", "unit": 3, "units": [3], "word": "psychic/psychical", "pos": "a", "ipa": "/ˈsaɪkɪk/", "meaning": "thuộc tâm linh, ngoại cảm", "family": "psychic (n) – nhà ngoại cảm", "notes": "", "level": "Standard"}, {"id": "V3-22", "unit": 3, "units": [3], "word": "recording", "pos": "n", "ipa": "/rɪˈkɔːdɪŋ/", "meaning": "bản thu âm", "family": "record (n) of /ˈrekɔːd/ – tài liệu ghi chép (information)\nrecord (v) /rɪˈkɔːd/ – thu âm, ghi hình\nrecorder (n) /rɪˈkɔːdə/ – thiết bị thu âm\nrecorded (a) /rɪˈkɔːdɪd/ – đã được ghi lại\nunrecorded (a) /ˌʌnrɪˈkɔːdɪd/ – chưa được ghi lại", "notes": "recording of", "level": "Standard"}, {"id": "V3-23", "unit": 3, "units": [3], "word": "runner-up", "pos": "n", "ipa": "/ˌrʌnərˈʌp/", "meaning": "á quân", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-24", "unit": 3, "units": [3], "word": "semi-final", "pos": "a, n", "ipa": "/ˌsemiˈfaɪnəl/", "meaning": "thuộc bán kết (a); trận bán kết (n)", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-25", "unit": 3, "units": [3], "word": "talented", "pos": "a", "ipa": "/ˈtæləntɪd/", "meaning": "tài năng", "family": "talent (n) for /ˈtælənt/ – tài năng, người có tài", "notes": "", "level": "Standard"}, {"id": "V3-26", "unit": 3, "units": [3], "word": "view", "pos": "n, v", "ipa": "/vjuː/", "meaning": "quang cảnh, quan điểm (n); xem, nhìn nhận (v)", "family": "", "notes": "", "level": "Standard"}, {"id": "V3-27", "unit": 3, "units": [3], "word": "worship", "pos": "n, v", "ipa": "/ˈwɜːʃɪp/", "meaning": "sự thờ cúng (n); tôn thờ, ngưỡng mộ (v)", "family": "worshipper (n)", "notes": "", "level": "Standard"}, {"id": "V4-01", "unit": 4, "units": [4], "word": "ability = capacity", "pos": "n", "ipa": "/əˈbɪləti/", "meaning": "khả năng", "family": "able (a) /ˈeɪbəl/ ≠ unable (a)\ncapable (a) /ˈkeɪpəbəl/ ≠ incapable (a)", "notes": "ability/capacity to V0\nbe able to V0 = be capable of Ving", "level": "Standard"}, {"id": "V4-02", "unit": 4, "units": [4], "word": "access", "pos": "v", "ipa": "/ˈækses/", "meaning": "tiếp cận, truy cập", "family": "access (n) to – cách tiếp cận, sự tiếp cận\naccessible (a) ≠ inaccessible (a) /əkˈsesəbəl/ – có thể tiếp cận được\naccessibly (adv) ≠ inaccessibly (adv)\naccessibility (n) /əkˌsesəˈbɪləti/", "notes": "", "level": "Standard"}, {"id": "V4-03", "unit": 4, "units": [4], "word": "advertisement = advert", "pos": "n", "ipa": "/ədˈvɜːtɪsmənt/ (UK), /ˌædvərˈtaɪzmənt/ (US)", "meaning": "bài quảng cáo", "family": "advertise (v) – quảng cáo\nadvertising (n) – việc quảng cáo, ngành quảng cáo\nadvertiser (n) – người quảng cáo", "notes": "", "level": "Standard"}, {"id": "V4-04", "unit": 4, "units": [4], "word": "announce", "pos": "v", "ipa": "/əˈnaʊns/", "meaning": "thông báo", "family": "announcement (n) about /əˈnaʊnsmənt/ – thông báo, bảng tin", "notes": "", "level": "Standard"}, {"id": "V4-05", "unit": 4, "units": [4, 5], "word": "apply", "pos": "v", "ipa": "/əˈplaɪ/", "meaning": "ứng tuyển, áp dụng", "family": "application (n) for /ˌæplɪˈkeɪʃn/ – đơn ứng tuyển, ứng dụng\napplicant (n) for /ˈæplɪkənt/ – ứng viên\napplicable (a) to ≠ inapplicable (a) /ˈæplɪkəbl/ – có thể áp dụng được", "notes": "apply for/to", "level": "Standard"}, {"id": "V4-06", "unit": 4, "units": [4], "word": "benefit", "pos": "n", "ipa": "/ˈbenəfɪt/", "meaning": "lợi ích", "family": "benefit (v) (from) – đạt được lợi ích từ\nbeneficial (a) to/for ≠ unbeneficial (a) /ˌbenɪˈfɪʃəl/ – có lợi ≠ không có lợi\nbeneficially (adv)\nbeneficiary (n) of /ˌbenəˈfɪʃəri/ – người thụ hưởng", "notes": "benefit of", "level": "Standard"}, {"id": "V4-07", "unit": 4, "units": [4], "word": "charity", "pos": "n", "ipa": "/ˈtʃærəti/", "meaning": "tổ chức từ thiện", "family": "charitable (a) /ˈtʃærətəbl/ – thuộc tổ chức từ thiện", "notes": "", "level": "Standard"}, {"id": "V4-08", "unit": 4, "units": [4], "word": "community", "pos": "n", "ipa": "/kəˈmjuːnəti/", "meaning": "cộng đồng", "family": "communal (a) – mang tính chung, thuộc về cộng đồng", "notes": "community service/work/development", "level": "Standard"}, {"id": "V4-09", "unit": 4, "units": [4], "word": "develop", "pos": "v", "ipa": "/dɪˈveləp/", "meaning": "mở rộng, phát triển", "family": "developing (a) /dɪˈveləpɪŋ/ – đang phát triển\ndeveloped (a) /dɪˈveləpt/ – phát triển\nunderdeveloped (a) /ˌʌndədɪˈveləpt/ – kém phát triển, chưa phát triển đầy đủ\ndeveloper (n) /dɪˈveləpər/ – nhà phát triển\ndevelopment (n) /dɪˈveləpmənt/ – sự phát triển\ndevelopmental (a) /dɪˌveləpˈmentl/ – liên quan đến sự phát triển", "notes": "", "level": "Standard"}, {"id": "V4-10", "unit": 4, "units": [4], "word": "distribute", "pos": "v", "ipa": "/dɪˈstrɪbjuːt/", "meaning": "phân phối, phân phát", "family": "distribution (n) of /ˌdɪstrəˈbjuːʃən/ – sự phân phối\ndistributor (n) /dɪˈstrɪbjətə/ – nhà phân phối\ndistributive (a) – liên quan đến việc phân phối", "notes": "distribute sth to sb/sth", "level": "Standard"}, {"id": "V4-11", "unit": 4, "units": [4], "word": "donate", "pos": "v", "ipa": "/dəʊˈneɪt/", "meaning": "tặng, quyên tặng, quyên góp", "family": "donation (n) /dəʊˈneɪʃn/ – đồ quyên góp, sự quyên góp\ndonor (n) /ˈdəʊnə/ – nhà hảo tâm, người quyên góp", "notes": "", "level": "Standard"}, {"id": "V4-12", "unit": 4, "units": [4], "word": "endless", "pos": "a", "ipa": "/ˈendləs/", "meaning": "vô tận, liên tục", "family": "", "notes": "", "level": "Standard"}, {"id": "V4-13", "unit": 4, "units": [4], "word": "generous", "pos": "a", "ipa": "/ˈdʒenərəs/", "meaning": "tốt bụng", "family": "generously (adv)\ngenerosity (n) to /ˌdʒenəˈrɒsəti/", "notes": "generous to", "level": "Standard"}, {"id": "V4-14", "unit": 4, "units": [4, 5], "word": "inform", "pos": "v", "ipa": "/ɪnˈfɔːm/", "meaning": "thông báo", "family": "information (n) /ˌɪnfəˈmeɪʃn/ – thông tin\ndisinformation (n) >< misinformation (n) – thông tin sai lệch có chủ đích >< vô ý\ninformed (a) ≠ uninformed (a) /ɪnˈfɔːmd/ – am hiểu; được cung cấp đầy đủ thông tin\ninformative (a) /ɪnˈfɔːmətɪv/ – chứa nhiều thông tin hữu ích", "notes": "inform sb of/about sth\ninformed decision", "level": "Standard"}, {"id": "V4-15", "unit": 4, "units": [4, 5], "word": "measure", "pos": "v, n", "ipa": "/ˈmeʒə/", "meaning": "đo lường", "family": "measurable (a) /ˈmeʒərəbəl/ – có thể đo lường được, đáng kể\nimmeasurable (a) /ɪˈmeʒərəbəl/ – nhiều đến mức không thể đo đếm được\nmeasured (a) – có tính toán kỹ\nmeasurement (n) /ˈmeʒəmənt/", "notes": "", "level": "Standard"}, {"id": "V4-16", "unit": 4, "units": [4], "word": "offer", "pos": "v", "ipa": "/ˈɒfə/", "meaning": "đem đến cái gì cho ai", "family": "", "notes": "offer sth to sb = offer sb sth", "level": "Standard"}, {"id": "V4-17", "unit": 4, "units": [4], "word": "organise/organize", "pos": "v", "ipa": "/ˈɔːɡənaɪz/", "meaning": "tổ chức", "family": "organiser (n) /ˈɔːɡənaɪzə/ – ban tổ chức\norganised (a) /ˈɔːɡənaɪzd/ – được tổ chức, sắp xếp kỹ\norganisational (a) – thuộc về tổ chức\norganisation (n) /ˌɔːɡənaɪˈzeɪʃən/ – tổ chức", "notes": "NPO (non-profit organisation) – tổ chức phi lợi nhuận\nNGO (non-governmental organisation) – tổ chức phi chính phủ", "level": "Standard"}, {"id": "V4-18", "unit": 4, "units": [4], "word": "orphanage", "pos": "n", "ipa": "/ˈɔːfənɪdʒ/", "meaning": "trại trẻ mồ côi", "family": "orphan (n) /ˈɔːfn/ – trẻ mồ côi", "notes": "", "level": "Standard"}, {"id": "V4-19", "unit": 4, "units": [4, 5], "word": "power", "pos": "n", "ipa": "/ˈpaʊə/", "meaning": "quyền lực, sức mạnh, sự kiểm soát", "family": "powerful (a) ≠ powerless (a) /ˈpaʊəfəl/ – strong, important\nempower (v) /ɪmˈpaʊə/ – trao quyền\nempowerment (n) – sự trao quyền", "notes": "", "level": "Standard"}, {"id": "V4-20", "unit": 4, "units": [4], "word": "practice | practise", "pos": "n, v | v", "ipa": "/ˈpræktɪs/", "meaning": "thực hành, luyện tập", "family": "practised/practiced (a) /ˈpræktɪst/ – thuần thục, thành thạo\npractical (a) ≠ impractical (a) /ˈpræktɪkəl/ – thực tế ≠ phi thực tế\npractically (adv) ≠ impractically (adv)\npracticality (n) /ˌpræktɪˈkæləti/", "notes": "", "level": "Standard"}, {"id": "V4-21", "unit": 4, "units": [4], "word": "preserve", "pos": "v", "ipa": "/prɪˈzɜːv/", "meaning": "bảo tồn, gìn giữ", "family": "preserved (a) ≠ unpreserved (a) – được bảo tồn, giữ gìn\npreserver (n)\npreservation (n) of /ˌprezəˈveɪʃən/ – sự bảo tồn", "notes": "", "level": "Standard"}, {"id": "V4-22", "unit": 4, "units": [4], "word": "privilege", "pos": "n", "ipa": "/ˈprɪvəlɪdʒ/", "meaning": "đặc quyền, ưu tiên", "family": "privileged (a) ≠ underprivileged (a) /ˈprɪvəlɪdʒd/ – có đặc quyền ≠ thiệt thòi, kém may mắn", "notes": "privilege of", "level": "Standard"}, {"id": "V4-23", "unit": 4, "units": [4], "word": "rely", "pos": "v", "ipa": "/rɪˈlaɪ/", "meaning": "tin tưởng, phụ thuộc", "family": "reliant (a) on – lệ thuộc\nreliable (a) ≠ unreliable (a) /rɪˈlaɪəbəl/ – đáng tin cậy\nreliably (adv)\nreliability (n) /rɪˌlaɪəˈbɪləti/", "notes": "rely on", "level": "Standard"}, {"id": "V4-24", "unit": 4, "units": [4], "word": "remote", "pos": "a", "ipa": "/rɪˈməʊt/", "meaning": "xa xôi", "family": "", "notes": "remote areas", "level": "Standard"}, {"id": "V4-25", "unit": 4, "units": [4], "word": "report", "pos": "v, n", "ipa": "/rɪˈpɔːt/", "meaning": "báo cáo, tường thuật", "family": "reporter (n) /rɪˈpɔːtə/ – phóng viên\nreporting (n) /rɪˈpɔːtɪŋ/ – phóng sự, việc đưa tin\nunreported (a) /ˌʌnrɪˈpɔːtɪd/ – không được báo cáo, chưa được ghi nhận\nreportedly (adv) /rɪˈpɔːtɪdli/ – theo như đưa tin, được cho là", "notes": "report on", "level": "Standard"}, {"id": "V4-26", "unit": 4, "units": [4], "word": "succeed", "pos": "v", "ipa": "/səkˈsiːd/", "meaning": "thành công", "family": "successful (a) ≠ unsuccessful (a)\nsuccessfully (adv) ≠ unsuccessfully (adv)", "notes": "succeed in", "level": "Standard"}, {"id": "V4-27", "unit": 4, "units": [4], "word": "understand ≠ misunderstand", "pos": "v", "ipa": "/ˌʌndəˈstænd/", "meaning": "hiểu ≠ hiểu lầm", "family": "understanding ≠ misunderstanding (n) /ˌʌndəˈstændɪŋ/ – sự hiểu biết, kiến thức\nunderstanding (a) – sympathetic and kind\nunderstandable (a) /ˌʌndəˈstændəbəl/ – normal, reasonable, có thể hiểu được\nunderstandably (adv)", "notes": "", "level": "Standard"}, {"id": "V4-28", "unit": 4, "units": [4], "word": "vocation", "pos": "n", "ipa": "/vəʊˈkeɪʃən/", "meaning": "sứ mệnh, nghề nghiệp gắn với đam mê", "family": "vocational (a) /vəʊˈkeɪʃənəl/ – liên quan đến nghề", "notes": "vocational training", "level": "Standard"}, {"id": "V4-29", "unit": 4, "units": [4], "word": "volunteer", "pos": "v, n", "ipa": "/ˌvɒlənˈtɪə/", "meaning": "tình nguyện (v); tình nguyện viên (n)", "family": "volunteering (n)\nvoluntary (a) ≠ involuntary (a) /ˈvɒləntəri/ – tình nguyện, tự nguyện\nvoluntarily (adv) ≠ involuntarily (adv) /ˈvɒləntərəli/", "notes": "", "level": "Standard"}, {"id": "V5-01", "unit": 5, "units": [5], "word": "3D printing", "pos": "n", "ipa": "/θriː di ˈprɪntɪŋ/", "meaning": "công nghệ, kỹ thuật in 3D", "family": "3D printer (n) – máy in 3D", "notes": "", "level": "Standard"}, {"id": "V5-02", "unit": 5, "units": [5], "word": "advance", "pos": "v", "ipa": "/ədˈvɑːns/", "meaning": "tiến bộ, phát triển", "family": "advance (n) in sth – bước tiến, tiến bộ (thành tựu, cụ thể)\nadvanced (a) /ədˈvɑːnst/ – tiên tiến, hiện đại, trình độ cao\nadvancement (n) of /ədˈvɑːnsmənt/ – sự tiến bộ, sự phát triển (quá trình chung)", "notes": "", "level": "Standard"}, {"id": "V5-03", "unit": 5, "units": [5], "word": "Artificial Intelligence (AI)", "pos": "n", "ipa": "/ˌɑːrtəˈfɪʃəl ɪnˈtelədʒəns/", "meaning": "trí tuệ nhân tạo", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-04", "unit": 5, "units": [5], "word": "automatic", "pos": "a", "ipa": "/ˌɔːtəˈmætɪk/", "meaning": "tự động (thiết bị)", "family": "automate (v) /ˈɔːtəmeɪt/ – tự động hóa\nautomated (a) /ˈɔːtəmeɪtɪd/ – được tự động hóa (quy trình, nhiệm vụ)\nautomation (n) /ˌɔːtəˈmeɪʃən/ – sự tự động hóa\nautomatically (adv) /ˌɔːtəˈmætɪkli/", "notes": "", "level": "Standard"}, {"id": "V5-05", "unit": 5, "units": [5], "word": "charge", "pos": "v, n", "ipa": "/tʃɑːdʒ/", "meaning": "ra giá, nạp điện", "family": "discharge (v, n) /dɪsˈtʃɑːrdʒ/ – phóng điện, thải ra", "notes": "", "level": "Standard"}, {"id": "V5-06", "unit": 5, "units": [5], "word": "communicate", "pos": "v", "ipa": "/kəˈmjuːnɪkeɪt/", "meaning": "giao tiếp, liên lạc, truyền đạt (ý tưởng)", "family": "communication (n) /kəˌmjuːnɪˈkeɪʃən/ – sự giao tiếp, liên lạc, truyền thông\ncommunicator (n) /kəˈmjuːnəkeɪtə/ – người giao tiếp, người/thiết bị truyền tin\ncommunicative (a) /kəˈmjuːnəkətɪv/ – hoạt ngôn, có khả năng giao tiếp tốt", "notes": "communicate with", "level": "Standard"}, {"id": "V5-07", "unit": 5, "units": [5], "word": "display", "pos": "v, n", "ipa": "/dɪˈspleɪ/", "meaning": "hiển thị", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-08", "unit": 5, "units": [5], "word": "drive", "pos": "v", "ipa": "/draɪv/", "meaning": "lái", "family": "driverless (a) /ˈdraɪvələs/ – không người lái", "notes": "", "level": "Standard"}, {"id": "V5-09", "unit": 5, "units": [5], "word": "e-reader", "pos": "n", "ipa": "/ˈiː riːdə(r)/", "meaning": "thiết bị đọc sách điện tử", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-10", "unit": 5, "units": [5], "word": "education", "pos": "n", "ipa": "/ˌedʒəˈkeɪʃən/", "meaning": "giáo dục", "family": "educate (v) /ˈedʒukeɪt/ – giáo dục, dạy dỗ\neducational (a) /ˌedʒəˈkeɪʃənəl/ – thuộc giáo dục\neducative (a) /ˈedʒəkeɪtɪv/ – có tính giáo dục\neducated (a) /ˈedʒəkeɪtɪd/ – được đào tạo, có học thức", "notes": "educational apps/games\neducated people", "level": "Standard"}, {"id": "V5-11", "unit": 5, "units": [5], "word": "emotion", "pos": "n", "ipa": "/ɪˈməʊʃən/", "meaning": "cảm xúc", "family": "emotional (a) /ɪˈməʊʃənəl/ – thuộc về cảm xúc, xúc động\nunemotional (a) /ˌʌnɪˈməʊʃənəl/ – not showing your feelings\nemotionally (adv)", "notes": "", "level": "Standard"}, {"id": "V5-12", "unit": 5, "units": [5], "word": "equip", "pos": "v", "ipa": "/ɪˈkwɪp/", "meaning": "trang bị", "family": "equipment (n) /ɪˈkwɪpmənt/ – thiết bị\nequipped (a) ≠ unequipped (a) /ɪˈkwɪpt/ – được trang bị", "notes": "", "level": "Standard"}, {"id": "V5-13", "unit": 5, "units": [5], "word": "experiment", "pos": "v, n", "ipa": "/ɪkˈsperɪmənt/", "meaning": "(cuộc) thí nghiệm", "family": "experimental (a) /ɪkˌsperəˈmentl/\nexperimentally (adv) /ɪkˌsperəˈmentli/", "notes": "do/conduct/carry out an experiment – tiến hành cuộc thí nghiệm", "level": "Standard"}, {"id": "V5-14", "unit": 5, "units": [5], "word": "express", "pos": "v", "ipa": "/ɪkˈspres/", "meaning": "thể hiện, biểu lộ", "family": "expression (n) /ɪkˈspreʃən/ – nét mặt", "notes": "", "level": "Standard"}, {"id": "V5-15", "unit": 5, "units": [5], "word": "flight", "pos": "n", "ipa": "/flaɪt/", "meaning": "chuyến bay", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-16", "unit": 5, "units": [5], "word": "furniture", "pos": "n, uncountable", "ipa": "/ˈfɜːnɪtʃə(r)/", "meaning": "đồ nội thất", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-17", "unit": 5, "units": [5], "word": "install ≠ uninstall", "pos": "v", "ipa": "/ɪnˈstɔːl/", "meaning": "cài đặt, lắp đặt ≠ gỡ cài đặt, tháo dỡ", "family": "installation (n) – việc lắp đặt", "notes": "installation fee – chi phí lắp đặt", "level": "Standard"}, {"id": "V5-18", "unit": 5, "units": [5], "word": "invent", "pos": "v", "ipa": "/ɪnˈvent/", "meaning": "phát minh, sáng chế", "family": "invention (n) /ɪnˈvenʃn/ – sự phát minh; phát minh\ninventor (n) /ɪnˈventər/ – nhà phát minh\ninventive (a) /ɪnˈventɪv/ – sáng tạo, có óc phát minh\ninventively (adv) /ɪnˈventɪvli/ – một cách sáng tạo\ninventiveness (n) /ɪnˈventɪvnəs/ – tính sáng tạo", "notes": "", "level": "Standard"}, {"id": "V5-19", "unit": 5, "units": [5], "word": "laboratory", "pos": "n", "ipa": "/ləˈbɒrətri/", "meaning": "phòng thí nghiệm", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-20", "unit": 5, "units": [5], "word": "memory", "pos": "n", "ipa": "/ˈmeməri/", "meaning": "bộ nhớ, trí nhớ", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-21", "unit": 5, "units": [5], "word": "process", "pos": "v, n", "ipa": "/ˈprəʊses/", "meaning": "xử lý (v); quy trình (n)", "family": "processor (n) /ˈprəʊsesə(r)/ – bộ xử lý (máy tính)\nprocessing (a, n) /ˈprəʊsesɪŋ/ – đang xử lý (a); sự xử lý (n)\nprocessed (a) /ˈprəʊsest/ – đã qua xử lý", "notes": "processor speed\ncentral processing unit (CPU)", "level": "Standard"}, {"id": "V5-22", "unit": 5, "units": [5], "word": "RAM (random-access memory)", "pos": "n", "ipa": "/ræm/", "meaning": "bộ nhớ truy cập ngẫu nhiên", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-23", "unit": 5, "units": [5], "word": "science", "pos": "n", "ipa": "/ˈsaɪəns/", "meaning": "khoa học", "family": "scientist (n) /ˈsaɪəntɪst/ – nhà khoa học\nscientific (a) /ˌsaɪənˈtɪfɪk/ – thuộc về khoa học\nscientifically (adv) /ˌsaɪənˈtɪfɪkli/ – một cách khoa học", "notes": "scientific research", "level": "Standard"}, {"id": "V5-24", "unit": 5, "units": [5], "word": "software", "pos": "n", "ipa": "/ˈsɒftweə/", "meaning": "phần mềm", "family": "hardware (n) /ˈhɑːdweə/ – phần cứng", "notes": "", "level": "Standard"}, {"id": "V5-25", "unit": 5, "units": [5], "word": "stain", "pos": "v, n", "ipa": "/steɪn/", "meaning": "làm bẩn (v); vết bẩn (n)", "family": "stainless (a) /ˈsteɪnləs/ – [vật] không gỉ; [người] morally good", "notes": "", "level": "Standard"}, {"id": "V5-26", "unit": 5, "units": [5], "word": "storage space", "pos": "n", "ipa": "/ˈstɔːrɪdʒ speɪs/", "meaning": "dung lượng lưu trữ", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-27", "unit": 5, "units": [5], "word": "three-dimensional object", "pos": "n", "ipa": "/ˌθriː daɪmenʃənəl ˈɑːbdʒekt/", "meaning": "vật thể 3 chiều", "family": "dimension (n) – chiều, kích thước", "notes": "", "level": "Standard"}, {"id": "V5-28", "unit": 5, "units": [5], "word": "vacuum cleaner", "pos": "n", "ipa": "/ˈvækjuːm ˈkliːnə(r)/", "meaning": "máy hút bụi", "family": "", "notes": "", "level": "Standard"}, {"id": "V5-29", "unit": 5, "units": [5], "word": "value", "pos": "n", "ipa": "/ˈvæljuː/", "meaning": "giá trị", "family": "value (v) sb/sth for sth – trân trọng\nvaluable (a) /ˈvæljəbəl/ – có giá trị cao, quan trọng\nvalueless (a) /ˈvæljuːləs/ – không có giá trị\ninvaluable (a) /ɪnˈvæljuəbl/ – vô giá", "notes": "value of/to", "level": "Standard"}, {"id": "V5-30", "unit": 5, "units": [5], "word": "wipe away", "pos": "phr v", "ipa": "/waɪp əˈweɪ/", "meaning": "tẩy, lau sạch", "family": "", "notes": "", "level": "Standard"}], "phrases": [{"id": "P2-01", "unit": 2, "units": [2], "phrase": "aim to do sth = aim at doing sth\naim for sth", "meaning": "nhằm mục đích làm gì\nhướng tới, nhắm tới cái gì", "example": "", "level": "Standard"}, {"id": "P2-02", "unit": 2, "units": [2], "phrase": "attract sb's attention", "meaning": "thu hút sự chú ý của ai", "example": "", "level": "Standard"}, {"id": "P2-03", "unit": 2, "units": [2], "phrase": "be able to do sth\nbe capable of doing sth", "meaning": "có khả năng làm gì", "example": "", "level": "Standard"}, {"id": "P2-04", "unit": 2, "units": [2], "phrase": "be based on sth", "meaning": "dựa trên cái gì", "example": "", "level": "Standard"}, {"id": "P2-05", "unit": 2, "units": [2], "phrase": "be keen on (doing) sth\nbe keen to do sth", "meaning": "thích, say mê (làm) cái gì\nháo hức, mong muốn làm gì", "example": "", "level": "Standard"}, {"id": "P2-06", "unit": 2, "units": [2], "phrase": "be used to do sth = be used for doing sth\nbe used to doing sth\nused to do sth", "meaning": "được dùng để làm gì\nquen với việc làm gì\nđã từng làm gì (thói quen trong quá khứ)", "example": "", "level": "Standard"}, {"id": "P2-07", "unit": 2, "units": [2], "phrase": "break down (phr v)", "meaning": "phân huỷ; hỏng, ngừng hoạt động (máy móc)", "example": "", "level": "Standard"}, {"id": "P2-08", "unit": 2, "units": [2], "phrase": "bring about (phr v)", "meaning": "mang lại, gây ra", "example": "", "level": "Standard"}, {"id": "P2-09", "unit": 2, "units": [2], "phrase": "cause damage to sth", "meaning": "gây thiệt hại cho cái gì", "example": "", "level": "Standard"}, {"id": "P2-10", "unit": 2, "units": [2], "phrase": "clean up (phr v)", "meaning": "dọn dẹp sạch sẽ", "example": "", "level": "Standard"}, {"id": "P2-11", "unit": 2, "units": [2], "phrase": "cut down on (phr v)", "meaning": "cắt giảm (lượng dùng)", "example": "", "level": "Standard"}, {"id": "P2-12", "unit": 2, "units": [2], "phrase": "decide to do sth\n= make a decision to do sth\n= make a decision about/on sth", "meaning": "quyết định làm gì\nquyết định về việc gì (about/on)", "example": "", "level": "Standard"}, {"id": "P2-13", "unit": 2, "units": [2], "phrase": "encourage sb to do sth\nencourage sb in sth", "meaning": "khuyến khích ai làm gì\nđộng viên, ủng hộ ai trong việc gì", "example": "", "level": "Standard"}, {"id": "P2-14", "unit": 2, "units": [2], "phrase": "give a presentation on sth", "meaning": "thuyết trình về chủ đề gì", "example": "", "level": "Standard"}, {"id": "P2-15", "unit": 2, "units": [2], "phrase": "go/live green\n= adopt a green lifestyle", "meaning": "sống xanh, theo lối sống thân thiện với môi trường", "example": "", "level": "Standard"}, {"id": "P2-16", "unit": 2, "units": [2], "phrase": "have an impact/effect on", "meaning": "có tác động/ảnh hưởng đến", "example": "", "level": "Standard"}, {"id": "P2-17", "unit": 2, "units": [2], "phrase": "lead to", "meaning": "dẫn đến", "example": "", "level": "Standard"}, {"id": "P2-18", "unit": 2, "units": [2], "phrase": "in use", "meaning": "đang được sử dụng", "example": "", "level": "Standard"}, {"id": "P2-19", "unit": 2, "units": [2], "phrase": "make a choice to do sth", "meaning": "lựa chọn làm gì", "example": "", "level": "Standard"}, {"id": "P2-20", "unit": 2, "units": [2], "phrase": "make a difference", "meaning": "tạo ra sự khác biệt (tích cực)", "example": "", "level": "Standard"}, {"id": "P2-21", "unit": 2, "units": [2], "phrase": "pick up (phr v)", "meaning": "nhặt lên (rác, đồ vật…)", "example": "", "level": "Standard"}, {"id": "P2-22", "unit": 2, "units": [2], "phrase": "raise sb's awareness of sth", "meaning": "nâng cao nhận thức của ai về điều gì", "example": "", "level": "Standard"}, {"id": "P2-23", "unit": 2, "units": [2], "phrase": "remember to do sth\nremember doing sth", "meaning": "nhớ phải làm gì\nnhớ là đã làm gì", "example": "", "level": "Standard"}, {"id": "P2-24", "unit": 2, "units": [2], "phrase": "remind sb to do sth\nremind sb of sb/sth", "meaning": "nhắc ai làm gì\nlàm ai nhớ đến ai/cái gì", "example": "", "level": "Standard"}, {"id": "P2-25", "unit": 2, "units": [2], "phrase": "result in\nresult from", "meaning": "dẫn đến, gây ra (kết quả)\nlà kết quả của, bắt nguồn từ", "example": "", "level": "Standard"}, {"id": "P2-26", "unit": 2, "units": [2], "phrase": "search for (phr v)", "meaning": "tìm kiếm", "example": "", "level": "Standard"}, {"id": "P2-27", "unit": 2, "units": [2], "phrase": "set up (phr v)", "meaning": "thành lập, thiết lập", "example": "", "level": "Standard"}, {"id": "P2-28", "unit": 2, "units": [2], "phrase": "throw away (phr v)", "meaning": "vứt bỏ", "example": "", "level": "Standard"}, {"id": "P2-29", "unit": 2, "units": [2], "phrase": "turn off\nturn on\nturn up\nturn down", "meaning": "tắt\nbật\nvặn to (âm lượng); xuất hiện\nvặn nhỏ (âm lượng); từ chối", "example": "", "level": "Standard"}, {"id": "P3-01", "unit": 3, "units": [3], "phrase": "have natural ability to do sth", "meaning": "có tài năng thiên bẩm, năng khiếu", "example": "", "level": "Standard"}, {"id": "P3-02", "unit": 3, "units": [3], "phrase": "in order to do sth = so as to do sth\n= in order that/so that + clause", "meaning": "để mà (mục đích)", "example": "", "level": "Standard"}, {"id": "P3-03", "unit": 3, "units": [3], "phrase": "let sb do sth = allow/permit sb to do sth", "meaning": "cho phép (ai làm gì)", "example": "", "level": "Standard"}, {"id": "P3-04", "unit": 3, "units": [3], "phrase": "identify with sb", "meaning": "thấu hiểu, đồng cảm\ncảm thấy gắn kết", "example": "", "level": "Standard"}, {"id": "P3-05", "unit": 3, "units": [3], "phrase": "in search of", "meaning": "= look for (đi tìm)", "example": "", "level": "Standard"}, {"id": "P3-06", "unit": 3, "units": [3], "phrase": "vote for", "meaning": "bình chọn", "example": "", "level": "Standard"}, {"id": "P3-07", "unit": 3, "units": [3], "phrase": "play an important role/part in sth\nimportant = crucial = integral = vital", "meaning": "đóng vai trò quan trọng", "example": "", "level": "Standard"}, {"id": "P3-08", "unit": 3, "units": [3], "phrase": "dress up", "meaning": "ăn mặc đẹp, lên đồ", "example": "", "level": "Standard"}, {"id": "P3-09", "unit": 3, "units": [3], "phrase": "give sb scores", "meaning": "cho điểm", "example": "", "level": "Standard"}, {"id": "P3-10", "unit": 3, "units": [3], "phrase": "come up with", "meaning": "= think of (nghĩ ra)", "example": "", "level": "Standard"}, {"id": "P3-11", "unit": 3, "units": [3], "phrase": "have a chance to do sth", "meaning": "có cơ hội làm gì", "example": "", "level": "Standard"}, {"id": "P4-01", "unit": 4, "units": [4], "phrase": "a sense of purpose\na sense of belonging\na sense of community", "meaning": "ý thức về mục đích (sống)\ncảm giác được thuộc về (một tập thể)\ntinh thần cộng đồng", "example": "", "level": "Standard"}, {"id": "P4-02", "unit": 4, "units": [4], "phrase": "be dedicated to + Ving/N", "meaning": "tận tâm, cống hiến cho", "example": "", "level": "Standard"}, {"id": "P4-03", "unit": 4, "units": [4], "phrase": "be interested in = be keen on = be fond of = be into", "meaning": "quan tâm, thích, say mê", "example": "", "level": "Standard"}, {"id": "P4-04", "unit": 4, "units": [4], "phrase": "have/take an interest in", "meaning": "quan tâm đến, có hứng thú với", "example": "", "level": "Standard"}, {"id": "P4-05", "unit": 4, "units": [4], "phrase": "be/get involved in", "meaning": "tham gia vào", "example": "", "level": "Standard"}, {"id": "P4-06", "unit": 4, "units": [4], "phrase": "boost sb's confidence", "meaning": "nâng cao sự tự tin của ai", "example": "", "level": "Standard"}, {"id": "P4-07", "unit": 4, "units": [4], "phrase": "bridge the gap between…", "meaning": "thu hẹp khoảng cách giữa…", "example": "", "level": "Standard"}, {"id": "P4-08", "unit": 4, "units": [4], "phrase": "by chance", "meaning": "unexpectedly (ngẫu nhiên)", "example": "", "level": "Standard"}, {"id": "P4-09", "unit": 4, "units": [4], "phrase": "by accident\nby coincidence\nby error/mistake", "meaning": "unintentionally (tình cờ)\ntrùng hợp\nxảy ra do lỗi", "example": "", "level": "Standard"}, {"id": "P4-10", "unit": 4, "units": [4], "phrase": "on purpose", "meaning": "intentionally (cố ý)", "example": "", "level": "Standard"}, {"id": "P4-11", "unit": 4, "units": [4], "phrase": "clean up (phr v)", "meaning": "dọn dẹp sạch sẽ", "example": "", "level": "Standard"}, {"id": "P4-12", "unit": 4, "units": [4], "phrase": "come into contact (with)", "meaning": "liên hệ, tiếp xúc (với)", "example": "", "level": "Standard"}, {"id": "P4-13", "unit": 4, "units": [4], "phrase": "create opportunities for sb", "meaning": "tạo cơ hội cho ai", "example": "", "level": "Standard"}, {"id": "P4-14", "unit": 4, "units": [4], "phrase": "fill (sth) in\nfill (sth) out", "meaning": "điền vào chỗ trống\nđiền tất cả", "example": "", "level": "Standard"}, {"id": "P4-15", "unit": 4, "units": [4], "phrase": "gain … experiences", "meaning": "tích luỹ kinh nghiệm, trải nghiệm", "example": "", "level": "Standard"}, {"id": "P4-16", "unit": 4, "units": [4], "phrase": "have access to sth", "meaning": "có thể tiếp cận, sử dụng cái gì", "example": "", "level": "Standard"}, {"id": "P4-17", "unit": 4, "units": [4], "phrase": "lack of access to sth", "meaning": "thiếu khả năng tiếp cận cái gì", "example": "", "level": "Standard"}, {"id": "P4-18", "unit": 4, "units": [4], "phrase": "keep a record of sth", "meaning": "ghi chép, lưu lại thông tin về cái gì", "example": "", "level": "Standard"}, {"id": "P4-19", "unit": 4, "units": [4], "phrase": "launch a campaign", "meaning": "phát động một chiến dịch", "example": "", "level": "Standard"}, {"id": "P4-20", "unit": 4, "units": [4], "phrase": "make a difference to sb's life", "meaning": "tạo ra thay đổi tích cực cho cuộc sống của ai", "example": "", "level": "Standard"}, {"id": "P4-21", "unit": 4, "units": [4], "phrase": "raise money/funds for sb/sth", "meaning": "quyên góp tiền, gây quỹ cho ai/cái gì", "example": "", "level": "Standard"}, {"id": "P4-22", "unit": 4, "units": [4], "phrase": "send (sth) in (phr v)", "meaning": "gửi đến nơi có thẩm quyền tiếp nhận", "example": "", "level": "Standard"}, {"id": "P4-23", "unit": 4, "units": [4], "phrase": "set up (phr v)", "meaning": "= organise; establish (thành lập, tổ chức)", "example": "", "level": "Standard"}, {"id": "P4-24", "unit": 4, "units": [4], "phrase": "suffer from…", "meaning": "chịu đựng", "example": "", "level": "Standard"}, {"id": "P5-01", "unit": 5, "units": [5], "phrase": "become obsolete/out of date", "meaning": "be no longer in use (lỗi thời)", "example": "", "level": "Standard"}, {"id": "P5-02", "unit": 5, "units": [5], "phrase": "break down (phr v)", "meaning": "stop working, collapse, crash, malfunction", "example": "", "level": "Standard"}, {"id": "P5-03", "unit": 5, "units": [5], "phrase": "catch on", "meaning": "become popular, widely used", "example": "", "level": "Standard"}, {"id": "P5-04", "unit": 5, "units": [5], "phrase": "get access to…", "meaning": "truy cập", "example": "", "level": "Standard"}, {"id": "P5-05", "unit": 5, "units": [5], "phrase": "run out of power/battery/storage space", "meaning": "have no power/battery/storage space left", "example": "", "level": "Standard"}, {"id": "P5-06", "unit": 5, "units": [5], "phrase": "thanks to sth/sb", "meaning": "nhờ có", "example": "", "level": "Standard"}, {"id": "P5-07", "unit": 5, "units": [5], "phrase": "let sb do sth\nallow/permit sb to do sth\nallow/permit doing sth\nenable sb to do sth\nmake it possible (for sb) to do sth", "meaning": "Cho phép / giúp có thể làm gì (+)", "example": "", "level": "Standard"}, {"id": "P5-08", "unit": 5, "units": [5], "phrase": "forbid sb to do sth\nprevent/ban/prohibit sb from doing sth\ndisable sth\nmake it impossible (for sb) to do sth", "meaning": "Cấm / ngăn cản / làm cho không thể (–)", "example": "The internal Internet doesn't allow people from the outside building to access its database. (ACCESSING)\n→ The internal Internet bans/prohibits/prevents people from the outside building from accessing its database.", "level": "Standard"}, {"id": "P5-09", "unit": 5, "units": [5], "phrase": "experiment (on/with sth)\n= do/conduct/carry out an experiment (on/with sth)", "meaning": "thí nghiệm, làm thí nghiệm (về/với cái gì)", "example": "", "level": "Standard"}, {"id": "P5-10", "unit": 5, "units": [5], "phrase": "decide to do sth\n= make a decision to do sth", "meaning": "quyết định làm gì", "example": "", "level": "Standard"}, {"id": "P5-11", "unit": 5, "units": [5], "phrase": "discuss sth\n= have a discussion about (doing) sth", "meaning": "thảo luận (về việc gì)", "example": "", "level": "Standard"}, {"id": "P5-12", "unit": 5, "units": [5], "phrase": "consider (doing) sth\n= take (doing) sth into account\n= take (doing) sth into consideration", "meaning": "cân nhắc, xem xét", "example": "", "level": "Standard"}, {"id": "P5-13", "unit": 5, "units": [5], "phrase": "intend to do sth\n= have the intention of doing sth", "meaning": "dự định, có ý định làm gì", "example": "", "level": "Standard"}, {"id": "P5-14", "unit": 5, "units": [5], "phrase": "manage to do sth\n= succeed in doing sth\n= be successful in doing sth", "meaning": "xoay sở, làm được việc gì", "example": "", "level": "Standard"}, {"id": "P5-15", "unit": 5, "units": [5], "phrase": "be able to do sth\n= be capable of doing sth\n= have the ability to do sth", "meaning": "có khả năng làm gì", "example": "", "level": "Standard"}, {"id": "P5-16", "unit": 5, "units": [5], "phrase": "aim to do sth\n= with the aim of doing sth\n= with a view to doing sth", "meaning": "hướng đến, nhằm mục tiêu làm gì", "example": "", "level": "Standard"}, {"id": "P5-17", "unit": 5, "units": [5], "phrase": "prefer Ving to Ving\n= prefer to V0 rather than V0\n= would rather V0 than V0", "meaning": "thích (làm) cái này hơn cái kia", "example": "", "level": "Standard"}, {"id": "P5-18", "unit": 5, "units": [5], "phrase": "S + suggest + Ving…\nS1 + suggest + (that) + S2 + (should) V0…", "meaning": "gợi ý, đề nghị (làm gì)", "example": "", "level": "Standard"}, {"id": "P5-19", "unit": 5, "units": [5], "phrase": "It is difficult/hard (for sb) to V0…\n= S + have/has difficulty/trouble (in) Ving…", "meaning": "gặp khó khăn khi làm gì", "example": "", "level": "Standard"}, {"id": "P5-20", "unit": 5, "units": [5], "phrase": "It is useless/pointless to V0…\n= It's no use/no good Ving…\n= There's no point in Ving…", "meaning": "vô ích (khi làm gì)", "example": "", "level": "Standard"}, {"id": "P5-21", "unit": 5, "units": [5], "phrase": "It takes/took + O + [time] + to V0…\n= S + spend(s)/spent + [time] + Ving…", "meaning": "ai đó mất bao lâu để làm gì", "example": "", "level": "Standard"}], "grammar": [{"id": "G2-01", "unit": 2, "units": [2], "topic": "Future simple and near future", "heading": "Structure", "content": "| | Future simple (tương lai đơn) | Near future (tương lai gần) |\n| (+) | `S + will + V0…` | `S + am/is/are + going to + V0…` |\n| (–) | `S + won't + V0…` | `S + am/is/are + not + going to + V0…` |\n| (?) | `(Wh) + will + S + V0…?` | `(Wh) + am/is/are + S + going to + V0…?` |\n> I, we có thể đi với **shall**.", "level": "Standard"}, {"id": "G2-02", "unit": 2, "units": [2], "topic": "Future simple and near future", "heading": "Use: future simple (will)", "content": "- Plans made **at the moment of speaking** (dự định ngay trong lúc nói)\nE.g.: The floor looks dirty. I **will help** you clean it.\n- Predictions based on what we **think** or **believe** about the future (dự đoán dựa trên phán đoán, niềm tin)\nE.g.: I think our team **will win** this game.", "level": "Standard"}, {"id": "G2-03", "unit": 2, "units": [2], "topic": "Future simple and near future", "heading": "Use: near future (be going to)", "content": "- Plans made **before the moment of speaking** (ý định, kế hoạch đã dự tính trước)\nE.g.: We're **going to go** on a holiday next month.\n- Predictions based on what we **see** or **know** about the future (dự đoán có cơ sở, bằng chứng)\nE.g.: Look at these dark clouds! I think it's **going to rain**.", "level": "Standard"}, {"id": "G2-04", "unit": 2, "units": [2], "topic": "Passive voice", "heading": "From active to passive", "content": "`(A): S(A) + V + O`\n`(P): S(P) + be V3/ed + (by O)`\n> The object of the active sentence becomes the subject of the passive sentence; the verb becomes **be + V3/ed**.\n- Word order: `S + be + V3/ed + (adv of manner) + (adv of place) + (by O) + (adv of time)`", "level": "Standard"}, {"id": "G2-05", "unit": 2, "units": [2], "topic": "Passive voice", "heading": "Rules to remember", "content": "- Nếu S(A) là people / someone / somebody / no one / nobody hoặc đại từ nhân xưng (I / you / we / they / he / she / it), ta **bỏ \"by O\"**.\n- Nếu S(A) là no one / nobody, ta **thêm \"not\"** vào động từ bị động.\nE.g.: No one cleaned the board after the last lesson finished.\n→ The board **was not cleaned** after the last lesson finished.\n- Với **động từ có 2 tân ngữ** (e.g., give, send, offer, provide), nếu O(thing) trở thành chủ ngữ, ta cần **thêm giới từ** (thường là to hoặc for) trước O(person).\nE.g.: She gave me a lovely present for my birthday.\n→ I **was given** a lovely present for my birthday.\n→ A lovely present **was given to** me for my birthday.", "level": "Standard"}, {"id": "G2-06", "unit": 2, "units": [2], "topic": "Passive voice", "heading": "Passive forms by tense", "content": "| Tense | Active | Passive |\n| Present simple | `S + V0/s/es` | `S + am/is/are + (not) + V3/ed` |\n| Present continuous | `S + am/is/are + Ving` | `S + am/is/are + (not) + being + V3/ed` |\n| Past simple | `S + V2/ed` | `S + was/were + (not) + V3/ed` |\n| Past continuous | `S + was/were + Ving` | `S + was/were + (not) + being + V3/ed` |\n| Future simple | `S + will + V0` | `S + will + (not) + be + V3/ed` |\n| Near future | `S + am/is/are + going to + V0` | `S + am/is/are + (not) + going to + be + V3/ed` |\n| Modal verb | `S + modal verb + V0` | `S + modal verb + (not) + be + V3/ed` |", "level": "Standard"}, {"id": "G3-01", "unit": 3, "units": [3], "topic": "Compound sentences", "heading": "Coordinating conjunctions: FANBOYS", "content": "A compound sentence consists of two or more **independent clauses** joined by a **coordinating conjunction** (liên từ) – **FANBOYS**.\n- **For**: to introduce a reason or cause\nE.g.: She brought an umbrella, **for** the sky was darkening.\n- **And**: to add one item to another, showing addition\nE.g.: I like pop **and** jazz.\n- **Nor**: to present an alternative negative idea\nE.g.: I don't like jump-scare horror movies, **nor** do I enjoy predictable rom-coms.\n- **But**: to introduce contrast or opposition\nE.g.: The special effects were absolutely stunning, **but** the plot was poorly written.\n- **Or**: to present a choice or alternative\nE.g.: What would you like to watch tonight, sci-fi series **or** a live comedy?\n- **Yet**: to introduce a contrasting idea, similar to \"but\", often implying surprise\nE.g.: The solution was simple **yet** effective.\n- **So**: to indicate a result or consequence\nE.g.: It suddenly started raining, **so** the show had to be called off.\n> A comma usually comes **before** the conjunction when it joins two clauses.", "level": "Standard"}, {"id": "G3-02", "unit": 3, "units": [3], "topic": "To-infinitives and bare infinitives", "heading": "Verbs + to V0", "content": "* afford (đủ khả năng)\n* agree (đồng ý)\n* appear (xuất hiện)\n* arrange (sắp xếp)\n* decide (quyết định)\n* demand (yêu cầu)\n* deserve (xứng đáng)\n* expect (mong đợi)\n* fail (thất bại)\n* hesitate (do dự)\n* hope (hi vọng)\n* learn (học)\n* manage (xoay sở)\n* mean (ý định)\n* need (cần)\n* offer (đề nghị)\n* plan (lên kế hoạch)\n* prepare (chuẩn bị)\n* pretend (giả vờ)\n* promise (hứa)\n* refuse (từ chối)\n* seem (dường như)\n* threaten (đe doạ)\n* volunteer (tình nguyện)\n* wait (đợi)\n* want (muốn)\n* wish (mong)\n* would like (muốn)\n* would love (yêu thích)\nE.g.: Maria **decided to continue** her education after a gap year.\nE.g.: He **manages to fix** his daughter's bicycle.\nE.g.: That film **deserves to win** an award.\nE.g.: She **learned to play** the acoustic guitar.", "level": "Standard"}, {"id": "G3-03", "unit": 3, "units": [3], "topic": "To-infinitives and bare infinitives", "heading": "Verbs + O + to V0", "content": "* advise (khuyên)\n* allow (cho phép)\n* ask (yêu cầu)\n* challenge (thách thức)\n* convince (thuyết phục)\n* dare (dám)\n* encourage (khuyến khích)\n* expect (mong đợi)\n* force (buộc)\n* hire (thuê)\n* invite (mời)\n* permit (cho phép)\n* persuade (thuyết phục)\n* remind (nhắc nhở)\n* require (đòi hỏi)\n* teach (dạy)\n* tell (bảo)\n* urge (thúc giục)\n* want (muốn)\n* warn (cảnh cáo, báo trước)\nE.g.: I **asked him to turn** up the music volume.\nE.g.: I've **warned you** many times **not to leave** the front door unlocked.\nE.g.: How many times have I **told you not to play** football in the street?\nE.g.: His parents **encourage him to take** part in the competition.", "level": "Standard"}, {"id": "G3-04", "unit": 3, "units": [3], "topic": "To-infinitives and bare infinitives", "heading": "Verbs + O + V0", "content": "- `make + O + V0`: khiến/bắt ai đó làm gì\nE.g.: The sad ending **made the audience cry**.\n- `help + O + to V0 / V0`: giúp đỡ ai đó làm gì\nE.g.: The subtitles **helped me understand** the fast dialogue.\n- `let + O + V0`: để cho ai đó làm gì\nE.g.: Her parents **let her borrow** the family car for the weekend.\n- `see / hear / smell / feel / notice / watch + O + V0`: nhìn thấy/nghe thấy/… ai đó làm gì (chứng kiến toàn bộ quá trình)\nE.g.: I **heard the massive crowd cheer** for the band.", "level": "Standard"}, {"id": "G3-05", "unit": 3, "units": [3], "topic": "To-infinitives and bare infinitives", "heading": "More structures with to V0 and V0", "content": "- `to / in order to / so as to + V0` (mục đích)\n- `it takes sb + time + to V0`\n- `be about to V0 = be going to V0`\n- `how / when / where / what / who / whether + to V0`\n- `find it + adj + to V0`\n- `the first / second / third … / last / only + to V0`\n- `modal verb (can / may / should / had better …) + V0`", "level": "Standard"}, {"id": "G4-01", "unit": 4, "units": [4], "topic": "Past simple and past continuous", "heading": "Signs", "content": "**Past simple**\n* yesterday\n* last week/month/year…\n* … ago\n* in + (khoảng thời gian trong quá khứ)\n* in the past\n* once upon a time\n* when/while\n**Past continuous**\n* at + giờ / at this time yesterday…\n* all yesterday morning/afternoon\n* when/while", "level": "Standard"}, {"id": "G4-02", "unit": 4, "units": [4], "topic": "Past simple and past continuous", "heading": "Structure", "content": "| | Past simple | Past continuous |\n| (+) | `S + V2/ed…` | `S + was/were + Ving + (O)…` |\n| (–) | `S + didn't + V0…` | `S + wasn't/weren't + Ving + (O)…` |\n| (?) | `(Wh) + did + S + V0…?` | `(Wh) + was/were + S + Ving + (O)…?` |\n> **To be** in the past simple: `S + was/were…` · `S + wasn't/weren't…` · `(Wh) + was/were + S…?`", "level": "Standard"}, {"id": "G4-03", "unit": 4, "units": [4], "topic": "Past simple and past continuous", "heading": "Use", "content": "**Past simple**\n- actions completed in the past\n- past routines, past factual states\n- interrupting action, shorter action\n- consecutive actions (one after another)\n- [storytelling] main sequential events\n**Past continuous**\n- actions in progress or unfinished at a specific time in the past\n- repeated annoying past actions\n- longer action\n- parallel actions (at the same time)\n- [storytelling] background atmosphere", "level": "Standard"}, {"id": "G4-04", "unit": 4, "units": [4], "topic": "Past simple and past continuous", "heading": "With when and while", "content": "`When + S1 + V2/ed…, S2 + was/were + Ving…`\nE.g.: When I **arrived**, my family **was having** dinner.\n`While + S1 + was/were + Ving…, S2 + V2/ed…`\nE.g.: While we **were cleaning** the beach, it **started** to rain.", "level": "Standard"}, {"id": "G4-05", "unit": 4, "units": [4], "topic": "Inversion with past tenses", "heading": "So, such, little, not until, at no point, not only", "content": "- **So**: `So + adv + did + S + V0 + that…`\nE.g.: So quickly **did he run** that nobody caught him.\n- `So + adj + was + S + that…`\nE.g.: So quick **was he** that nobody caught him.\n- **Such**: `Such + was + noun phrase + that…`\nE.g.: Such **was his anger** that he left immediately.\n- **Little / Hardly / Rarely**: `Little / Hardly / Rarely + did + S + V0…`\nE.g.: Little **did she know** the answer.\n- **Not until**: `Not until + time + did + S + V0…`\nE.g.: Not until yesterday **did I see** him.\n- `Not until + S1 + V2/ed + did + S2 + V0…`\nE.g.: Not until he arrived **did we start** the meeting.\n- **At no point / At no time**: `At no point/time + did + S + V0…`\nE.g.: At no point **did she complain**.\n- **Not only … but also**: `Not only + did + S1 + V0, but + S2 + also + V2/ed…`\nE.g.: Not only **did he lose** his keys, but he also missed the bus.", "level": "Advanced"}, {"id": "G4-06", "unit": 4, "units": [4], "topic": "Inversion with past tenses", "heading": "Inversion in conditional type 2", "content": "- `Were + S + noun/adj…, S + would + V0…`\nE.g.: **Were I** a billionaire, I would open a bakery.\n- `Were + S + to V0…, S + would + V0…`\nE.g.: **Were they to leave** now, they would arrive on time.\n- `Were it not for + noun phrase/V-ing…, S + would + V0…`\nE.g.: **Were it not for** the rain, we would go for a walk.\n> Were it not for… = If it weren't for… = Without…", "level": "Advanced"}, {"id": "G5-01", "unit": 5, "units": [5], "topic": "Present perfect", "heading": "Signs", "content": "* just (vừa mới)\n* already (rồi)\n* yet (chưa)\n* recently (mới đây)\n* lately (gần đây)\n* never … before\n* the first/second/… time\n* several times\n* since + mốc thời gian\n* for + khoảng thời gian", "level": "Standard"}, {"id": "G5-02", "unit": 5, "units": [5], "topic": "Present perfect", "heading": "Structure", "content": "`(+) S + has/have + V3/ed…`\n`(–) S + hasn't/haven't + V3/ed…`\n`(?) (Wh) + has/have + S + V3/ed…?`", "level": "Standard"}, {"id": "G5-03", "unit": 5, "units": [5], "topic": "Present perfect", "heading": "Use", "content": "- happened in the past but is still true/important now, or its impact lasts until now\n- started in the past and is still happening now\n- was completed in the very recent past", "level": "Standard"}, {"id": "G5-04", "unit": 5, "units": [5], "topic": "Present perfect", "heading": "Past simple ↔ present perfect", "content": "**Pattern 1: stopped / last**\n`S + stopped + Ving… + in/on/at/ago/when…`\n`= S + last + V2/ed… + in/on/at/ago/when…`\n`= The last time + S + V2/ed… + was + in/on/at/ago/when…`\n`= It is / It has been + (time) + since + S + last + V2/ed…`\n`⇒ S + haven't/hasn't + V3/ed… + since/for + (time)`\nE.g.: I last saw him two years ago. → I **haven't seen** him **for** two years.\n**Pattern 2: began / started**\n`S + began/started + to V0/Ving… + in/on/at/ago/when…`\n`⇒ S + have/has + V3/ed… + since/for + (time)`\n`⇒ S + first + V2/ed…`\nE.g.: She started learning English five years ago. → She **has learned** English **for** five years.\n**Pattern 3: the first time**\n`It's / This is + the first time + S + have/has + V3/ed…`\n`⇒ S + have/has + never/not + V3/ed… + before.`\nE.g.: This is the first time I have used a 3D printer. → I **have never used** a 3D printer **before**.", "level": "Standard"}, {"id": "G5-05", "unit": 5, "units": [5], "topic": "Gerunds and to-infinitives", "heading": "Gerunds (Ving)", "content": "- Act as the **subject/object** of a sentence ⇒ chung chung, thực tế, đã trải nghiệm\nE.g.: **Staying** updated on current trends is a must in this tech-driven world.\nE.g.: I find **volunteering** very rewarding as it helps me make more friends.\n- Follow **prepositions**: in/on/at…, look forward to, be/get used to, …\n- Follow these **structures**:\n* It's (not) worth… – (không) đáng\n* It's no use/good… – vô ích, không có ích\n* In addition to / Besides…\n* can't help… – không thể nhịn được, không thể ngừng làm gì\n* can't bear / can't stand… – không thể chịu đựng\n- Follow these **verbs**:\n* admit (thừa nhận)\n* allow (cho phép)\n* avoid (tránh)\n* consider (xem xét)\n* deny (phủ nhận)\n* detest (ghét)\n* dislike (không thích)\n* don't mind (không phiền)\n* enjoy (thích)\n* finish (hoàn thành)\n* mind (phiền)\n* miss (bỏ lỡ)\n* permit (cho phép)\n* postpone (trì hoãn)\n* practise (thực hành)\n* quit (từ bỏ)\n* recommend (đề nghị)\n* risk (mạo hiểm)\n* suggest (gợi ý)", "level": "Standard"}, {"id": "G5-06", "unit": 5, "units": [5], "topic": "Gerunds and to-infinitives", "heading": "To-infinitives (to V0)", "content": "- Act as the **subject** of a sentence\nE.g.: **To pass** the upcoming exam requires at least 3 hours of study every day. → mục tiêu\nE.g.: \"**To be** or not **to be**, that is the question.\" (Shakespeare, Hamlet 3.1.56) → văn chương, châm ngôn\nE.g.: **To hesitate** now is **to lose** the opportunity. → cấu trúc song hành\n- **Give opinion**: `It's (not) + adj + to V0…` / `I + think/thought/believe/find + it + adj + to V0…`\nE.g.: It's fascinating **to learn** a new language.\n- Show **purpose**\nE.g.: The main aim of this machine is **to help** people save time doing housework.\n- Follow **the first/second/last…**, **the only**, superlatives\nE.g.: Neil Armstrong was the first man **to walk** on the moon.\nE.g.: Marie Curie is the only female scientist **to win** two Nobel Prizes.\n- Follow **wh-words**: who, what, when, how…\nE.g.: I don't know how **to operate** this machine.\n- In these structures:\n* `S + be/V + too + adj/adv + to V0…`\n* `S + be/V + (not) + adj/adv + enough + to V0…`\n* `S + (not) + V + enough + N + to V0…`\n- Follow these **verbs**:\n* afford (đủ khả năng)\n* agree (đồng ý)\n* appear (xuất hiện)\n* arrange (sắp xếp)\n* decide (quyết định)\n* demand (yêu cầu)\n* deserve (xứng đáng)\n* expect (mong đợi)\n* fail (thất bại)\n* hesitate (do dự)\n* hope (hi vọng)\n* learn (học)\n* manage (xoay sở)\n* mean (ý định)\n* need (cần)\n* offer (đề nghị)\n* plan (lên kế hoạch)\n* prepare (chuẩn bị)\n* pretend (giả vờ)\n* promise (hứa)\n* refuse (từ chối)\n* seem (dường như)\n* threaten (đe doạ)\n* volunteer (tình nguyện)\n* wait (đợi)\n* want (muốn)\n* wish (mong)\n* would like (muốn)\n* would love (yêu thích)\n* would prefer (thích hơn)", "level": "Standard"}, {"id": "G5-07", "unit": 5, "units": [5], "topic": "Gerunds and to-infinitives", "heading": "Notes", "content": "- `help + (to) V0`\n- `like / love / hate + Ving / to V0`\n- `see / hear / watch / notice / feel… + O + Ving`: chứng kiến một phần (khi hành động đang diễn ra)\n- `see / hear / watch / notice / feel… + O + V0`: chứng kiến toàn bộ từ đầu đến cuối\nE.g.: As I walked past the music room, I heard her **singing** a beautiful song.\nE.g.: I went to the concert last night and heard her **sing** my favourite song from start to finish.", "level": "Standard"}, {"id": "G5-08", "unit": 5, "units": [5], "topic": "Gerunds and to-infinitives", "heading": "Verbs that change meaning", "content": "| Verb | + Ving | + to V0 |\n| stop | dừng hẳn, chấm dứt hành động hoặc thói quen | dừng để chuyển sang việc khác |\n| remember / forget | nhớ/quên đã làm gì | nhớ/quên phải làm gì |\n| regret | hối hận vì đã làm | lấy làm tiếc khi phải thông báo một tin xấu |\n| try | thử, trải nghiệm | cố gắng, nỗ lực |\n| mean | đồng nghĩa là | có ý định làm gì |\n| continue / go on | tiếp tục việc đang làm | tiếp tục bằng cách chuyển sang việc mới (sau khi đã xong việc trước đó) |", "level": "Standard"}, {"id": "G5-09", "unit": 5, "units": [5], "topic": "Gerunds and to-infinitives", "heading": "Different sentence structures", "content": "- `allow / permit / advise / recommend / encourage… + Ving`\n- `allow / permit / advise / recommend / encourage… + O + to V0`\nE.g.: The company **encourages recycling**.\nE.g.: My parents **encourage me to study** abroad.\n- `need / want / require + to V0`: nghĩa chủ động\n- `need / want / require + Ving`: nghĩa bị động (= need / want / require + to be V3/ed)\nE.g.: I **need to wash** my car.\nE.g.: My car **needs washing**. (= needs to be washed)", "level": "Standard"}]}</script>
+<script>
+{
+const C = JSON.parse(document.getElementById('content').textContent);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const KEY = 'sss.v1';
+/* When the site is published, ENDPOINT is the teacher's Apps Script web-app URL.
+   It checks emails against the private Students tab and records progress.
+   While it is empty, the preview build lets in only SAMPLE_EMAILS and the live build lets in no one. */
+const ENDPOINT = '';
+const SAMPLE_EMAILS = [];
+const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false }, store.get(KEY + '.settings', {}));
+if (S.student && !S.student.email) S.student = null;   // older name+class sign-ins
+const slug = st => st.email.toLowerCase().trim();
+async function checkEmail(email) {
+  if (!ENDPOINT) return SAMPLE_EMAILS.length ? { ok: SAMPLE_EMAILS.includes(email) } : { ok: false, closed: true };
+  const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({ action: 'check', email, name: S.student?.name || pendingName }) });
+  return r.json();   // { ok: true, name, cls, progress } or { ok: false }
+}
+let pendingName = '';
+/* ---------- progress sync with the teacher's sheet ---------- */
+const pend = { log: null, n: 0 };
+function mergeServer(pr) {
+  if (!pr) return;
+  (pr.known || []).forEach(id => { P.known[id] = 1; delete P.learning[id]; });
+  (pr.learning || []).forEach(id => { if (!P.known[id]) P.learning[id] = 1; });
+  saveP();
+}
+function sync(beacon) {
+  if (!ENDPOINT || !S.student) return;
+  const body = JSON.stringify({ action: 'sync', email: S.student.email, name: S.student.name,
+    progress: { known: Object.keys(P.known), learning: Object.keys(P.learning) }, log: pend.log });
+  pend.log = null; pend.n = 0;
+  try {
+    if (beacon && navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain' }))) return;
+    fetch(ENDPOINT, { method: 'POST', body, mode: 'no-cors', keepalive: true }).catch(() => {});
+  } catch {}
+}
+function noteDeck() {   // turn the current flashcard session into one log row
+  if (!D.got && !D.learn) return;
+  const all = rowsOf(D.kind).filter(inScope), known = all.filter(r => P.known[r.id]).length;
+  pend.log = { mode: 'Review', units: unitLabel(), activity: D.kind === 'vocab' ? 'Vocabulary flashcards' : 'Phrase flashcards',
+    result: `${D.got} got it, ${D.learn} still learning`, details: `Known ${known}/${all.length} cards in these units` };
+  D.got = 0; D.learn = 0;
+}
+let gramStart = 0;
+function noteGrammar() {
+  if (!gramStart) return; const sec = Math.round((Date.now() - gramStart) / 1000); gramStart = 0;
+  if (sec >= 15) pend.log = { mode: 'Review', units: unitLabel(), activity: 'Grammar notes', result: `${Math.max(1, Math.round(sec / 60))} min`, details: '' };
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'hidden') { if (cur === 'grammar') gramStart = Date.now(); return; }
+  if (cur === 'vocab' || cur === 'phrases') noteDeck();
+  if (cur === 'grammar') noteGrammar();
+  sync(true);
+});
+let P = { known: {}, learning: {} };
+const loadP = () => { P = Object.assign({ known: {}, learning: {} }, S.student ? store.get(KEY + '.p.' + slug(S.student), {}) : {}); };
+const saveS = () => store.set(KEY + '.settings', S);
+// Later: also send progress to the teacher's Google Sheet (Apps Script endpoint).
+const saveP = () => { if (S.student) store.set(KEY + '.p.' + slug(S.student), Object.assign(P, { updated: new Date().toLocaleString() })); };
+loadP();
+
+const inScope = r => r.units.some(u => S.units.includes(u)) && (S.adv || r.level !== 'Advanced');
+const unitTag = r => (r.units.length > 1 ? 'Units ' : 'Unit ') + r.units.join(' & ');
+const unitLabel = () => S.units.length === C.units.length ? 'All units' : 'Unit ' + S.units.slice().sort().join(', ');
+
+/* ---------- header ---------- */
+function renderWho() {
+  $('#who').hidden = !S.student;
+  if (S.student) $('#whoName').textContent = S.student.name;
+}
+$('#changeName').addEventListener('click', () => {
+  if (cur === 'vocab' || cur === 'phrases') noteDeck(); sync();
+  $('#inName').value = ''; $('#inEmail').value = '';
+  S.student = null; saveS(); renderWho(); go('start');
+});
+
+/* ---------- start ---------- */
+$('#demoNote').hidden = !!ENDPOINT || !SAMPLE_EMAILS.length;
+if (!$('#demoNote').hidden) $('#demoNote').innerHTML = 'Preview only: the real class list is not connected yet. To try it, use ' + SAMPLE_EMAILS.map(e => `<b>${esc(e)}</b>`).join(' or ') + '.';
+$('#joinForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = m => { $('#joinErr').textContent = m; };
+  const name = $('#inName').value.trim().replace(/\s+/g, ' ');
+  const email = $('#inEmail').value.trim().toLowerCase();
+  if (name.split(' ').length < 2) { err('Please type your full name (family name and given name).'); $('#inName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err('Please type your email, for example minhanh@gmail.com.'); $('#inEmail').focus(); return; }
+  err(''); $('#joinBtn').disabled = true; $('#joinBtn').textContent = 'Checking…';
+  let res;
+  pendingName = name;
+  try { res = await checkEmail(email); } catch { res = null; }
+  $('#joinBtn').disabled = false; $('#joinBtn').textContent = 'Start studying';
+  if (!res) { err('Could not connect. Check your internet and try again.'); return; }
+  if (res.closed) { err('The class list is not connected yet. Please try again later.'); return; }
+  if (!res.ok) { err('This email is not on the class list. Check the spelling, or ask your teacher to add it.'); $('#inEmail').focus(); return; }
+  S.student = { name, email, cls: res.cls || '' }; saveS(); loadP(); mergeServer(res.progress); renderWho(); go('setup');
+});
+
+/* ---------- setup ---------- */
+const countFor = n => C.vocab.filter(r => r.units.includes(n)).length + C.phrases.filter(r => r.units.includes(n)).length;
+function renderSetup() {
+  const all = S.units.length === C.units.length;
+  $('#unitPick').innerHTML = C.units.map(u =>
+    `<button type="button" class="unit" data-u="${u.n}" aria-pressed="${S.units.includes(u.n)}"><b>Unit ${u.n}</b><small>${esc(u.title)} · ${countFor(u.n)} cards</small></button>`).join('') +
+    `<button type="button" class="unit all" data-u="all" aria-pressed="${all}"><b>All units</b><small>Units 2–5 together</small></button>`;
+  $$('#modePick .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
+  $('#advToggle').checked = S.adv;
+  $('#goMode').disabled = !S.units.length;
+  $('#setupMsg').textContent = S.units.length ? 'Studying: ' + unitLabel() + (S.adv ? ' · with Advanced' : '') : 'Choose at least one unit.';
+}
+$('#unitPick').addEventListener('click', e => {
+  const b = e.target.closest('.unit'); if (!b) return;
+  if (b.dataset.u === 'all') S.units = S.units.length === C.units.length ? [] : C.units.map(u => u.n);
+  else { const n = +b.dataset.u; S.units = S.units.includes(n) ? S.units.filter(x => x !== n) : [...S.units, n].sort(); }
+  saveS(); renderSetup();
+});
+$('#modePick').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.disabled) return; S.mode = b.dataset.mode; saveS(); renderSetup(); });
+$('#advToggle').addEventListener('change', e => { S.adv = e.target.checked; saveS(); renderSetup(); });
+$('#goMode').addEventListener('click', () => go(S.mode));
+
+/* ---------- review hub ---------- */
+function renderReview() {
+  $('#revUnits').textContent = '· ' + unitLabel() + (S.adv ? ' · Advanced on' : '');
+  const fill = (rows, t, b, m) => {
+    const known = rows.filter(r => P.known[r.id]).length;
+    $(t).innerHTML = `${known}<small>/ ${rows.length} known</small>`;
+    $(b).style.width = rows.length ? (known / rows.length * 100) + '%' : '0';
+    const learn = rows.filter(r => P.learning[r.id] && !P.known[r.id]).length;
+    $(m).textContent = learn ? learn + ' marked "still learning"' : (known ? 'Keep going!' : 'Not started yet');
+  };
+  fill(C.vocab.filter(inScope), '#tVocab', '#bVocab', '#mVocab');
+  fill(C.phrases.filter(inScope), '#tPhr', '#bPhr', '#mPhr');
+  const topics = new Set(C.grammar.filter(inScope).map(g => g.unit + g.topic));
+  $('#tGram').innerHTML = `${topics.size}<small>topics</small>`;
+  const hiddenAdv = new Set(C.grammar.filter(g => S.units.includes(g.unit) && g.level === 'Advanced' && !S.adv).map(g => g.unit + g.topic)).size;
+  $('#mGram').textContent = hiddenAdv ? `+ ${hiddenAdv} advanced topic hidden` : 'Units: ' + S.units.join(', ');
+}
+$$('.tile').forEach(t => t.addEventListener('click', () => go(t.dataset.go)));
+
+/* ---------- flashcards ---------- */
+const D = { kind: 'vocab', ids: [], i: 0, flip: false, onlyLearn: false, shuffle: false, side: store.get(KEY + '.side', 'en'), got: 0, learn: 0 };
+const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
+const ipaWrap = s => esc(s).replace(/\/[^/\s][^/]*?\//g, m => /[ˈˌːəɪʊʌæɒɔθðʃʒŋɜɑɡ]/.test(m) ? `<span class="ipa">${m}</span>` : m);
+const famLine = l => { const m = l.match(/\s[–-]\s/); return !m ? `<b>${ipaWrap(l)}</b>` : `<b>${ipaWrap(l.slice(0, m.index))}</b> – ${esc(l.slice(m.index + 3))}`; };
+const speakable = s => s.replace(/\(.*?\)/g, ' ').replace(/[=≠|/]/g, ', ').replace(/\s+/g, ' ').trim();
+const canSpeak = 'speechSynthesis' in window;
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+function speak(text) {
+  if (!canSpeak) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(speakable(text));
+    const v = speechSynthesis.getVoices();
+    u.voice = v.find(x => x.lang === 'en-GB') || v.find(x => x.lang?.startsWith('en')) || null;
+    u.lang = 'en-GB'; u.rate = 0.9; speechSynthesis.speak(u);
+  } catch {}
+}
+const rowsOf = k => (k === 'vocab' ? C.vocab : C.phrases);
+const byId = id => C.vocab.find(r => r.id === id) || C.phrases.find(r => r.id === id);
+
+function buildDeck(kind, { keepOrder } = {}) {
+  D.kind = kind;
+  let rows = rowsOf(kind).filter(inScope);
+  if (D.onlyLearn) rows = rows.filter(r => !P.known[r.id]);
+  D.ids = rows.map(r => r.id);
+  if (D.shuffle && !keepOrder) for (let i = D.ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [D.ids[i], D.ids[j]] = [D.ids[j], D.ids[i]]; }
+  D.i = 0; D.flip = false; D.got = 0; D.learn = 0;
+}
+function faceEN(r, kind) {
+  if (kind === 'vocab') return `<div class="w">${esc(r.word)}</div><div class="pos">(${esc(r.pos)})${r.ipa ? ' &nbsp;' + ipaWrap(r.ipa) : ''}</div>` +
+    (canSpeak ? `<button type="button" class="say" data-say="${esc(r.word)}">${SPK}Listen</button>` : '');
+  return `<div class="ph">${lines(r.phrase).map(l => `<div>${esc(l)}</div>`).join('')}</div>` +
+    (canSpeak ? `<button type="button" class="say" data-say="${esc(lines(r.phrase)[0])}">${SPK}Listen</button>` : '');
+}
+function faceVI(r) { return `<div class="w vi">${lines(r.meaning).map(esc).join('<br>')}</div>`; }
+function backHTML(r, kind) {
+  const say = canSpeak ? `<button type="button" class="iconbtn say2" data-say="${esc(kind === 'vocab' ? r.word : lines(r.phrase)[0])}" aria-label="Listen">${SPK}</button>` : '';
+  let h = say;
+  if (kind === 'vocab') {
+    h += `<div class="head"><b>${esc(r.word)}</b><span>(${esc(r.pos)}) ${ipaWrap(r.ipa)}</span></div>`;
+    h += `<div class="mean">${lines(r.meaning).map(m => `<mark>${esc(m)}</mark>`).join('<br>')}</div>`;
+    if (r.notes) h += `<div class="lab">Collocations and notes</div><ul>${lines(r.notes).map(l => `<li>${famLine(l)}</li>`).join('')}</ul>`;
+    if (r.family) h += `<div class="lab">Word family and related words</div><ul>${lines(r.family).map(l => `<li>${famLine(l)}</li>`).join('')}</ul>`;
+  } else {
+    const ph = lines(r.phrase), mn = lines(r.meaning);
+    if (ph.length === mn.length && ph.length > 1) h += `<ul style="margin-top:8px">${ph.map((p, i) => `<li class="pair"><b>${esc(p)}</b><span>${esc(mn[i])}</span></li>`).join('')}</ul>`;
+    else h += `<div class="mean">${mn.map(m => `<mark>${esc(m)}</mark>`).join('<br>')}</div><ul style="margin-top:10px">${ph.map(p => `<li><b>${esc(p)}</b></li>`).join('')}</ul>`;
+    if (r.example) h += `<div class="lab">Example</div><ul>${lines(r.example).map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
+  }
+  return h;
+}
+function renderCard() {
+  const n = D.ids.length, done = D.i >= n;
+  $('#deckArea').hidden = done || !n; $('#doneBox').hidden = !done && n > 0;
+  $('#deckTitle').textContent = D.kind === 'vocab' ? 'Vocabulary' : 'Phrases and collocations';
+  $('#deckName').textContent = $('#deckTitle').textContent;
+  $('#deckUnits').textContent = unitLabel();
+  $('#fAll').setAttribute('aria-pressed', !D.onlyLearn); $('#fLearn').setAttribute('aria-pressed', D.onlyLearn);
+  $('#sideEn').setAttribute('aria-pressed', D.side === 'en'); $('#sideVi').setAttribute('aria-pressed', D.side === 'vi');
+  $('#shuffle').setAttribute('aria-pressed', D.shuffle);
+  const all = rowsOf(D.kind).filter(inScope), known = all.filter(r => P.known[r.id]).length;
+  $('#progKnown').textContent = `${known}/${all.length} known`;
+  if (!n) {
+    $('#doneBox').hidden = false; $('#deckArea').hidden = true;
+    $('#doneTitle').textContent = D.onlyLearn ? 'Nothing left to learn here. Well done!' : 'No cards for these units yet.';
+    $('#dGot').textContent = known; $('#dLearn').textContent = 0; $('#againLearn').hidden = true; return;
+  }
+  if (done) {
+    $('#doneTitle').textContent = 'Deck finished';
+    $('#dGot').textContent = D.got; $('#dLearn').textContent = D.learn;
+    $('#againLearn').hidden = !all.some(r => !P.known[r.id]); return;
+  }
+  const r = byId(D.ids[D.i]);
+  $('#progTxt').textContent = `${D.i + 1} / ${n}`;
+  $('#progBar').style.width = ((D.i) / n * 100) + '%';
+  const u = `<span class="u">${unitTag(r)}${r.level === 'Advanced' ? ' · Advanced' : ''}${P.known[r.id] ? ' · known' : ''}</span>`;
+  const tap = '<span class="tap">Tap to flip</span>';
+  $('#front').innerHTML = u + (D.side === 'en' ? faceEN(r, D.kind) : faceVI(r)) + tap;
+  $('#back').innerHTML = u.replace('class="u"', 'class="u" style="opacity:.6"') + `<div style="margin-top:18px">${backHTML(r, D.kind)}</div>`;
+  const card = $('#card'); card.style.minHeight = '';
+  const need = Math.max($('#front').scrollHeight, $('#back').scrollHeight);
+  if (need > card.clientHeight) card.style.minHeight = need + 'px';
+  card.classList.toggle('flip', D.flip);
+  $('#prev').disabled = $('#prev2').disabled = D.i === 0;
+}
+function flip() { D.flip = !D.flip; $('#card').classList.toggle('flip', D.flip); }
+function move(d) { D.i = Math.max(0, Math.min(D.ids.length, D.i + d)); D.flip = false; renderCard(); }
+function rate(ok) {
+  if (D.i >= D.ids.length) return;
+  const id = D.ids[D.i];
+  if (ok) { P.known[id] = 1; delete P.learning[id]; D.got++; } else { P.learning[id] = 1; delete P.known[id]; D.learn++; }
+  saveP(); move(1);
+  if (++pend.n >= 25) sync();
+  if (D.i >= D.ids.length) { noteDeck(); sync(); }
+}
+$('#card').addEventListener('click', e => { if (e.target.closest('[data-say]')) return; if (!swiped) flip(); });
+$('#card').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); flip(); } });
+document.addEventListener('click', e => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
+['#prev', '#prev2'].forEach(b => $(b).addEventListener('click', () => move(-1)));
+['#next', '#next2'].forEach(b => $(b).addEventListener('click', () => move(1)));
+$('#rateYes').addEventListener('click', () => rate(true));
+$('#rateNo').addEventListener('click', () => rate(false));
+$('#fAll').addEventListener('click', () => { D.onlyLearn = false; buildDeck(D.kind); renderCard(); });
+$('#fLearn').addEventListener('click', () => { D.onlyLearn = true; buildDeck(D.kind); renderCard(); });
+$('#sideEn').addEventListener('click', () => { D.side = 'en'; store.set(KEY + '.side', 'en'); D.flip = false; renderCard(); });
+$('#sideVi').addEventListener('click', () => { D.side = 'vi'; store.set(KEY + '.side', 'vi'); D.flip = false; renderCard(); });
+$('#shuffle').addEventListener('click', () => { D.shuffle = !D.shuffle; buildDeck(D.kind); renderCard(); });
+$('#againLearn').addEventListener('click', () => { D.onlyLearn = true; buildDeck(D.kind); renderCard(); });
+$('#againAll').addEventListener('click', () => { D.onlyLearn = false; buildDeck(D.kind); renderCard(); });
+let sx = null, swiped = false;
+$('#card').addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+$('#card').addEventListener('pointerup', e => {
+  if (sx === null) return; const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 70 && e.pointerType !== 'mouse') { swiped = true; rate(dx > 0); setTimeout(() => swiped = false, 50); }
+});
+document.addEventListener('keydown', e => {
+  if (cur !== 'vocab' && cur !== 'phrases') return;
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === ' ' ) { e.preventDefault(); flip(); }
+  else if (e.key === '1') rate(false);
+  else if (e.key === '2') rate(true);
+  else if (e.key === 'ArrowLeft') move(-1);
+  else if (e.key === 'ArrowRight') move(1);
+});
+
+/* ---------- grammar ---------- */
+function inline(s) {
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
+function md(text) {
+  const L = text.split('\n'); let h = '', i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  while (i < L.length) {
+    const l = L[i].trim();
+    if (!l) { i++; continue; }
+    if (l.startsWith('|')) {
+      const rows = []; while (i < L.length && L[i].trim().startsWith('|')) rows.push(cells(L[i++]));
+      h += `<div class="scroll"><table><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    if (l.startsWith('* ') || l.startsWith('- ')) {
+      const mark = l[0], items = []; while (i < L.length && L[i].trim().startsWith(mark + ' ')) {
+        let it = inline(L[i++].trim().slice(2));
+        while (i < L.length && /^(E\.g\.|→)/.test(L[i].trim())) it += `<div class="eg">${inline(L[i++].trim())}</div>`;
+        items.push(it);
+      }
+      h += `<ul${mark === '*' ? ' class="cols"' : ''}>${items.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      continue;
+    }
+    if (/^(E\.g\.|→)/.test(l)) h += `<p class="eg">${inline(l)}</p>`;
+    else if (l.startsWith('> ')) h += `<p class="note">${inline(l.slice(2))}</p>`;
+    else if (/^\*\*[^*]+\*\*$/.test(l)) h += `<p class="sub">${esc(l.slice(2, -2))}</p>`;
+    else h += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return h;
+}
+function renderGrammar() {
+  let h = '', first = true;
+  for (const u of C.units.filter(u => S.units.includes(u.n))) {
+    const rows = C.grammar.filter(g => g.unit === u.n);
+    const topics = [...new Set(rows.map(g => g.topic))];
+    let hiddenN = 0, body = '';
+    for (const t of topics) {
+      const secs = rows.filter(g => g.topic === t);
+      const vis = secs.filter(g => S.adv || g.level !== 'Advanced');
+      if (!vis.length) { hiddenN++; continue; }
+      const adv = vis.every(g => g.level === 'Advanced');
+      body += `<details class="topic"${first ? ' open' : ''}><summary>${esc(t)}${adv ? ' <span class="tag adv">Advanced</span>' : ''}</summary><div class="tbody">` +
+        vis.map(g => `<div class="sec"><h4>${esc(g.heading)}${g.level === 'Advanced' && !adv ? ' <span class="tag adv">Advanced</span>' : ''}</h4>${md(g.content)}</div>`).join('') + `</div></details>`;
+      first = false;
+    }
+    if (hiddenN) body += `<div class="hidden-adv">${hiddenN} advanced topic${hiddenN > 1 ? 's' : ''} hidden.<button type="button" class="btn ghost" data-adv-on>Show advanced</button></div>`;
+    h += `<div class="gunit"><h3>Unit ${u.n} · ${esc(u.title)}</h3>${body || '<p class="hint">No grammar notes yet.</p>'}</div>`;
+  }
+  $('#gramList').innerHTML = h;
+}
+$('#gramList').addEventListener('click', e => { if (e.target.closest('[data-adv-on]')) { S.adv = true; saveS(); renderGrammar(); } });
+
+/* ---------- routing ---------- */
+const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar' };
+let cur = null;
+function go(name) { if (location.hash !== '#' + name) location.hash = name; else show(); }
+function show() {
+  let name = location.hash.slice(1);
+  if (!VIEWS[name]) name = S.student ? 'setup' : 'start';
+  if (!S.student) name = 'start';
+  if (['review', 'vocab', 'phrases', 'grammar'].includes(name) && !S.units.length) name = 'setup';
+  const prev = cur; cur = name;
+  if (prev !== name && (prev === 'vocab' || prev === 'phrases')) { noteDeck(); sync(); }
+  if (prev === 'grammar' && name !== 'grammar') { noteGrammar(); sync(); }
+  if (name === 'grammar' && prev !== 'grammar') gramStart = Date.now();
+  Object.values(VIEWS).forEach(id => $('#' + id).hidden = true);
+  $('#' + VIEWS[name]).hidden = false;
+  if (name === 'setup') renderSetup();
+  if (name === 'review') renderReview();
+  if (name === 'vocab' || name === 'phrases') {
+    if (!(prev === name && restoring)) buildDeck(name);
+    if (restoring) { D.i = Math.min(restoring.i ?? 0, D.ids.length); restoring = null; }
+    renderCard();
+  }
+  if (name === 'grammar') renderGrammar();
+  if (prev !== name) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+
+let restoring = null;
+window.claude?.hot?.snapshot?.(() => ({ i: D.i, kind: D.kind, ids: D.ids, shuffle: D.shuffle, onlyLearn: D.onlyLearn }));
+function start(data) {
+  if (data && data.ids) { Object.assign(D, { shuffle: data.shuffle, onlyLearn: data.onlyLearn }); restoring = { i: data.i }; }
+  renderWho(); show();
+  if (S.student && ENDPOINT) checkEmail(S.student.email).then(r => { if (r && r.ok === false) { S.student = null; saveS(); renderWho(); go('start'); } else if (r && r.ok) { mergeServer(r.progress); if (cur === 'review') renderReview(); } }).catch(() => {});
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
