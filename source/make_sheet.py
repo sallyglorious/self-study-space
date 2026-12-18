@@ -80,7 +80,7 @@ sheet("Vocabulary", ["ID", "Unit", "Word", "Part of speech", "IPA", "Meaning", "
       [[r["id"], ", ".join(map(str, r["units"])), r["word"], r["pos"], r["ipa"], r["meaning"], r["family"], r["notes"], r["level"], r["review"]] for r in VOCAB], "I", "B")
 sheet("Phrases", ["ID", "Unit", "Phrase", "Meaning", "Example", "Level", "Review note"],
       [8, 6, 46, 46, 50, 11, 40],
-      [[r["id"], str(r["unit"]), r["phrase"], r["meaning"], r["example"], r["level"], r["review"]] for r in PHRASES], "F", "B")
+      [[r["id"], str(r["unit"]), r["phrase"], r["meaning"], r["example"], r["level"], r["review"]] for r in PHRASES if not r["hidden"]], "F", "B")
 sheet("Grammar", ["ID", "Unit", "Topic", "Section", "Content", "Level", "Review note"],
       [8, 6, 28, 28, 90, 11, 50],
       [[r["id"], str(r["unit"]), r["topic"], r["heading"], r["content"], r["level"], r["review"]] for r in GRAMMAR], "F", "B")

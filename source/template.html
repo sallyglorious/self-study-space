@@ -116,27 +116,43 @@ form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12p
 .switch b{display:block}.switch small{color:var(--muted);font-size:14px}
 .go-row{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .go-row p{color:var(--muted);margin:0;font-size:15px}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.sec-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:64px}
+.sec-card .rn{grid-row:span 2;font-family:Lexend,sans-serif;font-weight:700;font-size:22px;color:var(--warn)}
+.sec-card b{font-weight:600;font-size:16px;line-height:1.3}
+.sec-card small{color:var(--muted);font-size:13px}
+.sec-card[aria-pressed=true]{border-color:var(--blue-ink);background:var(--soft);box-shadow:inset 6px 0 0 var(--warn)}
+.sec-card:disabled{opacity:.55;cursor:not-allowed}
+.perrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--muted)}
+.link.inl{color:var(--blue-ink);font-weight:600;padding:0 4px;min-height:0}
+.unit:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <section id="v-setup" class="page" hidden><div class="wrap">
   <h2>What do you want to study?</h2>
   <div class="step">
-    <h3><span class="n">1</span>Choose units</h3>
-    <p class="hint">Pick one or more units, or all of them.</p>
-    <div class="units" id="unitPick"></div>
-  </div>
-  <div class="step">
-    <h3><span class="n">2</span>Choose a mode</h3>
+    <h3><span class="n">1</span>Choose a mode</h3>
     <div class="modes" id="modePick">
       <button type="button" class="mode" data-mode="review" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="8" width="20" height="16" rx="3"/><path d="M9 4h17a3 3 0 0 1 3 3v13"/></svg><b>Review</b><span>Flashcards for words and phrases, plus short grammar notes.</span></button>
-      <button type="button" class="mode" data-mode="practice" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 17l6 6L26 9"/></svg><b>Practice</b><span>Choose question types, get tips and explanations.</span></button>
+      <button type="button" class="mode" data-mode="practice"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 17l6 6L26 9"/></svg><b>Practice</b><span>Choose question types, get tips and an explanation for every answer.</span></button>
       <button type="button" class="mode" data-mode="game" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="10" width="26" height="14" rx="7"/><path d="M10 14v6M7 17h6"/><circle cx="21" cy="15.5" r="1.4" fill="currentColor"/><circle cx="24" cy="18.5" r="1.4" fill="currentColor"/></svg><b>Game</b><span>Learn while you relax.</span></button>
       <button type="button" class="mode" data-mode="exam" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><b>Exam</b><span>Five full practice tests with a timer.</span></button>
     </div>
   </div>
+  <div class="step" id="stepTypes" hidden>
+    <h3><span class="n">2</span>Choose question types</h3>
+    <p class="hint">Pick the types you want to practise. Each type starts with tips. <button type="button" class="link inl" id="secAll">Select all</button></p>
+    <div class="secs" id="secPick"></div>
+    <div class="perrow"><span>Questions from each type</span><div class="seg" role="group" aria-label="Questions from each type" id="perPick"><button type="button" data-per="10">10</button><button type="button" data-per="20">20</button><button type="button" data-per="0">All</button></div></div>
+  </div>
   <div class="step">
-    <h3><span class="n">3</span>Advanced (optional)</h3>
+    <h3><span class="n" id="nUnits">2</span>Choose units</h3>
+    <p class="hint">Pick one or more units, or all of them.</p>
+    <div class="units" id="unitPick"></div>
+  </div>
+  <div class="step">
+    <h3><span class="n" id="nAdv">3</span>Advanced (optional)</h3>
     <p class="hint">Turn this on if you want challenging content too.</p>
-    <label class="switch" for="advToggle"><input type="checkbox" id="advToggle"><span><b>Include advanced content</b><small>Adds the sections marked Advanced.</small></span></label>
+    <label class="switch" for="advToggle"><input type="checkbox" id="advToggle"><span><b>Include advanced content</b><small id="advSmall">Adds the sections marked Advanced.</small></span></label>
   </div>
   <div class="go-row"><button class="btn" id="goMode" type="button">Start</button><p id="setupMsg"></p></div>
 </div></section>
@@ -285,6 +301,163 @@ details.topic[open] summary::after{transform:rotate(-135deg)}
 </div></section>
 
 <style>
+.ptop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
+.pill{min-width:44px;height:36px;padding:0 10px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--muted);font:600 14px Lexend,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.pill.on{border-color:var(--warn);color:var(--ink)}
+.pill.fin{background:var(--soft);color:var(--ink)}
+.pill small{font:600 12px "Be Vietnam Pro",sans-serif;color:var(--ok)}
+.qwrap{display:grid;gap:18px;align-items:start}
+.qwrap.has-psg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:860px){.qwrap.has-psg{grid-template-columns:minmax(0,1fr)}}
+.psg{background:var(--soft);border-radius:18px;padding:18px 20px}
+@media(min-width:861px){.psg{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.psg summary{cursor:pointer;font-family:Lexend,sans-serif;font-weight:700;font-size:17px;min-height:32px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.psg summary::-webkit-details-marker{display:none}
+.psg summary span{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--blue-ink)}
+.psg .ptx p{margin:10px 0;line-height:1.7}
+.psg .ptx ul{margin:8px 0;padding-left:20px}
+.psg .ptx li{margin:6px 0;line-height:1.65}
+.psg mark.cur{background:var(--hl);color:#141a33;border-radius:4px;padding:0 3px;font-weight:700}
+.psg b.fill{color:var(--blue-ink)}
+.psg .src{font-size:13px;color:var(--muted);font-style:italic;text-align:right;margin-top:8px}
+.qcard{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:14px;font-weight:600}
+.qhead .rn{font-family:Lexend,sans-serif;color:var(--warn);font-size:16px}
+.qinstr{font-size:14px;color:var(--muted);margin:0 0 10px}
+.qinstr b{color:var(--ink)}
+.qstem{font-size:clamp(18px,2.4vw,21px);line-height:1.5;margin:0 0 16px;white-space:pre-line}
+.qstem u,.psg u{text-decoration-thickness:2px;text-underline-offset:3px}
+.qlines{margin:0 0 14px;display:grid;gap:8px;font-size:16.5px;line-height:1.5}
+.qlines .hd{font-style:italic;color:var(--muted)}
+.qlines b{color:var(--blue-ink)}
+.qlines b.spk{color:var(--ink)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;font-size:16.5px;line-height:1.4}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;font:700 14px Lexend,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--blue-ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.right .k{background:var(--ok);color:var(--on-ok)}
+.opt.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}
+.opt.wrong .k{background:var(--warn);color:#fff}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.6}
+.winp{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.winp input,.winp textarea{flex:1 1 260px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:10px 14px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.winp textarea{min-height:80px;resize:vertical}
+.winp input:focus,.winp textarea:focus{outline:none;border-color:var(--blue-ink)}
+.prompt{font-weight:600;margin:4px 0 8px}
+.kw{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 8px;font:700 14px Lexend,sans-serif;letter-spacing:.02em}
+.fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.55}
+.fb.ok{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:2px solid var(--ok)}
+.fb.no{background:color-mix(in srgb,var(--warn) 10%,var(--bg));border:2px solid var(--warn)}
+.fb p{margin:6px 0 0}
+.fb .ans{font-weight:700}
+.qnav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+.tipbox{background:var(--hl);color:#141a33;border-radius:14px;padding:16px 18px;margin:12px 0;font-size:15.5px;line-height:1.55}
+.tipbox ul{margin:0;padding-left:20px}
+.tipbox li{margin:5px 0}
+.tipbox .ttests{margin:0 0 10px}
+.tipbox .tgen{background:rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.tipbox .tgen>b,.tipbox .watch>b,.tipbox .ex>b{display:block;font:700 14px Lexend,sans-serif;margin:0 0 2px}
+.tipbox .thint,.tipbox .tsub{margin:12px 0 6px;font:600 13.5px "Be Vietnam Pro",sans-serif;color:#3b4266}
+.tipbox .thint{margin-top:0}
+.tpart{background:rgba(255,255,255,.62);border-radius:10px;margin:6px 0;border:2px solid transparent}
+.tpart.focus{border-color:#141a33}
+.tpart summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;font:600 15px Lexend,sans-serif}
+.tpart summary::-webkit-details-marker{display:none}
+.tpart summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.tpart[open] summary::before{transform:rotate(45deg)}
+.tpart .tpb{padding:0 12px 12px 14px}
+.tpart .watch{margin-top:8px;border-left:4px solid #c2410c;padding:2px 0 2px 10px}
+.tpart .watch>b{color:#9a3412}
+.tpart .ex{background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.tpart .ex .q{white-space:pre-line;margin:2px 0 6px}
+.tpart .ex .o{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px}
+.tpart .ex .a{margin:0}
+.tpart .tpb ul ul{margin:4px 0 2px;padding-left:18px;list-style:"– "}
+.refrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.refbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #141a33;background:#fff;color:#141a33;font:600 14.5px Lexend,sans-serif;text-align:left}
+.refbtn svg{width:18px;height:18px;flex:none}
+.refbtn:hover{background:#141a33;color:#fff}
+body.ref-open{overflow:hidden}
+.refdlg{padding:0;border:0;border-radius:16px;width:min(780px,calc(100vw - 32px));max-height:min(90vh,900px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.refdlg[open]{display:flex;flex-direction:column}
+.refdlg::backdrop{background:rgba(13,19,48,.55)}
+.rd-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;background:var(--blue);color:#fff}
+.rd-head h2{font-size:18px;margin-right:auto}
+.rd-x{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 14.5px Lexend,sans-serif}
+.rd-body{overflow:auto;padding:8px 20px 28px;font-size:15.5px;line-height:1.6;overscroll-behavior:contain}
+.rd-body ul{padding-left:20px;margin:4px 0}
+.rd-body li{margin:3px 0}
+.rf-t{font-size:22px;margin:14px 0 6px;color:var(--blue-ink)}
+.rf-h2{font:700 17px Lexend,sans-serif;margin:22px 0 8px;color:var(--blue-ink)}
+.rf-h{display:block;width:fit-content;font:700 15px Lexend,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px;padding:2px 10px;border-radius:6px;background:var(--soft)}
+.rf-h3{margin:18px 0 4px;font:700 15px Lexend,sans-serif;text-transform:uppercase}
+.rf-wc{font:700 15.5px Lexend,sans-serif;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.rf-box{border:2px solid var(--blue-ink);border-radius:10px;padding:6px 14px;display:block;width:fit-content;margin:4px 0}
+.rf-eg{margin:2px 0;color:var(--muted);font-style:italic}
+.rf-warn{color:var(--warn);font-weight:600;margin:8px 0 2px}
+.rf-warn span{color:var(--ink);font-weight:400}
+.rf-note{font-weight:500}
+.rf-osa li span{color:var(--muted)}
+.rf-cn{display:flex;gap:10px;margin:4px 0}
+.rf-cn span{display:inline-flex;flex-direction:column;font-style:italic}
+.rf-cn small{color:var(--muted);font-size:12px;font-style:italic}
+.rf-src{color:var(--muted);font-size:14px;margin:0 0 4px}
+.afx,.rt{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--soft)}
+.afx-a,.rt-r{font:700 15.5px Lexend,sans-serif}
+.rt-r small{font:400 13px "Be Vietnam Pro",sans-serif;color:var(--muted)}
+.afx-m,.rt-m{color:var(--muted);margin:2px 0 4px}
+.afx-a>div{line-height:1.5}
+.afx-a>div+div{margin-top:2px}
+.rd-body u{text-decoration-thickness:2px;text-underline-offset:3px}
+.rt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 12px}
+.rt ul{margin:4px 0 0}
+.rt-l{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.idl{margin:0}
+.idl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.idl dt{font-weight:700}
+.idl dd{margin:0}
+@media (max-width:600px){
+  .refdlg{width:100vw;max-width:none;height:100dvh;max-height:none;border-radius:0;margin:0}
+  .idl>div{grid-template-columns:1fr;gap:0}
+}
+.tipbar{border-radius:12px;background:color-mix(in srgb,var(--hl) 70%,var(--bg));color:#141a33;margin:0 0 14px}
+.tipbar>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:44px;font:500 15px Lexend,sans-serif}
+.tipbar>summary::-webkit-details-marker{display:none}
+.tipbar>summary svg{width:20px;height:20px;flex:none}
+.tipbar>summary::after{content:"Xem";margin-left:auto;font:600 13px "Be Vietnam Pro",sans-serif;text-decoration:underline}
+.tipbar[open]>summary::after{content:"Ẩn"}
+.tipbar .tipbox{margin:0;padding-top:4px;background:none}
+.sec-item{position:relative;min-width:0}
+.sec-item .sec-card{width:100%;padding-right:78px}
+.sec-tip{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--blue-ink);font:600 13px "Be Vietnam Pro",sans-serif}
+.sec-tip[aria-expanded=true]{background:var(--hl);border-color:var(--hl);color:#141a33}
+.sec-panel{grid-column:1/-1}
+.sec-panel .tipbox{margin:0}
+.sec-panel .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.sec-panel .ph b{font:700 16px Lexend,sans-serif}
+.sec-panel .ph button{min-height:36px;border:0;background:none;color:#141a33;text-decoration:underline;font:600 14px "Be Vietnam Pro",sans-serif}
+.intro{background:var(--soft);border-radius:22px;padding:clamp(20px,4vw,36px);max-width:860px}
+.intro .big{font-family:Lexend,sans-serif;font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--warn)}
+.intro h3{font-size:clamp(22px,3vw,30px);margin:8px 0 4px}
+.intro .meta{color:var(--muted);font-size:15px;margin:0 0 6px}
+.score{display:flex;gap:16px;align-items:center;margin:16px 0}
+.score b{font-family:Lexend,sans-serif;font-size:48px;line-height:1;color:var(--blue-ink)}
+.score .bar{flex:1;max-width:340px}
+.sumtab{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px}
+.sumtab td,.sumtab th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.sumtab td:last-child,.sumtab th:last-child{text-align:right;white-space:nowrap}
+.misslist{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.misslist span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}
+</style>
+<section id="v-practice" class="page" hidden><div class="wrap">
+  <div class="crumbs"><a href="#setup">Change question types or units</a><span id="pracUnits"></span></div>
+  <div class="ptop" id="pracTop"></div>
+  <div id="pracArea"></div>
+</div></section>
+
+<style>
 .foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:22px}
 </style>
 <footer class="foot"><div class="wrap">Self-Study Space · Global Success 10 · Units 2–5</div></footer>
@@ -306,7 +479,7 @@ const KEY = 'sss.v1';
    While it is empty, the preview build lets in only SAMPLE_EMAILS and the live build lets in no one. */
 const ENDPOINT = '/*ENDPOINT*/';
 const SAMPLE_EMAILS = /*SAMPLES*/;
-const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false }, store.get(KEY + '.settings', {}));
+const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false, secs: null, per: 10 }, store.get(KEY + '.settings', {}));
 if (S.student && !S.student.email) S.student = null;   // older name+class sign-ins
 const slug = st => st.email.toLowerCase().trim();
 async function checkEmail(email) {
@@ -349,10 +522,11 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'hidden') { if (cur === 'grammar') gramStart = Date.now(); return; }
   if (cur === 'vocab' || cur === 'phrases') noteDeck();
   if (cur === 'grammar') noteGrammar();
+  if (cur === 'practice' && PS && !pend.log) { const sq = PS.queue[PS.si]; if (sq && sq.done && !sq.logged) { sq.logged = true; pend.log = { mode: 'Practice', units: unitLabel(), activity: `${sq.sec}. ${SEC[sq.sec].title}`, result: `${sq.right}/${sq.done}`, details: 'left the page' }; } }
   sync(true);
 });
-let P = { known: {}, learning: {} };
-const loadP = () => { P = Object.assign({ known: {}, learning: {} }, S.student ? store.get(KEY + '.p.' + slug(S.student), {}) : {}); };
+let P = { known: {}, learning: {}, practice: {} };
+const loadP = () => { P = Object.assign({ known: {}, learning: {}, practice: {} }, S.student ? store.get(KEY + '.p.' + slug(S.student), {}) : {}); };
 const saveS = () => store.set(KEY + '.settings', S);
 // Later: also send progress to the teacher's Google Sheet (Apps Script endpoint).
 const saveP = () => { if (S.student) store.set(KEY + '.p.' + slug(S.student), Object.assign(P, { updated: new Date().toLocaleString() })); };
@@ -360,6 +534,14 @@ loadP();
 
 const inScope = r => r.units.some(u => S.units.includes(u)) && (S.adv || r.level !== 'Advanced');
 const unitTag = r => (r.units.length > 1 ? 'Units ' : 'Unit ') + r.units.join(' & ');
+const PR = C.practice || { sections: [], tips: {}, groups: [], questions: [] };
+const SEC = Object.fromEntries(PR.sections.map(x => [x.id, x]));
+const GRP = Object.fromEntries(PR.groups.map(g => [g.key, g]));
+window.PR_REFS = PR.refs || {};
+const QBY = Object.fromEntries(PR.questions.map(q => [q.id, q]));
+const pInScope = q => q.units.some(u => S.units.includes(u)) && (S.adv || q.level !== 'Advanced');
+const secCount = id => PR.questions.filter(q => q.sec === id && pInScope(q)).length;
+const unitHasPractice = n => PR.questions.some(q => q.units.includes(n));
 const unitLabel = () => S.units.length === C.units.length ? 'All units' : 'Unit ' + S.units.slice().sort().join(', ');
 
 /* ---------- header ---------- */
@@ -397,14 +579,39 @@ $('#joinForm').addEventListener('submit', async e => {
 /* ---------- setup ---------- */
 const countFor = n => C.vocab.filter(r => r.units.includes(n)).length + C.phrases.filter(r => r.units.includes(n)).length;
 function renderSetup() {
+  const prac = S.mode === 'practice';
+  if (!S.secs) S.secs = PR.sections.filter(x => PR.questions.some(q => q.sec === x.id)).map(x => x.id);
+  $('#stepTypes').hidden = !prac;
+  $('#nUnits').textContent = prac ? 3 : 2; $('#nAdv').textContent = prac ? 4 : 3;
+  $('#advSmall').textContent = prac ? 'Adds the challenging questions marked ★ Advanced.' : 'Adds the sections marked Advanced.';
   const all = S.units.length === C.units.length;
-  $('#unitPick').innerHTML = C.units.map(u =>
-    `<button type="button" class="unit" data-u="${u.n}" aria-pressed="${S.units.includes(u.n)}"><b>Unit ${u.n}</b><small>${esc(u.title)} · ${countFor(u.n)} cards</small></button>`).join('') +
-    `<button type="button" class="unit all" data-u="all" aria-pressed="${all}"><b>All units</b><small>Units 2–5 together</small></button>`;
+  $('#unitPick').innerHTML = C.units.map(u => {
+    const n = prac ? PR.questions.filter(q => q.units.includes(u.n) && S.secs.includes(q.sec) && (S.adv || q.level !== 'Advanced')).length : countFor(u.n);
+    const label = prac ? (unitHasPractice(u.n) ? `${n} questions` : 'Practice coming soon') : `${n} cards`;
+    return `<button type="button" class="unit" data-u="${u.n}" aria-pressed="${S.units.includes(u.n)}"><b>Unit ${u.n}</b><small>${esc(u.title)} · ${label}</small></button>`;
+  }).join('') + `<button type="button" class="unit all" data-u="all" aria-pressed="${all}"><b>All units</b><small>Units 2–5 together</small></button>`;
+  if (prac) {
+    $('#secPick').innerHTML = PR.sections.map(x => {
+      const n = secCount(x.id), any = PR.questions.some(q => q.sec === x.id);
+      const sub = any ? `${esc(x.group)} · ${n} question${n === 1 ? '' : 's'}${x.level ? ' · ' + esc(x.level) : ''}` : `${esc(x.group)} · coming soon`;
+      const open = tipOpenSec === x.id;
+      return `<div class="sec-item"><button type="button" class="sec-card" data-sec="${x.id}" aria-pressed="${any && S.secs.includes(x.id)}"${any ? '' : ' disabled'}><span class="rn">${x.id}</span><b>${esc(x.title)}</b><small>${sub}</small></button>`
+        + `<button type="button" class="sec-tip" data-tip="${x.id}" aria-expanded="${open}">Tips</button></div>`
+        + (open ? `<div class="sec-panel" id="secPanel"><div class="tipbox" lang="vi"><div class="ph"><b>${x.id}. ${esc(x.title)}</b><button type="button" data-tipclose>Đóng</button></div>${tipsHTML(x.id).replace('<div class="tipbox" lang="vi">', '').replace(/<\/div>$/, '')}</div></div>` : '');
+    }).join('');
+    $$('#perPick button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.per === S.per));
+  }
   $$('#modePick .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   $('#advToggle').checked = S.adv;
-  $('#goMode').disabled = !S.units.length;
-  $('#setupMsg').textContent = S.units.length ? 'Studying: ' + unitLabel() + (S.adv ? ' · with Advanced' : '') : 'Choose at least one unit.';
+  let msg = '', ok = S.units.length > 0;
+  if (!ok) msg = 'Choose at least one unit.';
+  else if (prac) {
+    const total = PR.sections.filter(x => S.secs.includes(x.id)).reduce((a, x) => a + Math.min(secCount(x.id), S.per || 1e9), 0);
+    ok = total > 0;
+    msg = ok ? `Practising ${S.secs.length} type${S.secs.length > 1 ? 's' : ''} · ${unitLabel()} · about ${total} questions${S.adv ? ' · with Advanced' : ''}`
+             : (S.secs.length ? 'Practice is ready for Unit 5 so far. Choose Unit 5.' : 'Choose at least one question type.');
+  } else msg = 'Studying: ' + unitLabel() + (S.adv ? ' · with Advanced' : '');
+  $('#goMode').disabled = !ok; $('#setupMsg').textContent = msg;
 }
 $('#unitPick').addEventListener('click', e => {
   const b = e.target.closest('.unit'); if (!b) return;
@@ -412,9 +619,25 @@ $('#unitPick').addEventListener('click', e => {
   else { const n = +b.dataset.u; S.units = S.units.includes(n) ? S.units.filter(x => x !== n) : [...S.units, n].sort(); }
   saveS(); renderSetup();
 });
+let tipOpenSec = null;
+$('#secPick').addEventListener('click', e => {
+  if (e.target.closest('[data-tipclose]')) { tipOpenSec = null; renderSetup(); return; }
+  const tb = e.target.closest('.sec-tip');
+  if (tb) { tipOpenSec = tipOpenSec === tb.dataset.tip ? null : tb.dataset.tip; renderSetup(); if (tipOpenSec) $('#secPanel').scrollIntoView({ block: 'nearest' }); return; }
+  const b = e.target.closest('.sec-card'); if (!b || b.disabled) return;
+  const id = b.dataset.sec, on = !S.secs.includes(id);
+  S.secs = on ? [...S.secs, id] : S.secs.filter(x => x !== id);
+  tipOpenSec = on ? id : (tipOpenSec === id ? null : tipOpenSec);   // choosing a type shows its tips
+  saveS(); renderSetup(); if (on) $('#secPanel').scrollIntoView({ block: 'nearest' });
+});
+$('#secAll').addEventListener('click', () => {
+  const avail = PR.sections.filter(x => PR.questions.some(q => q.sec === x.id)).map(x => x.id);
+  S.secs = S.secs.length === avail.length ? [] : avail; saveS(); renderSetup();
+});
+$('#perPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.per = +b.dataset.per; saveS(); renderSetup(); });
 $('#modePick').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.disabled) return; S.mode = b.dataset.mode; saveS(); renderSetup(); });
 $('#advToggle').addEventListener('change', e => { S.adv = e.target.checked; saveS(); renderSetup(); });
-$('#goMode').addEventListener('click', () => go(S.mode));
+$('#goMode').addEventListener('click', () => { if (S.mode === 'practice') { buildPractice(); } go(S.mode); });
 
 /* ---------- review hub ---------- */
 function renderReview() {
@@ -615,18 +838,225 @@ function renderGrammar() {
 }
 $('#gramList').addEventListener('click', e => { if (e.target.closest('[data-adv-on]')) { S.adv = true; saveS(); renderGrammar(); } });
 
+/* ---------- practice ---------- */
+let PS = null;
+const fmt = t => esc(t).replace(/_{4,}/g, '\u0001').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/__([^_]+?)__/g, '<u><b>$1</b></u>')
+  .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/\u0001/g, '______');
+const normW = t => String(t || '').toLowerCase().normalize('NFC').replace(/[’‘`]/g, "'").replace(/[-\s]+/g, '').replace(/[.,!?;:"]/g, '');
+const CONTR = { "it's": 'it is', "there's": 'there is', "that's": 'that is', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not', "don't": 'do not', "doesn't": 'does not',
+  "didn't": 'did not', "couldn't": 'could not', "can't": 'cannot', "won't": 'will not', "wouldn't": 'would not', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not',
+  "weren't": 'were not', "i've": 'i have', "we've": 'we have', "they've": 'they have', "you've": 'you have', "i'd": 'i would', "i'm": 'i am', "let's": 'let us', "she's": 'she is', "he's": 'he is' };
+const normS = t => String(t || '').toLowerCase().normalize('NFC').replace(/[’‘`]/g, "'").replace(/[“”"]/g, '').replace(/can not/g, 'cannot')
+  .replace(/[a-z]+'[a-z]+/g, w => CONTR[w] || w).replace(/[.,!?;:–—-]/g, ' ').replace(/\s+/g, ' ').trim();
+function buildPractice() {
+  const hist = P.practice || {}, queue = [];
+  for (const x of PR.sections) {
+    if (!S.secs.includes(x.id)) continue;
+    const pool = PR.questions.filter(q => q.sec === x.id && pInScope(q));
+    if (!pool.length) continue;
+    const rank = new Map(pool.map(q => [q.id, (hist[q.id] === undefined ? 0 : hist[q.id] ? 2 : 1) + Math.random() * 0.9]));   // new first, then wrong, then right
+    let items;
+    if (pool[0].group) {            // passage types: whole passages
+      const gs = [...new Set(pool.map(q => q.group))].map(g => ({ g, qs: pool.filter(q => q.group === g) }));
+      gs.forEach(o => o.r = Math.min(...o.qs.map(q => rank.get(q.id)))); gs.sort((a, b) => a.r - b.r);
+      items = []; for (const o of gs) { if (S.per && items.length >= S.per) break; items.push(...o.qs); }
+    } else items = S.per ? pool.slice().sort((a, b) => rank.get(a.id) - rank.get(b.id)).slice(0, S.per) : pool.slice();
+    items.sort((a, b) => a.n - b.n);
+    queue.push({ sec: x.id, items: items.map(q => q.id), right: 0, done: 0, logged: false });
+  }
+  PS = { queue, si: 0, qi: 0, phase: 'intro', ans: {} };
+}
+function logSection(sq, extra) {
+  if (!sq || sq.logged || !sq.done) return;
+  const x = SEC[sq.sec]; sq.logged = true;
+  pend.log = { mode: 'Practice', units: unitLabel(), activity: `${x.id}. ${x.title}`, result: `${sq.right}/${sq.done}`, details: [S.adv ? 'Advanced on' : '', sq.self ? `${sq.self} self-marked` : '', sq.retry ? 'retry of mistakes' : '', extra || ''].filter(Boolean).join(' · ') };
+  sync();
+}
+function topStrip() {
+  $('#pracTop').innerHTML = PS.queue.map((sq, k) => {
+    const cls = k === PS.si && PS.phase !== 'end' ? 'on' : (sq.done === sq.items.length && sq.done ? 'fin' : '');
+    return `<span class="pill ${cls}" title="${esc(SEC[sq.sec].title)}">${sq.sec}${sq.done === sq.items.length && sq.done ? `<small>${sq.right}/${sq.done}</small>` : ''}</span>`;
+  }).join('');
+}
+const TL = { tests: 'Dạng này kiểm tra', gen: 'Chiến thuật chung', watch: 'Cẩn thận', ex: 'Ví dụ', ans: 'Đáp án',
+  more: 'Các phần khác của dạng này', shared: 'Các dạng giống bài 8 câu', hint: 'Bấm vào từng phần để xem cách làm bài.' };
+const PAGE_IC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h8M9 17h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const refBtns = keys => keys && keys.length ? `<div class="refrow">${keys.filter(k => PR.refs[k]).map(k => `<button type="button" class="refbtn" data-ref="${k}">${PAGE_IC}<span>${esc(PR.refs[k].title)}</span></button>`).join('')}</div>` : '';
+const tipLi = a => a.map(x => Array.isArray(x) ? `<li>${fmt(x[0])}<ul>${x[1].map(y => `<li>${fmt(y)}</li>`).join('')}</ul></li>` : `<li>${fmt(x)}</li>`).join('');
+function partHTML(p, open, focus) {
+  return `<details class="tpart${focus ? ' focus' : ''}"${open ? ' open' : ''}><summary>${esc(p.name)}</summary><div class="tpb">`
+    + (p.how.length ? `<ul class="how">${tipLi(p.how)}</ul>` : '')
+    + (p.watch.length ? `<div class="watch"><b>${TL.watch}</b><ul>${tipLi(p.watch)}</ul></div>` : '')
+    + refBtns(p.refs) + `</div></details>`;
+}
+function partsHTML(parts, open) {
+  let out = '', sh = false;
+  parts.forEach(p => { if (p.shared && !sh) { sh = true; out += `<p class="tsub">${TL.shared}</p>`; } out += partHTML(p, open); });
+  return out;
+}
+// focus = the part a question tests: that part opens first, the others follow folded.
+function tipsHTML(id, focus) {
+  const t = PR.tips[id]; if (!t) return '';
+  const parts = t.parts, f = focus && parts.find(p => p.key === focus);
+  let out = `<p class="ttests"><b>${TL.tests}:</b> ${esc(t.tests)}</p>`;
+  out += refBtns(t.refs);
+  if (t.general && t.general.length) out += `<div class="tgen"><b>${TL.gen}</b><ul>${tipLi(t.general)}</ul></div>`;
+  if (f) out += partHTML(f, true, true) + (parts.length > 1 ? `<p class="tsub">${TL.more}</p>` + partsHTML(parts.filter(p => p !== f), false) : '');
+  else out += (parts.length > 1 ? `<p class="thint">${TL.hint}</p>` : '') + partsHTML(parts, parts.length === 1);
+  return `<div class="tipbox" lang="vi">${out}</div>`;
+}
+const BULB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>';
+function passageHTML(g, q) {
+  const filled = {};
+  PR.questions.filter(o => o.group === g.key && o.blank && PS.ans[o.id]).forEach(o => filled[o.blank] = o.opts[o.ans]);
+  const body = g.text.split(/\n\s*\n/).map(par => {
+    const lines = par.split('\n');
+    const html = lines.map(l => {
+      let h = fmt(l.replace(/^•\s*/, ''));
+      h = h.replace(/\((\d+)\) ______/g, (m, n) => filled[n] ? `(${n}) <b class="fill">${esc(filled[n])}</b>` : (+n === q.blank ? `<mark class="cur">(${n}) ______</mark>` : `(${n}) ______`));
+      return /^•/.test(l) ? `<li>${h}</li>` : h;
+    });
+    return html.some(x => x.startsWith('<li>')) ? `<ul>${html.join('')}</ul>` : `<p>${html.join('<br>')}</p>`;
+  }).join('');
+  return `<details class="psg" open><summary>${esc(g.title || 'Read the passage')}<span>Hide / show</span></summary><div class="ptx">${body}</div>${g.source ? `<div class="src">[${esc(g.source)}]</div>` : ''}</details>`;
+}
+function renderPractice() {
+  if (!PS) buildPractice();
+  $('#pracUnits').textContent = '· ' + unitLabel() + (S.adv ? ' · Advanced on' : '');
+  topStrip();
+  const A = $('#pracArea');
+  if (!PS.queue.length) { A.innerHTML = `<div class="intro"><h3>No questions for these choices yet</h3><p class="meta">Practice is ready for Unit 5 so far.</p><a class="btn" href="#setup">Change my choices</a></div>`; return; }
+  if (PS.phase === 'end') return renderEnd(A);
+  const sq = PS.queue[PS.si], x = SEC[sq.sec];
+  if (PS.phase === 'intro') {
+    A.innerHTML = `<div class="intro"><div class="big">${x.id}</div><h3>${esc(x.title)}</h3><p class="meta">${esc(x.group)}${x.level ? ' · ' + esc(x.level) : ''} · ${sq.items.length} question${sq.items.length > 1 ? 's' : ''}</p>
+      <p>${esc(x.instr)}</p>${tipsHTML(x.id)}<button type="button" class="btn" id="pStart">I'm ready – start</button></div>`;
+    $('#pStart').focus({ preventScroll: true }); return;
+  }
+  if (PS.phase === 'sum') return renderSum(A, sq, x);
+  renderQ(A, sq, x);
+}
+function renderQ(A, sq, x) {
+  const q = QBY[sq.items[PS.qi]], st = PS.ans[q.id], L = 'ABCD';
+  let body = '';
+  const sub = q.sub === 'opposite' ? 'Choose the word(s) <b>OPPOSITE</b> in meaning to the underlined word(s).' : q.sub === 'closest' ? 'Choose the word(s) <b>CLOSEST</b> in meaning to the underlined word(s).' : '';
+  if (sub) body += `<p class="qinstr">${sub}</p>`;
+  if (q.kind === 'order') {
+    body += `<p class="qinstr">Choose the best order.</p><div class="qlines">${q.head ? `<div class="hd">${esc(q.head)}</div>` : ''}${q.lines.map((l, k) => `<div><b>${'abcde'[k]}.</b> ${esc(l).replace(/^([A-Z][A-Za-z]+(?: [A-Z][a-z]+)?):/, '<b class="spk">$1:</b>')}</div>`).join('')}${q.tail && q.tail.length ? `<div class="hd">${q.tail.map(esc).join('<br>')}</div>` : ''}</div>`;
+  } else if (q.kind === 'write' && q.prompt) {
+    body += `<p class="qstem">${fmt(q.stem)}${q.keyword ? ` <span class="kw">${esc(q.keyword)}</span>` : ''}</p><p class="prompt">→ ${esc(q.prompt)} …</p>`;
+  } else if (q.kind === 'write') {
+    body += `<p class="qstem">${fmt(q.stem).replace('______', `______ <span class="kw">${esc(q.word)}</span>`)}</p>`;
+  } else if (q.group && !q.stem) {
+    body += `<p class="qstem">Blank (${q.blank})</p>`;
+  } else body += `<p class="qstem">${fmt(q.stem)}</p>`;
+  if (q.kind === 'write') {
+    const big = !!q.prompt;
+    body += `<div class="winp">${big ? `<textarea id="wIn" rows="2" placeholder="Type the rest of the sentence" ${st ? 'disabled' : ''}>${st ? esc(st.given) : ''}</textarea>`
+      : `<input id="wIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word" value="${st ? esc(st.given) : ''}" ${st ? 'disabled' : ''}>`}
+      ${st ? '' : '<button type="button" class="btn" id="wCheck">Check</button>'}</div>`;
+  } else {
+    body += `<div class="opts">${q.opts.map((o, k) => {
+      let cls = '';
+      if (st) cls = k === q.ans ? 'right' : (k === st.given ? 'wrong' : 'dim');
+      return `<button type="button" class="opt ${cls}" data-k="${k}" ${st ? 'disabled' : ''}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`;
+    }).join('')}</div>`;
+  }
+  if (st) {
+    let ansTxt = q.kind === 'write' ? q.ans.slice(0, 3).map(esc).join(' / ') : `${L[q.ans]}. ${esc(q.opts[q.ans])}`;
+    body += `<div class="fb ${st.ok ? 'ok' : 'no'}"><b>${st.ok ? (st.self ? 'Counted as correct.' : 'Correct!') : 'Not quite.'}</b> ${st.ok && !st.self && q.kind !== 'write' ? '' : `${q.kind === 'write' && q.prompt ? 'Model answer' : 'Answer'}: <span class="ans">${ansTxt}</span>`}<p>${fmt(q.expl)}</p>
+      ${!st.ok && q.prompt ? '<button type="button" class="btn ghost" id="wSelf" style="margin-top:10px">My answer means the same – count it</button>' : ''}</div>`;
+  }
+  const last = PS.qi === sq.items.length - 1;
+  const nav = `<div class="qnav"><span></span>${st ? `<button type="button" class="btn" id="pNext">${last ? 'See my score' : 'Next question'}</button>` : `<span class="qinstr">${q.kind === 'write' ? 'Type your answer, then Check' : 'Choose an answer'}</span>`}</div>`;
+  const fp = q.focus && PR.tips[x.id] && PR.tips[x.id].parts.find(p => p.key === q.focus);
+  const bar = `<details class="tipbar" id="tipBar"${PS.tipOpen ? ' open' : ''}><summary>${BULB}<span>${fp ? `Cách làm bài cho câu này: <b>${esc(fp.name)}</b>` : `Cách làm bài dạng này: <b>${esc(x.title)}</b>`}</span></summary>${tipsHTML(x.id, q.focus)}</details>`;
+  const card = `<div class="qcard"><div class="qhead"><span class="rn">${x.id}</span><span>Question ${PS.qi + 1} of ${sq.items.length}</span>${q.level === 'Advanced' ? '<span class="tag adv">★ Advanced</span>' : ''}</div>${bar}${body}${nav}</div>`;
+  A.innerHTML = q.group ? `<div class="qwrap has-psg">${passageHTML(GRP[q.group], q)}${card}</div>` : `<div class="qwrap">${card}</div>`;
+  const m = A.querySelector('mark.cur'); if (m && window.innerWidth > 860) m.scrollIntoView({ block: 'center' });
+  if (!st && q.kind === 'write') $('#wIn').focus({ preventScroll: true }); else if (st) $('#pNext').focus({ preventScroll: true });
+}
+function answer(q, given) {
+  const sq = PS.queue[PS.si];
+  let ok;
+  if (q.kind === 'write') {
+    if (!given.trim()) return;
+    if (q.prompt) {
+      const full = normS(given).startsWith(normS(q.prompt)) ? given : q.prompt + ' ' + given;
+      ok = q.ans.some(a => normS(a) === normS(full));
+    } else ok = q.ans.some(a => normW(a) === normW(given));
+  } else ok = given === q.ans;
+  PS.ans[q.id] = { ok, given };
+  sq.done++; if (ok) sq.right++;
+  P.practice[q.id] = ok ? 1 : 0; saveP();
+  renderPractice();
+}
+function nextQ() {
+  const sq = PS.queue[PS.si];
+  if (PS.qi < sq.items.length - 1) { PS.qi++; } else { PS.phase = 'sum'; logSection(sq); }
+  renderPractice(); window.scrollTo(0, 0);
+}
+function renderSum(A, sq, x) {
+  const miss = sq.items.map((id, k) => [id, k + 1]).filter(([id]) => PS.ans[id] && !PS.ans[id].ok);
+  const nextSq = PS.queue[PS.si + 1];
+  A.innerHTML = `<div class="intro"><div class="big">${x.id}</div><h3>${esc(x.title)}: done</h3>
+    <div class="score"><b>${sq.right}/${sq.done}</b><div class="bar"><i style="width:${sq.done ? sq.right / sq.done * 100 : 0}%"></i></div></div>
+    ${miss.length ? `<p class="meta">Questions to look at again:</p><div class="misslist">${miss.map(([, k]) => `<span>${k}</span>`).join('')}</div>` : '<p class="meta">Every answer correct. Excellent!</p>'}
+    <div class="go-row">${nextSq ? `<button type="button" class="btn" id="pGo">Next: ${nextSq.sec}. ${esc(SEC[nextSq.sec].title)}</button>` : '<button type="button" class="btn" id="pGo">See all my scores</button>'}
+    ${miss.length ? '<button type="button" class="btn ghost" id="pRetry">Try my mistakes again</button>' : ''}</div></div>`;
+  $('#pGo').focus({ preventScroll: true });
+}
+function renderEnd(A) {
+  const rows = PS.queue.filter(sq => sq.done);
+  const R = rows.reduce((a, sq) => a + sq.right, 0), D = rows.reduce((a, sq) => a + sq.done, 0);
+  A.innerHTML = `<div class="intro"><h3>Practice finished</h3><div class="score"><b>${R}/${D}</b><div class="bar"><i style="width:${D ? R / D * 100 : 0}%"></i></div></div>
+    <div class="scroll"><table class="sumtab"><thead><tr><th>Type</th><th>Score</th></tr></thead><tbody>${rows.map(sq => `<tr><td>${sq.sec}. ${esc(SEC[sq.sec].title)}</td><td>${sq.right}/${sq.done}</td></tr>`).join('')}</tbody></table></div>
+    <div class="go-row"><button type="button" class="btn" id="pAgain">Practise again</button><a class="btn ghost" href="#setup">Choose other types</a></div></div>`;
+}
+$('#pracArea').addEventListener('toggle', e => { if (e.target.id === 'tipBar' && PS) PS.tipOpen = e.target.open; }, true);
+$('#pracArea').addEventListener('click', e => {
+  if (!PS) return;
+  const sq = PS.queue[PS.si], t = e.target;
+  if (t.closest('#pStart')) { PS.phase = 'q'; PS.qi = 0; renderPractice(); return; }
+  if (t.closest('#pNext')) { nextQ(); return; }
+  if (t.closest('#wCheck')) { answer(QBY[sq.items[PS.qi]], $('#wIn').value); return; }
+  if (t.closest('#wSelf')) { const q = QBY[sq.items[PS.qi]], st = PS.ans[q.id]; if (st && !st.ok) { st.ok = true; st.self = true; sq.right++; sq.self = (sq.self || 0) + 1; P.practice[q.id] = 1; saveP(); renderPractice(); } return; }
+  const o = t.closest('.opt'); if (o && !o.disabled) { answer(QBY[sq.items[PS.qi]], +o.dataset.k); return; }
+  if (t.closest('#pGo')) { PS.tipOpen = false; if (PS.si < PS.queue.length - 1) { PS.si++; PS.qi = 0; PS.phase = 'intro'; } else PS.phase = 'end'; renderPractice(); window.scrollTo(0, 0); return; }
+  if (t.closest('#pRetry')) {
+    const miss = sq.items.filter(id => PS.ans[id] && !PS.ans[id].ok);
+    miss.forEach(id => delete PS.ans[id]);
+    PS.queue.splice(PS.si + 1, 0, { sec: sq.sec, items: miss, right: 0, done: 0, logged: false, retry: true });
+    PS.si++; PS.qi = 0; PS.phase = 'q'; renderPractice(); window.scrollTo(0, 0); return;
+  }
+  if (t.closest('#pAgain')) { buildPractice(); renderPractice(); window.scrollTo(0, 0); }
+});
+document.addEventListener('keydown', e => {
+  if (cur !== 'practice' || !PS || PS.phase !== 'q') return;
+  const sq = PS.queue[PS.si], q = QBY[sq.items[PS.qi]], st = PS.ans[q.id];
+  if (e.key === 'Enter') {
+    if (st) { e.preventDefault(); nextQ(); }
+    else if (q.kind === 'write' && !(e.target.tagName === 'TEXTAREA' && e.shiftKey)) { e.preventDefault(); answer(q, $('#wIn').value); }
+    return;
+  }
+  if (e.target.matches('input, textarea') || st || q.kind === 'write') return;
+  const k = '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
+  if (k >= 0) answer(q, k);
+});
+
 /* ---------- routing ---------- */
-const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar' };
+const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar', practice: 'v-practice' };
 let cur = null;
 function go(name) { if (location.hash !== '#' + name) location.hash = name; else show(); }
 function show() {
   let name = location.hash.slice(1);
   if (!VIEWS[name]) name = S.student ? 'setup' : 'start';
   if (!S.student) name = 'start';
-  if (['review', 'vocab', 'phrases', 'grammar'].includes(name) && !S.units.length) name = 'setup';
+  if (['review', 'vocab', 'phrases', 'grammar', 'practice'].includes(name) && !S.units.length) name = 'setup';
   const prev = cur; cur = name;
   if (prev !== name && (prev === 'vocab' || prev === 'phrases')) { noteDeck(); sync(); }
   if (prev === 'grammar' && name !== 'grammar') { noteGrammar(); sync(); }
+  if (prev === 'practice' && name !== 'practice' && PS) logSection(PS.queue[PS.si], 'stopped early');
   if (name === 'grammar' && prev !== 'grammar') gramStart = Date.now();
   Object.values(VIEWS).forEach(id => $('#' + id).hidden = true);
   $('#' + VIEWS[name]).hidden = false;
@@ -638,6 +1068,7 @@ function show() {
     renderCard();
   }
   if (name === 'grammar') renderGrammar();
+  if (name === 'practice') renderPractice();
   if (prev !== name) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', show);
@@ -651,6 +1082,29 @@ function start(data) {
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 }
+</script>
+<dialog id="refDlg" class="refdlg" aria-labelledby="refTitle">
+  <div class="rd-head"><h2 id="refTitle"></h2><button type="button" class="rd-x" data-refclose>Đóng</button></div>
+  <div class="rd-body" id="refBody"></div>
+</dialog>
+<script>
+(() => {
+  const dlg = document.getElementById('refDlg');
+  if (!dlg) return;
+  const LANG = { formword: 'en', idioms: 'vi' };
+  function openRef(k) {
+    const r = (window.PR_REFS || {})[k]; if (!r) return;
+    document.getElementById('refTitle').textContent = r.title;
+    const body = document.getElementById('refBody'); body.innerHTML = r.html; body.lang = LANG[k] || 'vi'; body.scrollTop = 0;
+    document.body.classList.add('ref-open');
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  const close = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  dlg.addEventListener('close', () => document.body.classList.remove('ref-open'));
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-refclose]')) close(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ref]'); if (b) { e.preventDefault(); openRef(b.dataset.ref); } });
+  window.openRef = openRef;
+})();
 </script>
 </body>
 </html>

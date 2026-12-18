@@ -1,5 +1,5 @@
 """Build content.json and index.html (content embedded) from the content_*.py files."""
-import json, collections
+import json, collections, os
 from content_vocab import VOCAB
 from content_phrases import PHRASES
 from content_grammar import GRAMMAR
@@ -22,14 +22,23 @@ assign_ids(VOCAB, "V")
 assign_ids(PHRASES, "P")
 assign_ids(GRAMMAR, "G")
 
+def load_practice():
+    """Question types and tips are shared by every unit; each unit adds its own questions and passages."""
+    import sys; sys.path.insert(0, "practice")
+    from sections import SECTIONS, TIPS
+    from refs import REFS
+    banks = [json.load(open(f"practice/practice_u{n}.json", encoding="utf-8")) for n in (2, 3, 4, 5) if os.path.exists(f"practice/practice_u{n}.json")]
+    return dict(sections=SECTIONS, tips=TIPS, refs=REFS, groups=[g for b in banks for g in b["groups"]], questions=[q for b in banks for q in b["questions"]])
+
 def public(rows, keys):
     return [{k: r[k] for k in keys} for r in rows]
 
 content = dict(
     units=UNITS,
     vocab=public(VOCAB, ["id", "unit", "units", "word", "pos", "ipa", "meaning", "family", "notes", "level"]),
-    phrases=public(PHRASES, ["id", "unit", "units", "phrase", "meaning", "example", "level"]),
+    phrases=public([r for r in PHRASES if not r["hidden"]], ["id", "unit", "units", "phrase", "meaning", "example", "level"]),
     grammar=public(GRAMMAR, ["id", "unit", "units", "topic", "heading", "content", "level"]),
+    practice=load_practice(),
 )
 
 if __name__ == "__main__":

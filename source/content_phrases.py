@@ -4,9 +4,11 @@
 PHRASES = []
 DRAFT = "Meaning drafted by Claude – please check"
 
-def P(unit, phrase, meaning, example="", level="Standard", rn=""):
-    PHRASES.append(dict(unit=unit, units=[unit], phrase=phrase.strip(), meaning=meaning.strip(),
-                        example=example.strip(), level=level, review=rn))
+def P(unit, phrase, meaning, example="", level="Standard", rn="", units=None, hidden=False):
+    # units: a phrase shared by several units is one card shown in all of them.
+    # hidden: a card merged into another one – kept here only so the card ids after it don't change.
+    PHRASES.append(dict(unit=unit, units=units or [unit], phrase=phrase.strip(), meaning=meaning.strip(),
+                        example=example.strip(), level=level, review=rn, hidden=hidden))
 
 # ---------------- UNIT 2 (your file had no meanings: all drafted) ----------------
 P(2, """aim to do sth = aim at doing sth
@@ -108,7 +110,8 @@ P(4, """fill (sth) in
 fill (sth) out""", """điền vào chỗ trống
 điền tất cả""")
 P(4, "gain … experiences", "tích luỹ kinh nghiệm, trải nghiệm", rn=DRAFT)
-P(4, "have access to sth", "có thể tiếp cận, sử dụng cái gì", rn=DRAFT)
+P(4, "get access to sth", "có thể tiếp cận, sử dụng cái gì; truy cập", units=[4, 5],
+  rn=DRAFT + "; was 'have access to sth' – changed to the textbook phrase (teacher, 18 Dec); one card with Unit 5 'get access to…'")
 P(4, "lack of access to sth", "thiếu khả năng tiếp cận cái gì", rn=DRAFT)
 P(4, "keep a record of sth", "ghi chép, lưu lại thông tin về cái gì", rn=DRAFT)
 P(4, "launch a campaign", "phát động một chiến dịch", rn=DRAFT)
@@ -122,7 +125,7 @@ P(4, "suffer from…", "chịu đựng")
 P(5, "become obsolete/out of date", "be no longer in use (lỗi thời)")
 P(5, "break down (phr v)", "stop working, collapse, crash, malfunction")
 P(5, "catch on", "become popular, widely used")
-P(5, "get access to…", "truy cập")
+P(5, "get access to…", "truy cập", hidden=True)   # merged into the Unit 4 card "get access to sth"
 P(5, "run out of power/battery/storage space", "have no power/battery/storage space left")
 P(5, "thanks to sth/sb", "nhờ có")
 P(5, """let sb do sth
