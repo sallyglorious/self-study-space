@@ -144,6 +144,7 @@ form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12p
     <p class="hint">Pick the types you want to practise. Each type starts with tips. <button type="button" class="link inl" id="secAll">Select all</button></p>
     <div class="secs" id="secPick"></div>
     <div class="perrow"><span>Questions from each type</span><div class="seg" role="group" aria-label="Questions from each type" id="perPick"><button type="button" data-per="10">10</button><button type="button" data-per="20">20</button><button type="button" data-per="0">All</button></div></div>
+    <div class="perrow"><span>Question order</span><div class="seg" role="group" aria-label="Question order" id="ordPick"><button type="button" data-shuf="0">In order</button><button type="button" data-shuf="1">Shuffle</button></div></div>
   </div>
   <div class="step">
     <h3><span class="n" id="nUnits">2</span><span class="t">Choose units</span></h3>
@@ -491,7 +492,7 @@ const KEY = 'sss.v1';
    While it is empty, the preview build lets in only SAMPLE_EMAILS and the live build lets in no one. */
 const ENDPOINT = '/*ENDPOINT*/';
 const SAMPLE_EMAILS = /*SAMPLES*/;
-const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false, secs: null, per: 10 }, store.get(KEY + '.settings', {}));
+const S = Object.assign({ student: null, units: [2,3,4,5], mode: 'review', adv: false, secs: null, per: 10, shuf: false }, store.get(KEY + '.settings', {}));
 if (S.student && !S.student.email) S.student = null;   // older name+class sign-ins
 const slug = st => st.email.toLowerCase().trim();
 async function checkEmail(email) {
@@ -616,6 +617,7 @@ function renderSetup() {
         + (open ? `<div class="sec-panel" id="secPanel"><div class="tipbox" lang="vi"><div class="ph"><b>${x.id}. ${esc(x.title)}</b><button type="button" data-tipclose>Đóng</button></div>${tipsHTML(x.id).replace('<div class="tipbox" lang="vi">', '').replace(/<\/div>$/, '')}</div></div>` : '');
     }).join('');
     $$('#perPick button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.per === S.per));
+    $$('#ordPick button').forEach(b => b.setAttribute('aria-pressed', !!+b.dataset.shuf === !!S.shuf));
   }
   $$('#modePick .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   $('#advToggle').checked = S.adv;
@@ -651,6 +653,7 @@ $('#secAll').addEventListener('click', () => {
   S.secs = S.secs.length === avail.length ? [] : avail; saveS(); renderSetup();
 });
 $('#perPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.per = +b.dataset.per; saveS(); renderSetup(); });
+$('#ordPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.shuf = !!+b.dataset.shuf; saveS(); renderSetup(); });
 $('#modePick').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.disabled) return; S.mode = b.dataset.mode; saveS(); renderSetup(); });
 $('#advToggle').addEventListener('change', e => { S.adv = e.target.checked; saveS(); renderSetup(); });
 $('#goMode').addEventListener('click', () => { if (S.mode === 'practice') { buildPractice(); } go(S.mode); });
@@ -878,6 +881,11 @@ function buildPractice() {
       items = []; for (const o of gs) { if (S.per && items.length >= S.per) break; items.push(...o.qs); }
     } else items = S.per ? pool.slice().sort((a, b) => rank.get(a.id) - rank.get(b.id)).slice(0, S.per) : pool.slice();
     items.sort((a, b) => (a.unit - b.unit) || (a.n - b.n));
+    if (S.shuf) {                   // shuffle: mixed order; a passage's blanks stay together and in order
+      const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      if (items[0] && items[0].group) { const gs = mix([...new Set(items.map(q => q.group))]); items = gs.flatMap(g => items.filter(q => q.group === g)); }
+      else mix(items);
+    }
     queue.push({ sec: x.id, items: items.map(q => q.id), right: 0, done: 0, logged: false });
   }
   PS = { queue, si: 0, qi: 0, phase: 'intro', ans: {} };
@@ -885,7 +893,7 @@ function buildPractice() {
 function logSection(sq, extra) {
   if (!sq || sq.logged || !sq.done) return;
   const x = SEC[sq.sec]; sq.logged = true;
-  pend.log = { mode: 'Practice', units: unitLabel(), activity: `${x.id}. ${x.title}`, result: `${sq.right}/${sq.done}`, details: [S.adv ? 'Advanced on' : '', sq.self ? `${sq.self} self-marked` : '', sq.retry ? 'retry of mistakes' : '', extra || ''].filter(Boolean).join(' · ') };
+  pend.log = { mode: 'Practice', units: unitLabel(), activity: `${x.id}. ${x.title}`, result: `${sq.right}/${sq.done}`, details: [S.adv ? 'Advanced on' : '', S.shuf ? 'shuffled' : '', sq.self ? `${sq.self} self-marked` : '', sq.retry ? 'retry of mistakes' : '', extra || ''].filter(Boolean).join(' · ') };
   sync();
 }
 function topStrip() {

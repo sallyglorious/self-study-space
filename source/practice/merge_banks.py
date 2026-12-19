@@ -24,6 +24,17 @@ def sig(q):
     return norm(re.sub(r'\([^)]*(use|word given|correct form)[^)]*\)', '', q.get('stem', '')))
 
 base = json.load(open('practice_u5_base.json'))
+# real people's full names in the Unit 5 source → he / she (teacher's request)
+NAMELESS = {
+    'Q5-II-053': "She should install this ______ on her smartphone. It helps to make her photos more beautiful.",
+    'Q5-II-064': "She ______ Chinese, but she quit because it was too difficult.",
+    'Q5-II-071': "She ______ volleyball at high school, but she didn't like it.",
+    'Q5-II-096': "She hoped ______ to join the club. She could make friends with many people there.",
+    'Q5-II-101': "She isn't coming to class today. She ______ back to her hometown.",
+    'Q5-II-112': "She has had this smartphone ______ 10 years.",
+}
+for q in base['questions']:
+    if q['id'] in NAMELESS: q['stem'] = NAMELESS[q['id']]
 kept = [q for q in base['questions'] if q['sec'] not in READING]
 reserve_q = [q for q in base['questions'] if q['sec'] in READING]
 reserve_g = [g for g in base['groups'] if g['sec'] in READING]
