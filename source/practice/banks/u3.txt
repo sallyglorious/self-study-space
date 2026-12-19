@@ -1,0 +1,1583 @@
+// Unit 3 – Music
+// Sources: U3_practice.pdf (Main 56–105 has your answers; "Q-list" = Question 2–64 and "E4" = E4 1–61 have no answers),
+// U3_further_practice.docx (Tests 1–2, 3B, 3C) and "500 câu hỏi" (music items only)
+@unit 3
+@src U3 practice
+
+// ---------- Vocabulary ----------
+@ca off
+#II vocab ref="Main 56"
+She left a positive impression on both the judges and the ______ because of her friendliness and natural beauty.
+- spectators
+- viewers
++ audience
+- passer-by
+= audience = khán giả (people watching a show). spectators watch sports; viewers watch TV.
+
+#II vocab ref="Main 57 (=Q-list 3)" fix="added 'on' after the blank"
+She has joined the panel of ______ on the popular TV talent show.
+- referees
++ judges
+- assessors
+- arbitrators
+= a panel of judges = ban giám khảo (in talent shows). referees work in sports.
+
+#II vocab ref="Main 58 (=Q-list 4)"
+I didn't enjoy the performance because I couldn't ______ with any of the main characters.
++ identify
+- deal
+- cope
+- cooperate
+= identify with sb = đồng cảm, thấy mình giống ai.
+
+#II vocab ref="Main 59 (=Q-list 5)"
+Judges travel all round America ______ search of the best singers and bring them to Hollywood.
+- on
++ in
+- at
+- for
+= in search of = để tìm kiếm.
+
+#II vocab ref="Main 60 (=Q-list 6)"
+Can you play any ______? – Yes. I can play the flute and the guitar.
+- musical tools
+- pieces of music
++ musical instruments
+- devices
+= musical instruments = nhạc cụ (the flute, the guitar).
+
+#II vocab ref="Main 61 (=Q-list 7)"
+Two of the four contestants will be ______ after tonight's show.
+- composed
+- removed
++ eliminated
+- terminated
+= be eliminated = bị loại (khỏi cuộc thi).
+
+#II vocab ref="Main 62 (=Q-list 9)"
+Michael Jackson made a record when he had 13 Billboard Hot 100 number-one ______.
++ singles
+- single
+- singer
+- singers
+= 13 + plural noun; a single = đĩa đơn → 13 singles.
+
+#II vocab ref="Main 63 (=Q-list 10)"
+The judges ______ an important role in the competition.
+- work
++ play
+- rest
+- put
+= play an important role in = đóng vai trò quan trọng.
+
+#II grammar ref="Main 64 (=Q-list 11)" fix="answer B originated → C originating: originate has no passive, so the shortened relative clause is 'originating' (= which originated)"
+The X Factor is a television singing competition ______ in the United Kingdom.
+- originate
+- originated
++ originating
+- origination
+= Shortened relative clause: a competition which originated in the UK → a competition originating in the UK.
+
+#II vocab ref="Main 65 (=Q-list 12)"
+Lina, the ______ album of the new music band in our city, will be uploaded on the website next week.
++ debut
+- only
+- best-selling
+- individual
+= debut album = album đầu tay (a new band).
+
+#II vocab ref="Main 66 (=Q-list 13)" fix="option D episode → channel (episode also fitted)"
+I passionately love the show "Familiar Faces", and this is the 4th ______ I've seen.
+- show
+- chapter
++ season
+- channel
+= season = mùa (của một chương trình).
+
+#II vocab ref="Main 67 (=Q-list 14)"
+This concert marks nine years since the death of Trinh Cong Son, a prominent ______ of modern Vietnamese music.
+- comedian
+- actor
+- contributor
++ figure
+= a prominent figure = một nhân vật nổi bật.
+
+#II vocab ref="Main 68 (=Q-list 15)" fix="option B prize → price (prize also fitted)"
+The best singer ______ went to Alan Walker for "Faded".
+- rank
+- price
+- reward
++ award
+= the best singer award = giải ca sĩ xuất sắc nhất.
+
+#II vocab ref="Main 69 (=Q-list 16)"
+"Tien Quan Ca" was made into the national ______ of the Socialist Republic of Viet Nam.
+- song
+- music
+- melody
++ anthem
+= national anthem = quốc ca.
+
+#II vocab ref="Main 70 (=Q-list 19)"
+I'm a fan of ______ music. It consists of simple tunes, so it is easy to listen to and remember.
++ pop
+- rock
+- classical
+- jazz
+= pop music has simple, catchy tunes that are easy to remember.
+
+#II vocab ref="Main 71 (=Q-list 21)"
+Celine Dion has been my ______ since I was young.
++ idol
+- talent
+- fan
+- icon
+= my idol = thần tượng của tôi.
+
+#II vocab ref="Main 72 (Q-list 22)" fix="two answers were marked (spectators, fans): option A spectators → audiences"
+We were surprised to know that over 150,000 ______ packed into the stadium to support the Vietnamese football team.
+- audiences
++ fans
+- visitors
+- watchers
+= fans = người hâm mộ (they came to support the team).
+
+#II vocab ref="Main 73 (=Q-list 24)"
+Our performance was ______ to be the best one in this competition last night.
+- cheered
+- appeared
++ judged
+- seen
+= be judged to be = được đánh giá là.
+
+#II vocab ref="Main 74 (=Q-list 25)"
+In the last quarter of this year, our entertainment company had a big success in signing a lot of ______ with celebrities.
+- bargains
++ contracts
+- arrangements
+- profits
+= sign a contract = ký hợp đồng.
+
+#II vocab ref="Main 75" fix="option A culture → economy (culture also fitted)"
+As a form of traditional performance art, Hat Xoan singing was recognized as part of Vietnamese national ______.
+- economy
+- costume
+- custom
++ heritage
+= national heritage = di sản quốc gia.
+
+#II vocab ref="Main 76"
+The festival took place in a big country park, so there was plenty of ______ for us to enjoy the music and relax.
+- vacancies
++ space
+- positions
+- points
+= plenty of space = nhiều không gian.
+
+#II vocab ref="Main 78 (=Q-list 26)"
+Chopin was considered to be one of the greatest Romantic piano ______ of the 19th century.
+- singers
+- writers
++ composers
+- poets
+= composer = nhà soạn nhạc.
+
+#II vocab ref="Main 86"
+Many bands and singers at the festival were really cool ______ stage while the audience shouted.
+- at
+- in
++ on
+- above
+= on stage = trên sân khấu.
+
+#II vocab ref="Main 88"
+His mother started to ______ his cover song videos on social media, which made him an online star within a couple of months.
+- download
+- loading
++ upload
+- unload
+= upload videos on social media = đăng tải video lên mạng xã hội.
+
+#II vocab ref="Main 89"
+The style of clothes, hats, and belts ______ on the rank of the gods or saints the performers worship in Chau Van singing.
++ depends
+- takes
+- lives
+- decides
+= depend on = phụ thuộc vào.
+
+@ca on
+#II vocab ref="Q-list 2"
+When he was a teenager, he ______ at the local theatre in his home town during the tourist season.
++ performed
+- attracted
+- decided
+- relaxed
+= perform at a theatre = biểu diễn ở nhà hát.
+
+#II vocab ref="Q-list 8"
+Our music teacher has been invited to be a ______ in many music competitions and talent shows.
+- singer
+- competitor
+- contestant
++ judge
+= A teacher is invited to judge the competitions → a judge (giám khảo).
+
+#II vocab ref="Q-list 17" fix="added the missing blank before Free Yourself"
+Fantasia Barrino, the winner of American Idol's season 3 in 2004, released her ______ Free Yourself, which earned three Grammy Award nominations.
++ debut album
+- live performance
+- local version
+- live programme
+= debut album = album đầu tay (the winner's first album).
+
+#II vocab ref="Q-list 18"
+The "Marching Song" was adopted as the national ______ of Viet Nam in 1945.
++ anthem
+- song
+- flag
+- identity
+= national anthem = quốc ca.
+
+#II vocab ref="Q-list 20"
+The ______ cheered loudly when the singers came out on the stage.
++ audience
+- spectator
+- public
+- watcher
+= the audience = khán giả (people watching a performance).
+
+#II vocab ref="Q-list 23"
+But for your support, our band couldn't have won the Grand Music ______.
+- show
+- quiz
++ competition
+- tour
+= win a competition = thắng một cuộc thi.
+
+// ---------- Compound sentences (coordinating conjunctions) ----------
+@ca off
+#II grammar ref="Main 79 (=Q-list 28)"
+These games are challenging, ______ it's not easy to spend little time playing them.
++ so
+- and
+- for
+- or
+= so = vì vậy (result: they are challenging → it takes time).
+
+#II grammar ref="Main 80 (=Q-list 29)"
+I didn't want to continue watching the show, ______ it was more and more boring.
++ for
+- or
+- but
+- and
+= for = vì (gives the reason).
+
+#II grammar ref="Main 81 (=Q-list 30)"
+He can't decide whether to buy the tickets for the music show online ______ at the box office.
+- and
++ or
+- yet
+- so
+= whether … or … = liệu … hay …
+
+#II grammar ref="Main 82 (=Q-list 31)"
+Smoking is extremely harmful to health, ______ many people continue to smoke anyway.
+- nor
+- so
++ yet
+- then
+= yet = nhưng (surprising contrast: harmful, yet people still smoke).
+
+#II grammar ref="Main 83 (=Q-list 32)"
+Do you like singing ______ dancing?
+- but
+- yet
+- so
++ or
+= or = hay (choosing between two things).
+
+#II grammar ref="Main 84 (=Q-list 33)"
+I admire her, ______ she has a nice voice and a talent for composing.
+- so
+- and
+- but
++ for
+= for = vì (the reason I admire her).
+
+#II grammar ref="Main 85 (=Q-list 35)"
+We were lost in the forest, ______ luckily my friend had a map in his backpack.
+- and
+- so
+- for
++ but
+= but = nhưng (contrast: lost, but luckily we had a map).
+
+#II grammar ref="Main 87 (=Q-list 62)"
+His performance was dull, ______ I fell asleep.
+- and
+- or
+- but
++ so
+= so = vì vậy (result).
+
+#II grammar ref="Ex 1.1"
+The documentary was highly praised by critics, ______ it failed to perform well at the box office.
++ but
+- so
+- for
+- or
+= but = nhưng (praised, but not successful).
+
+#II grammar ref="Ex 1.2"
+The streaming service recently raised its monthly subscription fee, ______ many users decided to cancel their accounts.
+- for
++ so
+- and
+- yet
+= so = vì vậy (the price went up → users cancelled).
+
+#II grammar ref="Ex 1.3"
+The lead actor forgot his lines, ______ he quickly made a joke to save the scene.
++ but
+- so
+- and
+- or
+= but = nhưng (a problem, but he saved the scene).
+
+#II grammar ref="Ex 1.4"
+You can buy the album online, ______ you can purchase it at the local record store.
+- but
+- so
+- and
++ or
+= or = hoặc (two choices).
+
+#II grammar ref="Ex 1.5"
+The plot of that thriller was confusing, ______ the acting was amazing.
++ but
+- so
+- and
+- or
+= but = nhưng (contrast).
+
+@ca on
+#II grammar ref="Q-list 34"
+He lost the key, ______ he couldn't get into the house.
+- yet
+- or
++ so
+- for
+= so = vì vậy (result).
+
+#II grammar ref="Q-list 36"
+Pop music is so popular, ______ the melody is simple and memorable.
++ for
+- so
+- and
+- nor
+= for = vì (reason).
+
+#II grammar ref="Q-list 37"
+Would you like a cup of milk tea ______ a cup of hot chocolate after dinner?
+- and
++ or
+- yet
+- so
+= or = hay (offering a choice).
+
+#II grammar ref="Q-list 38" fix="had his teeth decayed → had decayed teeth"
+Minh had decayed teeth, ______ he refused to see the dentist.
+- and
+- so
+- or
++ but
+= but = nhưng (contrast).
+
+#II grammar ref="Q-list 39"
+You must do well in the test, ______ you will not graduate.
+- so
++ or
+- for
+- and
+= or = nếu không thì (warning).
+
+#II grammar ref="Q-list 40"
+Anna thinks she ought to go to university, ______ she wants to get qualifications for her dream job.
+- and
+- yet
++ for
+- so
+= for = vì (reason).
+
+#II grammar ref="Q-list 41"
+You can go to the theatre with us, ______ you can go there alone.
++ or
+- but
+- and
+- for
+= or = hoặc (two choices).
+
+#II grammar ref="Q-list 42"
+He invested a lot of money in this business, ______ it went bankrupt in a very short time.
++ but
+- and
+- for
+- nor
+= but = nhưng (contrast).
+
+#II grammar ref="Q-list 43"
+It rained heavily, ______ the show was cancelled.
+- but
+- for
++ so
+- yet
+= so = vì vậy (result).
+
+#II grammar star ref="Q-list 44"
+The students didn't revise for their exams, ______ did they realise how important the exams were.
++ nor
+- but
+- so
+- for
+= nor = cũng không (joins two negative ideas; nor + auxiliary + subject: nor did they…).
+
+#II grammar ref="Q-list 45" fix="wonders he should → wonders whether he should"
+Peter wonders whether he should stay home and watch TV, ______ he should go out and have dinner with his friends.
+- so
++ or
+- and
+- nor
+= whether … or … = liệu … hay …
+
+#II grammar ref="Q-list 46" fix="option D yet → for (yet also fitted)"
+The boys are playing games, ______ the girls are watching TV.
+- so
+- nor
++ and
+- for
+= and = và (two things happening at the same time).
+
+#II grammar ref="Q-list 47"
+Linda practises singing every day, ______ she wants to become a singer.
++ for
+- but
+- yet
+- or
+= for = vì (reason).
+
+#II grammar ref="Q-list 48"
+The show was postponed, ______ the singer had a serious accident.
+- or
+- but
++ for
+- so
+= for = vì (reason).
+
+#II grammar ref="Q-list 49"
+I tried my best in the final test, ______ the result was not as good as I expected.
++ but
+- so
+- for
+- or
+= but = nhưng (contrast).
+
+#II grammar ref="Q-list 50" fix="option D and → so (and also fitted)"
+She loves comedies, ______ her husband is interested in action films.
+- for
++ yet
+- or
+- so
+= yet = nhưng (contrast between two people's tastes).
+
+#II grammar ref="Q-list 51"
+My family really loves Japanese food, ______ we order it twice a week.
+- yet
++ so
+- but
+- nor
+= so = vì vậy (result).
+
+#II grammar ref="Q-list 53"
+I should practise more for the competition, ______ my health hasn't been excellent recently.
+- and
+- so
++ but
+- or
+= but = nhưng (contrast).
+
+#II grammar ref="Q-list 55"
+Would you like to go to the cinema ______ watch a film at home?
+- for
++ or
+- but
+- so
+= or = hay (choosing between two things).
+
+#II grammar ref="Q-list 57"
+He has an emotive voice ______ a skilful performance style.
++ and
+- or
+- for
+- but
+= and = và (adds another good point).
+
+#II grammar ref="Q-list 58"
+John's voice is nice, ______ his performance style is not good enough.
+- and
+- so
+- or
++ but
+= but = nhưng (contrast).
+
+#II grammar ref="Q-list 60"
+Mike was a famous singer, ______ he had a bad singing voice.
+- and
+- or
++ but
+- for
+= but = nhưng (surprising contrast).
+
+#II grammar ref="Q-list 61"
+Close the window ______ turn off the lights when you leave the room.
+- yet
+- so
+- for
++ and
+= and = và (two instructions).
+
+#II grammar ref="Q-list 63" fix="didn't allow → didn't allow it"
+She wanted to become a violinist, ______ her parents didn't allow it.
++ yet
+- for
+- so
+- or
+= yet = nhưng (contrast).
+
+#II grammar ref="Q-list 64"
+The show was fascinating at the beginning, ______ it got dull later.
++ yet
+- so
+- and
+- for
+= yet = nhưng (contrast).
+
+// ---------- To-infinitives and bare infinitives ----------
+@ca off
+#II grammar ref="Main 90 (=E4 3)"
+I saw her ______ the street.
+- to cross
+- crossed
+- crosses
++ cross
+= see + O + V0 (watched the whole action): saw her cross.
+
+#II grammar ref="Main 91 (=E4 4)" fix="removed 'from' after 'a gift'"
+It's customary ______ a gift at least once or twice before finally accepting it in Japan.
+- refuse
++ to refuse
+- refused
+- refusing
+= It is + adjective + to V: It's customary to refuse.
+
+#II grammar ref="Main 92 (=E4 6)"
+We managed ______ their first album on social media.
+- found
+- founded
+- finding
++ to find
+= manage to V = xoay xở được, làm được.
+
+#II grammar ref="Main 93 (=E4 10)"
+I'm happy ______ that you've passed your driving test. Congratulations!
+- not hearing
+- hear
+- hearing
++ to hear
+= be + adjective (happy) + to V: happy to hear.
+
+#II grammar ref="Main 94 (=E4 14)"
+He didn't deserve ______ by the locals like that.
++ to be treated
+- being treated
+- to treat
+- treating
+= deserve to V; he received the action → passive: to be treated.
+
+#II grammar ref="Main 95 (=E4 15)"
+It's impolite ______ off your shoes before stepping into a Japanese house.
+- to take
+- not take
++ not to take
+- take
+= It is + adjective + (not) to V; negative: not to take.
+
+#II grammar ref="Main 96 (=E4 17)"
+Anna learnt how ______ cakes from her grandmother.
+- making
++ to make
+- makes
+- make
+= how + to V: learn how to make.
+
+#II grammar ref="Main 97 (=E4 16)"
+Jimmy forgot ______ the house, so it was broken into.
+- to be locked
+- locked
+- lock
++ to lock
+= forget to V = quên làm gì (he didn't lock it).
+
+#II grammar ref="Main 98 (=E4 19)"
+John made me ______ a lot with his hilarious jokes yesterday.
+- laughing
+- to laugh
++ laugh
+- laughed
+= make + O + V0: made me laugh.
+
+#II grammar ref="Main 99 (=E4 22)"
+Hurry up! The train is about ______ in five minutes.
+- leave
++ to leave
+- left
+- leaving
+= be about to V = sắp làm gì.
+
+#II grammar ref="Main 100 (=E4 38)"
+She is mature enough ______ her family's problems with her parents.
+- discussing
+- to discussing
+- discusses
++ to discuss
+= adjective + enough + to V.
+
+#II grammar ref="Main 101 (=E4 26)"
+You can use my car, but you must promise ______ it before Friday.
++ to return
+- returns
+- to be returned
+- return
+= promise to V = hứa làm gì.
+
+#II grammar ref="Main 102 (=E4 43)"
+Mr Thompson is learning Vietnamese ______ read "Kim Van Kieu".
+- so that
++ so as to
+- in order not to
+- so as not to
+= so as to + V = để (purpose).
+
+@ca on
+#II grammar ref="E4 1"
+My parents decided ______ a taxi because it was late.
+- take
++ to take
+- taking
+- took
+= decide to V.
+
+#II grammar ref="E4 2"
+It began ______ when I was in London last Saturday.
+- rain
++ to rain
+- rained
+- rains
+= begin to V (or begin + V-ing): began to rain.
+
+#II grammar ref="E4 5"
+We've decided ______ the music contest at the end of this year.
++ to attend
+- attending
+- attends
+- attend
+= decide to V.
+
+#II grammar ref="E4 7"
+Don't let him ______ about his mother's illness now.
++ know
+- knowing
+- to know
+- known
+= let + O + V0: let him know.
+
+#II grammar ref="E4 8"
+It's dangerous ______ out alone late at night.
+- gone
+- going
+- go
++ to go
+= It is + adjective + to V.
+
+#II grammar ref="E4 9"
+My parents didn't encourage me ______ Music at university.
++ to study
+- studying
+- study
+- studied
+= encourage sb to V.
+
+#II grammar ref="E4 11"
+Blake didn't invite her boyfriend ______ to her graduation ceremony.
+- coming
+- comes
++ to come
+- come
+= invite sb to V.
+
+#II grammar ref="E4 12" fix="sing → sign in the stem and options"
+The clerk required me ______ the form before letting me in.
+- signs
++ to sign
+- to signed
+- signing
+= require sb to V.
+
+#II grammar ref="E4 13"
+I allow my little daughter ______ with her friends in the flower garden.
+- not to play
++ to play
+- playing
+- play
+= allow sb to V.
+
+#II grammar ref="E4 18"
+They intended ______ Paris last year, but they didn't have enough time.
+- visited
+- visiting
+- visit
++ to visit
+= intend to V.
+
+#II grammar ref="E4 20"
+Nothing can make Alex ______ her mind now.
+- not to change
+- to change
++ change
+- changing
+= make + O + V0: make Alex change.
+
+#II grammar ref="E4 21"
+Someone saw him ______ to a restaurant with his friends.
+- to go
+- be gone
+- went
++ go
+= see + O + V0.
+
+#II grammar ref="E4 23"
+There are not enough sweets ______ among all the children here.
+- share
+- shared
++ to share
+- sharing
+= enough + noun + to V.
+
+#II grammar ref="E4 24"
+I'd like ______ all of you to enjoy my party this Friday.
++ to invite
+- inviting
+- invite
+- not invite
+= would like to V.
+
+#II grammar ref="E4 25"
+I saw my little sister ______ the dog yesterday.
+- fed
+- to feed
+- feeds
++ feed
+= see + O + V0.
+
+#II grammar ref="E4 27"
+I didn't have enough money ______ the coat, so I just bought a sweater.
+- buy
+- bought
++ to buy
+- buying
+= enough + noun + to V.
+
+#II grammar ref="E4 28"
+My mother made me ______ at home at night.
+- staying
+- to stay
+- stayed
++ stay
+= make + O + V0.
+
+#II grammar ref="E4 29"
+He reminded me ______ to give the book back to John.
+- not forget
++ not to forget
+- forgot
+- forgetting
+= remind sb (not) to V.
+
+#II grammar ref="E4 30"
+You'd better ______ out with your friends, as it is very dangerous to go out alone in the evening.
+- went
++ go
+- going
+- to go
+= had better + V0.
+
+#II grammar ref="E4 31"
+She refused ______ back again.
+- not to coming
+- is coming
+- coming
++ to come
+= refuse to V.
+
+#II grammar ref="E4 32"
+Everybody would like ______ to a higher position.
++ to be promoted
+- being promoted
+- promoting
+- to promote
+= would like to V; people receive the action → passive: to be promoted.
+
+#II grammar ref="E4 33"
+Please let me ______ your decision as soon as possible.
+- to know
++ know
+- known
+- knowing
+= let + O + V0.
+
+#II grammar ref="E4 34"
+We expect John ______ to the airport late, as the plane will take off in 15 minutes.
+- to come
++ not to come
+- not coming
+- coming
+= expect sb (not) to V; the plane leaves soon → not to come late.
+
+#II grammar ref="E4 35"
+My father promised ______ me a comic book for my 9th birthday.
+- to be bought
+- buy
++ to buy
+- buying
+= promise to V.
+
+#II grammar ref="E4 36"
+This song makes everybody ______ comfortable.
+- to feel
++ feel
+- feeling
+- feels
+= make + O + V0.
+
+#II grammar ref="E4 37"
+We were encouraged ______ foreign languages at school.
++ to learn
+- learning
+- learn
+- to learning
+= be encouraged to V.
+
+#II grammar ref="E4 39"
+It takes me 30 minutes ______ to school every day.
+- go
++ to go
+- going
+- to going
+= It takes sb + time + to V.
+
+#II grammar ref="E4 40"
+We are not allowed ______ jeans at school.
+- wear
++ to wear
+- wearing
+- worn
+= be allowed to V.
+
+#II grammar ref="E4 41"
+My parents let my sister ______ camping with her friends in the mountains.
+- not go
+- going
++ go
+- to go
+= let + O + V0.
+
+#II grammar ref="E4 42"
+Did you manage ______ the book you were looking for?
++ to find
+- found
+- finding
+- find
+= manage to V.
+
+#II grammar ref="E4 44" fix="I determine → I am determined"
+I am determined ______ all my homework today.
++ to finish
+- finish
+- finishes
+- finishing
+= be determined to V = quyết tâm làm gì.
+
+#II grammar ref="E4 45"
+He advised them ______ in class.
+- to not talk
++ not to talk
+- to talk not
+- don't talk
+= advise sb not to V (not comes before to).
+
+#II grammar ref="E4 46"
+She didn't know whether ______ to her friend's wedding or not.
+- to coming
++ to come
+- coming
+- come
+= whether + to V.
+
+#II grammar ref="E4 47"
+When he lived in the countryside, he ______ walk along the port to watch the ships going up and down the river.
+- got used to
+- was used to
++ used to
+- uses to
+= used to + V0 = đã từng (a past habit).
+
+#II grammar ref="E4 48"
+Dad promised ______ us to the circus on Sunday.
++ to take
+- taking
+- take
+- took
+= promise to V.
+
+#II grammar ref="E4 49"
+I'm planning ______ my children to the new amusement park this weekend.
+- taking
++ to take
+- take
+- to taking
+= plan to V.
+
+#II grammar ref="E4 50"
+Let's ______ out to dinner.
++ go
+- going
+- come
+- coming
+= Let's + V0.
+
+#II grammar ref="E4 51"
+Tom said that he could ______ me with this assignment.
+- helped
+- helping
+- to help
++ help
+= modal (could) + V0.
+
+#II grammar ref="E4 52"
+Mai agreed ______ my old laptop.
+- buying
+- bought
+- buys
++ to buy
+= agree to V.
+
+#II grammar ref="E4 53"
+His teacher made him ______ for his bad behaviour.
+- to apologise
+- apologising
+- apologised
++ apologise
+= make + O + V0.
+
+#II grammar ref="E4 54"
+Please don't hesitate ______ me when you arrive in Frankfurt.
++ to call
+- calling
+- to calling
+- call
+= hesitate to V.
+
+#II grammar ref="E4 55"
+They decided ______ to the live concert.
+- go
+- gone
++ to go
+- going
+= decide to V.
+
+#II grammar ref="E4 56"
+We intend ______ him the truth for fear that he'll fly into a rage.
+- to tell
+- telling
+- not tell
++ not to tell
+= intend (not) to V; "for fear that…" → we won't tell him: not to tell.
+
+#II grammar ref="E4 57"
+I'd love ______ Paris one day.
+- to visits
++ to visit
+- visiting
+- visit
+= would love to V.
+
+#II grammar ref="E4 58"
+His parents didn't let him ______ to music school.
+- to go
+- goes
+- going
++ go
+= let + O + V0.
+
+#II grammar ref="E4 60"
+I heard him ______ the window last night.
+- to open
+- opened
+- opens
++ open
+= hear + O + V0.
+
+#II grammar ref="E4 61"
+He really wants ______ to play a musical instrument this summer.
+- to lean
+- learning
+- leaning
++ to learn
+= want to V.
+
+// ---------- Word form – write the word (WF 1–19) ----------
+@ca off
+#IV word=talent ref="WF 1"
+Do musicians need to put in a lot of hard work to produce music, or are they naturally ______?
++ talented
+= are (naturally) + adjective → talented (có năng khiếu).
+
+#IV word=talented ref="WF 2"
+She was invited to be an audience member in a popular TV ______ show.
++ talent
+= a talent show = chương trình tìm kiếm tài năng (a noun used before another noun).
+
+#IV word=perform ref="WF 3"
+We are really looking forward to her ______ this Sunday.
++ performance
+= her + noun → performance (màn trình diễn).
+
+#IV word=perform ref="WF 4"
+It is a form of traditional ______ art, and it was recognized as part of Vietnamese national culture.
++ performance
+= performance art = nghệ thuật trình diễn.
+
+#IV word=sing ref="WF 5"
+She dreams of becoming a famous rock ______.
++ singer
+= a famous rock + noun (person) → singer.
+
+#IV word=music ref="WF 6"
+The piano is a great ______ instrument for beginners.
++ musical
+= musical instrument = nhạc cụ.
+
+#IV word=art ref="WF 7"
+I love reading books about famous ______.
++ artists
++ art
+= famous + noun: famous artists (nghệ sĩ) or famous art (nghệ thuật).
+
+#IV word=excite ref="WF 8"
+My friend and I were so ______ to go to the Youth Music Festival.
++ excited
+= were so + adjective for people's feelings → excited (hào hứng).
+
+#IV word=record ref="WF 9"
+She decided to make an audio ______ of her first song.
++ recording
+= an audio + noun → recording (bản thu âm).
+
+#IV word=win ref="WF 10"
+Everybody sends text messages or votes online to choose the ______ of the show.
++ winner
+= the + noun (person) → winner (người chiến thắng).
+
+#IV word=win ref="WF 11"
+Michael Jackson, who died in 2009, ______ 13 Grammys in his lifetime.
++ won
+= Past simple (he died in 2009): win – won – won.
+
+#IV word=compete ref="WF 12" fix="answer competitors → competitions (the sentence lists kinds of TV shows)"
+There were many movies and TV series, but no reality ______.
++ competitions
++ competition
+= reality competitions = các cuộc thi truyền hình thực tế (like movies and TV series, they are shows).
+
+#IV word=compete ref="WF 13"
+Music is a ______ industry, as more and more people are interested in both music and business.
++ competitive
+= a + adjective + industry → competitive (cạnh tranh).
+
+#IV word=participate ref="WF 14"
+The first season of Vietnam Idol included three stages: short performances to choose ______, semi-finals and finals.
++ participants
+= choose + plural noun (people) → participants (người tham gia).
+
+#IV word=decide ref="WF 15" fix="added 'the' before the blank"
+The winners of the contest have to base themselves on the ______ of the coaches and votes from the audience.
++ decision
++ decisions
+= the + noun + of → decision(s) (quyết định).
+
+#IV word=contest ref="WF 16"
+______ for the game show go through a tough selection process.
++ Contestants
+= Plural noun as the subject (verb "go") → Contestants (thí sinh).
+
+#IV word=remove ref="WF 17"
+Can I request the ______ of an entire music channel or playlist on YouTube?
++ removal
+= the + noun + of → removal (sự gỡ bỏ).
+
+#IV word=produce star ref="WF 18" fix="in reality show → in reality TV"
+Dong Tay Promotion is among the top ______ houses in reality TV.
++ production
+= production houses = công ty sản xuất (a noun used before another noun).
+
+#IV word=melody star ref="WF 19"
+Voice flexibility is very important for one to be able to sing a song of any genre ______.
++ melodiously
+= Adverb describing how you sing → melodiously (du dương).
+
+// ---------- U3 further practice (workbook) ----------
+@src U3 further practice
+@ca on
+#III ref="Test 1 Q6"
+The tragic end of "Swan Lake" shows that magic is ______ over love.
+- power
+- powerful
++ powerless
+- powerfully
+= is + adjective; magic loses to love → powerless (bất lực).
+
+#III ref="Test 1 Q8"
+Chopin is one of the greatest Romantic piano composers, whose works are often technically ______.
+- demand
++ demanding
+- undemanding
+- demanded
+= are (technically) + adjective; difficult to play → demanding (đòi hỏi cao).
+
+#III ref="Test 1 Q10" fix="added 'enough' so the sentence is natural"
+That teen idol was ______ enough to win second place in the Idol Contest in 2010.
+- talent
+- being talented
++ talented
+- talentless
+= was + adjective → talented (tài năng).
+
+#II grammar ref="Test 1 Q12"
+A playoff is an extra game in a competition played between two teams or competitors who both have the same score ______ the winner.
+- decide
++ to decide
+- deciding
+- to deciding
+= to V shows purpose: an extra game to decide the winner.
+
+#II grammar ref="Test 1 Q13"
+Hat Boi involves singing with distinctive vocal production techniques and symbolic gestures, ______ it is extremely difficult to perform ______ requires special training in the art form.
+- and – but
+- so – but
++ so – and
+- but – and
+= so (result: it is difficult) … and (adds: it requires training).
+
+#II grammar ref="Test 1 Q14"
+Scenes in Cai Luong are elaborate, ______ they are changed frequently throughout the play.
++ and
+- or
+- but
+- so
+= and = và (adds another fact).
+
+#II grammar ref="Test 1 Q15"
+Many "American Idol" contestants went on to become huge stars, ______ the popularity of "American Idol" began to decrease.
+- and
++ but
+- so
+- or
+= but = nhưng (contrast: stars, but the show became less popular).
+
+#II grammar ref="Test 2 Q6"
+Southern amateur music (Don ca tai tu Nam bo) is a practice that helps ______ people together ______ on the land and rivers of the Mekong Delta region.
+- bringing – work
++ to bring – to work
+- to bringing – working
+- be brought – to working
+= help (to) V: helps to bring people together; to V for purpose: to work on the land.
+
+#II vocab ref="Test 2 Q7"
+To celebrate 60 years of the Eurovision Song Contest, Australia has been given a place in the ______.
+- end
+- stop
++ final
+- bottom
+= a place in the final = một suất vào chung kết.
+
+#III ref="Test 2 Q8" fix="shortened the end of the sentence ('compels listeners to dance together in the Ghoomar style')"
+Indonesians really enjoy Dangdut, a kind of Indonesian popular music, because the ______ beat makes listeners want to dance together.
+- power
++ powerful
+- powerless
+- powerfully
+= the + adjective + noun (beat) → powerful (mạnh mẽ).
+
+#II vocab ref="Test 2 Q9"
+The first ever Junior Eurovision Song Contest (JESC) ______ in Denmark in 2003.
+- took part
++ took place
+- took advantage
+- took care
+= take place = diễn ra.
+
+#II vocab ref="Test 2 Q10"
+Vietnam Idol, a music reality show, is becoming popular among young ______ who love to watch their generation on TV.
+- spectators
+- singers
++ audiences
+- teenage
+= audiences = khán giả (people who watch TV shows). spectators watch sports events.
+
+#II grammar ref="Test 2 Q11"
+Some contestants manage ______ fame from TV game shows.
+- gain
+- gaining
+- to be gained
++ to gain
+= manage to V.
+
+#II grammar ref="Test 2 Q12"
+The local authorities will cooperate with the Department of Education and Training ______ traditional music in schools next year.
++ to teach
+- teach
+- teaching
+- taught
+= to V for purpose: cooperate … to teach.
+
+#II grammar ref="Test 2 Q13"
+My Tam made her fans ______ surprised when she was given the title of "Asia's Music Legend" in 2014.
++ feel
+- felt
+- feeling
+- to feel
+= make + O + V0.
+
+#II grammar ref="Test 2 Q14"
+The clown in a Cheo play seems to be a supporting role, ______ actually he or she is very important to the performance.
+- and
++ but
+- so
+- or
+= but = nhưng (contrast: seems minor, but is important).
+
+#II grammar ref="Test 2 Q15"
+The main sponsors of "American Idol", including Coca-Cola and AT&T, have left, ______ finance has become a big problem.
+- and
+- but
+- or
++ so
+= so = vì vậy (result: sponsors left → money problems).
+
+// recycled from 3C I (complete with and / or / but / so)
+#II grammar rec ref="3C I.1"
+Traditional musical forms are often performed on contemporary stages, ______ Southern amateur music (Don ca tai tu Nam bo) is presented in the homes of local people.
+- and
+- or
++ but
+- so
+= but = nhưng (contrast: on big stages vs. in people's homes).
+
+#II grammar rec ref="3C I.2" fix="wish → wished"
+Professor Nguyen Vinh Bao, a master of Southern amateur music, had great emotions ______ wished to share them with the public.
++ and
+- or
+- but
+- so
+= and = và (two things he had/did).
+
+#II grammar rec ref="3C I.3"
+Both the father and grandfather of Beethoven were professional singers, ______ musicianship was in the family.
+- and
+- or
+- but
++ so
+= so = vì vậy (result).
+
+#II grammar rec ref="3C I.4"
+Later on, Beethoven became an assistant organist, ______ he also played the viola for a famous orchestra.
++ and
+- or
+- but
+- so
+= and = và (adds another job).
+
+// cloze passages (Test 1 IV, Test 2 IV)
+@group U3-QH sec=VI title="QUAN HO – TYPICAL NORTHERN VIETNAMESE MUSIC" ref="Test 1 IV"
+It is hard to talk about the origin of Quan Ho singing, but it was first (26) ______ in the 13th century. Quan Ho is a singing battle where "lien chi" (female singers) sing "cau ra" (a challenge phrase), then "lien anh" (male singers) will (27) ______ by selecting and singing "cau doi" (a matching phrase). The order will be (28) ______ the next time.
+
+(29) ______, Quan Ho was unaccompanied by instruments but only by the (30) ______ of singers to create rhythm. Quan Ho performances today are accompanied by some (31) ______ instruments, such as the monochord or the bamboo flute.
+
+Most of the songs are love songs with romantic and sentimental lyrics which have been (32) ______ by (33) ______. Quan Ho songs carry the spirit of local people and help tighten (34) ______ among villages. Quan Ho singing is an old Vietnamese type of art that needs (35) ______.
+@end
+#VI vocab group=U3-QH blank=26
+- recorded
+- broadcast
++ performed
+- written
+= first performed in the 13th century = lần đầu được biểu diễn. (recorded / broadcast need modern technology.)
+
+#VI lookverb group=U3-QH blank=27
+- answer
+- say
++ respond
+- tell
+= respond (by doing sth) = đáp lại; answer / say / tell need an object here.
+
+#VI vocab group=U3-QH blank=28
+- changed
+- turned
+- varied
++ reversed
+= reversed = đảo ngược (next time the men start and the women answer).
+
+#VI wordform group=U3-QH blank=29
+- Tradition
+- Traditional
++ Traditionally
+- Tradition of
+= An adverb at the start of the sentence, followed by a comma → Traditionally.
+
+#VI vocab group=U3-QH blank=30
++ voices
+- songs
+- music
+- volumes
+= the voices of singers = giọng hát (no instruments, only voices).
+
+#VI wordform group=U3-QH blank=31
+- music
++ musical
+- musically
+- musician
+= some + adjective + instruments → musical instruments.
+
+#VI phrasal group=U3-QH blank=32
+- passed
+- passed by
++ passed on
+- passed away
+= be passed on = được truyền lại (from one generation to the next).
+
+#VI colloc group=U3-QH blank=33
+- mouth
+- mouth of word
++ word of mouth
+- words of mouth
+= by word of mouth = truyền miệng.
+
+#VI colloc group=U3-QH blank=34
+- distances
+- space
+- roads
++ bonds
+= tighten bonds = thắt chặt tình gắn bó.
+
+#VI grammar group=U3-QH blank=35
+- preserve
+- to preserve
+- being preserved
++ preserving
+= need + V-ing has a passive meaning: needs preserving = needs to be preserved.
+
+@group U3-XAM sec=VI title="XAM – A TALE OF VIETNAMESE FOLK MUSIC" ref="Test 2 IV"
+Xam is known in Viet Nam (21) ______ folk music usually performed by blind street singers (22) ______ their living. As it originated from working-class and poor people, Xam has become an important part of the cultural life of ordinary people. Its most distinctive (23) ______ lie in the simplicity and popularity of its lyrics, which often tell daily-life stories, strongly criticizing social evils while highly praising education and humanitarian (24) ______.
+
+Therefore, Xam doesn't care so much about (25) ______ and stages like other types of traditional arts. Xam singing can be performed (26) ______, on any street or corner where large numbers of people pass. It is so simple that anyone can sing some verses to express their inner (27) ______ about life.
+
+After a long period of (28) ______, Xam has recently been revitalized by a programme titled "Tale of Xam", performed by master artists of Vietnamese traditional music. The artists performed in a simple way without accompaniment in order to (29) ______ the soul of Xam as performed by our forefathers. The effect of the programme could (30) ______ in the joy of the audiences and their enthusiastic talks with the artists.
+@end
+#VI colloc group=U3-XAM blank=21
+- for
++ as
+- of
+- with
+= be known as = được biết đến như là.
+
+#VI colloc group=U3-XAM blank=22
++ to earn
+- to make up
+- to do
+- to work
+= earn a living = kiếm sống.
+
+#VI vocab group=U3-XAM blank=23
+- things
+- fame
++ features
+- importance
+= distinctive features = những đặc điểm nổi bật (plural verb "lie").
+
+#VI colloc group=U3-XAM blank=24
+- measures
+- beliefs
+- judges
++ values
+= humanitarian values = giá trị nhân văn.
+
+#VI vocab group=U3-XAM blank=25
+- dress
+- cloth
+- clothing
++ costumes
+= costumes and stages = trang phục biểu diễn và sân khấu.
+
+#VI vocab group=U3-XAM blank=26
++ anywhere
+- somewhere
+- wherever
+- nowhere
+= anywhere = ở bất cứ đâu ("on any street or corner").
+
+#VI vocab group=U3-XAM blank=27
+- senses
++ feelings
+- opinions
+- attitudes
+= express their inner feelings = bày tỏ cảm xúc bên trong.
+
+#VI vocab group=U3-XAM blank=28
+- refusal
+- raise
+- rise
++ decline
+= a period of decline = thời gian bị mai một (before it was revitalized).
+
+#VI lookverb group=U3-XAM blank=29
+- prove
+- explain
++ express
+- record
+= express the soul of Xam = thể hiện cái hồn của Xẩm.
+
+#VI grammar group=U3-XAM blank=30
+- see
++ be seen
+- realize
+- be realizing
+= The effect is seen by people → passive after a modal: could be seen.
+
+// Word form in a passage (3B VI "Shakira – A star in two worlds")
+#IV word=interest ref="3B VI.1"
+Shakira, who was born in Colombia, is one of the best pop stars to come from Latin America. She had an ______ childhood.
++ interesting
+= an + adjective + noun → interesting (thú vị).
+
+#IV word=origin ref="3B VI.2"
+Her mother was Colombian and her father was Lebanese, so she listened to a lot of different styles of music. As a result, her own music is very ______.
++ original
+= is very + adjective → original (độc đáo, mới lạ).
+
+#IV word=usual ref="3B VI.3"
+Shakira is also ______ because she records songs both in Spanish and English.
++ unusual
+= is + adjective; few singers do this → unusual (khác thường).
+
+#IV word=success ref="3B VI.4"
+Her first album, Magia, was released in 1991. It wasn't as ______ as she had hoped.
++ successful
+= as + adjective + as → successful.
+
+#IV word=fame ref="3B VI.5"
+She took a part in Colombia's biggest TV soap opera. This made her ______, and sales of her second album were much better.
++ famous
+= make + O + adjective → famous.
+
+// Sentence transformation (3C II combine with a coordinating conjunction; 3C V use the word given)
+#XI grammar open ref="3C II.1"
+Cheo tells tales of chiefs, heroes and lovely maidens. It offers a mix of romance, tragedy and comedy.
+> Cheo tells tales of chiefs, heroes and lovely maidens
++ Cheo tells tales of chiefs, heroes and lovely maidens, and it offers a mix of romance, tragedy and comedy.
++ Cheo tells tales of chiefs, heroes and lovely maidens and offers a mix of romance, tragedy and comedy.
+= Two ideas that add to each other → and.
+
+#XI grammar open ref="3C II.2"
+A Cheo play can be put on stage in a large theatre. It can also be performed successfully on one or two bed mats in the middle of a communal house.
+> A Cheo play can be put on stage in a large theatre
++ A Cheo play can be put on stage in a large theatre, or it can be performed successfully on one or two bed mats in the middle of a communal house.
++ A Cheo play can be put on stage in a large theatre, and it can also be performed successfully on one or two bed mats in the middle of a communal house.
+= Two possible places → or (or: and … also).
+
+#XI grammar open ref="3C II.3"
+The props of a Cheo play are simple. There is a close interchange between the performers and the spectators.
+> The props of a Cheo play are simple
++ The props of a Cheo play are simple, so there is a close interchange between the performers and the spectators.
++ The props of a Cheo play are simple, and there is a close interchange between the performers and the spectators.
+= Simple props → performers and audience are close: so (or: and).
+
+#XI grammar open ref="3C II.4"
+On the stage of Tuong, the scene may be officials at the royal court. The scene may be two generals with some soldiers fighting in battle.
+> On the stage of Tuong, the scene may be officials at the royal court
++ On the stage of Tuong, the scene may be officials at the royal court, or it may be two generals with some soldiers fighting in battle.
++ On the stage of Tuong, the scene may be officials at the royal court, or the scene may be two generals with some soldiers fighting in battle.
+= Two different possibilities → or.
+
+#XI grammar open ref="3C II.5" fix="the 2008 Eurovision Song Contest → a singing contest abroad (the original fact was doubtful)"
+Trong Hieu, the champion of Vietnam Idol 2015, tried his luck at a singing contest abroad. He didn't succeed.
+> Trong Hieu, the champion of Vietnam Idol 2015, tried his luck at a singing contest abroad
++ Trong Hieu, the champion of Vietnam Idol 2015, tried his luck at a singing contest abroad, but he didn't succeed.
++ Trong Hieu, the champion of Vietnam Idol 2015, tried his luck at a singing contest abroad, but didn't succeed.
+= He tried but failed → but.
+
+#XI grammar ref="3C V.1"
+I don't think I wrote down the homework. (forget – use the correct form)
+> I
++ I forgot to write down the homework.
++ I forgot to write the homework down.
+= forget to V = quên làm gì (I didn't do it).
+
+#XI grammar ref="3C V.2"
+I like listening to jazz, but I like folk music more. (prefer – use the correct form)
+> I
++ I prefer folk music to jazz.
++ I prefer listening to folk music to listening to jazz.
++ I prefer listening to folk music to jazz.
+= prefer A to B = thích A hơn B.
+
+#XI grammar ref="3C V.3"
+I can finish the typing for you. (mind – use the correct form)
+> I
++ I don't mind finishing the typing for you.
++ I do not mind finishing the typing for you.
++ I don't mind doing the typing for you.
+= not mind + V-ing = không ngại làm gì.
+
+#XI grammar ref="3C V.4"
+I hate heavy metal music and don't like listening to it. (not stand – use the correct form)
+> I
++ I can't stand heavy metal music.
++ I can't stand listening to heavy metal music.
++ I cannot stand heavy metal music.
++ I cannot stand listening to heavy metal music.
+= can't stand (+ V-ing) = không chịu nổi.
+
+@src 500 câu hỏi trắc nghiệm
+#II vocab ref="99"
+The audience ______ out laughing when the singer fell over.
++ burst
+- shouted
+- called
+- broke
+= burst out laughing = bật cười.
+
+#XI grammar ref="476"
+In 1995, Bob Dylan released the CD-ROM Highway 61 Interactive.
+> In 1995, the CD-ROM
++ In 1995, the CD-ROM Highway 61 Interactive was released by Bob Dylan.
++ In 1995, the CD-ROM Highway 61 Interactive was released.
+= Past simple active → passive: was released (by Bob Dylan).

@@ -1,0 +1,973 @@
+// Unit 2 – Humans and the environment
+// Sources: U2_practice.pdf (sets named by where they are in the file) and "500 câu hỏi" (only items on this unit's topic/grammar)
+@unit 2
+@src U2 practice
+
+// ---------- Passive voice (first set 11–20; the later copy 86–92 has your answers) ----------
+@ca off
+#II grammar ref="Passive 11 (=86)"
+This beautiful dress ______ for me by my mother last week.
+- is made
++ was made
+- will be made
+- has been made
+= "last week" → past simple; the dress receives the action → passive: was made.
+
+#II grammar ref="Passive 12 (=87)"
+Those flowers and plants ______ every day.
+- will be watered
++ are watered
+- were watered
+- are being watered
+= "every day" → present simple passive: are watered.
+
+#II grammar ref="Passive 13 (=88)" fix="showed → shown in the options, as in your later copy"
+Hundreds of films ______ by CGV Cinemas since January.
+- have shown
++ have been shown
+- were shown
+- showed
+= "since January" → present perfect; the films are shown by the cinema → passive: have been shown (show – showed – shown).
+
+#II grammar ref="Passive 14 (=89)"
+"When ______?" – "In 1876."
+- the telephone was invented
+- did the telephone invented
++ was the telephone invented
+- did the telephone invent
+= Question in the past simple passive: When + was + subject + V3?
+
+#II grammar star ref="Passive 15 (=90)"
+The preparation for the graduation ceremony ______ by the time the students ______.
++ had been finished – came
+- had finished – came
+- have been finished – came
+- will have finished – come
+= by the time + past simple (came) → the earlier action is past perfect; the preparation is finished by people → passive: had been finished.
+
+#II grammar ref="Passive 16 (=91)"
+Do you hear the footsteps behind us? I think we ______.
+- were being followed
++ are being followed
+- are followed
+- were followed
+= It is happening now → present continuous passive: are being followed.
+
+@ca on
+#II grammar ref="Passive 17"
+My computer ______ by my brother at this time last night.
++ was being repaired
+- was repairing
+- is repairing
+- was repaired
+= "at this time last night" → past continuous; the computer receives the action → was being repaired.
+
+#II grammar ref="Passive 18"
+This work ______ by the marketing team next Monday.
++ will be done
+- will have been done
+- will do
+- is done
+= "next Monday" → future; the work is done by the team → passive: will be done.
+
+#II grammar ref="Passive 19"
+A lot of clean-up activities ______ by our club this weekend.
+- will have organized
+- is being organized
++ are going to be organized
+- will be organizing
+= Plural subject + a plan for this weekend + passive → are going to be organized.
+
+@ca off
+#II grammar ref="Passive 20 (=92)"
+These reports must ______ by the manager.
+- have checked
+- be checking
++ be checked
+- check
+= Modal + be + V3 (passive): must be checked.
+
+@ca on
+#II grammar ref="Last set 14"
+Many coastal areas ______ by rising sea levels unless immediate action is taken.
+- may be threatening
+- may have threatened
++ may be threatened
+- may threaten
+= The areas receive the action → passive with a modal: may be threatened.
+
+// ---------- will / be going to ----------
+#II grammar ref="Future 1"
+This shirt looks beautiful. I ______ it.
+- am buying
+- buy
++ will buy
+- buys
+= A decision made at the moment of speaking → will.
+
+#II grammar ref="Future 2"
+I have made a reservation. We ______ dinner at the Hoa Sua restaurant nearby.
++ are going to have
+- will have
+- have
+- is going to have
+= A plan already arranged ("I have made a reservation") → be going to; We → are going to have.
+
+#II grammar ref="Future 3"
+The sun is shining. It ______ a lovely day.
+- are
+- is
+- is being
++ is going to be
+= A prediction based on what we can see now (the sun is shining) → be going to.
+
+#II grammar ref="Future 4"
+Stop making so much noise or the neighbour ______ angry.
+- get
++ will get
+- is going to get
+- is getting
+= A warning about what will happen ("… or …") → will.
+
+#II grammar ref="Future 6"
+I'm sure John ______ very happy to meet you.
+- is
+- are
+- is going to be
++ will be
+= "I'm sure" + a prediction based on opinion → will.
+
+#II grammar ref="Future 7"
+She ______ the phone no matter who calls her.
++ will not answer
+- isn't going to answer
+- answers
+- is answering
+= will not here shows refusal (nhất định không): she won't answer, whoever calls.
+
+#II grammar ref="Future 9"
+I don't think he ______ that car because it's old and unreliable.
+- is getting
++ will get
+- is going to get
+- gets
+= "I don't think" + an opinion about the future → will.
+
+#II grammar ref="Future 10"
+Look at the child's face. He ______.
++ is going to cry
+- cries
+- will cry
+- is crying
+= "Look at…" → evidence now → be going to.
+
+@ca off
+#II grammar ref="Main 93"
+I ______ my sister in April as planned.
+- have seen
++ am going to see
+- will see
+- see
+= "as planned" → a plan → be going to.
+
+#II grammar ref="Main 94"
+Perhaps I ______ New York one day.
+- am visiting
+- am going to visit
++ will visit
+- visit
+= "Perhaps … one day" → an uncertain future, not a plan → will.
+
+#II grammar ref="Main 95"
+Look! There's someone at the door. I ______ the door for you.
+- am going to open
+- am opening
+- open
++ will open
+= An offer / a decision made right now → will.
+
+@ca on
+#II grammar ref="Last set 13" fix="added the missing letter A"
+I have decided that I ______ participate in the beach clean-up this weekend. I've already signed up!
+- will
+- be going to
++ am going to
+- would
+= Decided before speaking ("I have decided", "signed up") → be going to; I → am going to.
+
+// recycled from Exercise 1 (fill in will / be going to) into multiple choice
+#II grammar rec ref="Ex 1.1"
+A: Oh no! I've left my money at home. B: Again? OK. I ______ pay for the dinner.
++ will
+- am going to
+- am
+- was going to
+= An offer decided at the moment of speaking → will.
+
+#II grammar rec ref="Ex 1.4"
+They have already decided on their next summer holiday. They ______ do a tour to Japan.
+- will
++ are going to
+- is going to
+- would
+= Already decided (a plan) → be going to; They → are going to.
+
+#II grammar rec ref="Ex 1.6"
+I can't come to the party tomorrow. I ______ study for my exams.
+- will
++ am going to
+- is going to
+- would
+= A plan for tomorrow (the reason I can't come) → be going to; I → am going to.
+
+#II grammar rec ref="Ex 1.9"
+They've discussed it for weeks and now they have a solid action plan. They ______ start the recycling project next week.
+- will
++ are going to
+- is going to
+- have
+= They have a plan → be going to.
+
+#II grammar rec ref="Ex 1.11"
+I don't think she ______ come tonight. She has to revise for her exam tomorrow.
++ will
+- is going to
+- are going to
+- would
+= "I don't think" + an opinion → will.
+
+#II grammar rec ref="Ex 1.13"
+I'm sure she ______ pass the final exam.
++ will
+- is going to
+- are going to
+- would
+= "I'm sure" + an opinion about the future → will.
+
+#II grammar rec ref="Ex 1.15"
+I forgot to phone Dad. I ______ do it right after lunch.
++ will
+- am going to
+- was going to
+- would
+= A decision made now (I just remembered) → will.
+
+// ---------- vocabulary, phrasal verbs, verb patterns ----------
+#II grammar ref="Set 2 Q11"
+She aims at ______ the Environment Club to clean up our environment with other people.
+- join
+- to join
+- joined
++ joining
+= Preposition (at) + V-ing: aim at joining.
+
+#II vocab ref="Set 2 Q13"
+______ your appliances when they are not in use is one of the easiest ways to save energy.
++ Turning off
+- Turning on
+- Turning up
+- Turning down
+= turn off = tắt (switch off appliances you aren't using to save energy).
+
+#II vocab ref="Set 3 Q13"
+Household appliances should be ______ to save energy and avoid dangerous situations.
++ turned off
+- turned on
+- turned up
+- turned down
+= should be + V3 (passive); turn off = tắt.
+
+@ca off
+#II vocab ref="Main 51"
+I'm ______ reduce my carbon footprint, but I don't know what to do, so I join the club.
+- keen on
++ keen to
+- used to
+- used for
+= be keen to + V = rất muốn làm gì. (be keen on + V-ing.)
+
+#II vocab ref="Main 52" fix="option C purpose → reason (purpose was also correct)"
+The club's ______ is to improve our environment and encourage people to adopt a greener lifestyle.
+- wish
+- desire
+- reason
++ aim
+= The club's aim is to + V = mục tiêu của câu lạc bộ là…
+
+#II vocab ref="Main 54"
+Don't throw away your used household items, but ______ and recycle them.
+- reduce
+- produce
++ sort
+- break
+= sort and recycle = phân loại và tái chế.
+
+#II vocab ref="Main 55" fix="option D estimated → general (estimated also fitted)"
+Globally, the ______ carbon footprint per person is more than 4 tons per year.
+- medium
++ average
+- personal
+- general
+= the average … per person = mức trung bình trên mỗi người.
+
+#II vocab ref="Main 56"
+Instead of using your ______ car or motorbike, you should use public transport, walk or cycle as much as possible.
+- particular
+- public
+- common
++ personal
+= your personal car = xe riêng (the opposite of public transport).
+
+#II vocab ref="Main 57"
+Everyone should ______ all electrical appliances before going out of the room to save energy.
++ turn off
+- turn on
+- turn up
+- turn down
+= turn off = tắt.
+
+#II vocab ref="Main 58"
+She's interested in listening to music loudly, so she ______ the radio.
+- turned off
+- turned on
++ turned up
+- turned down
+= turn up = vặn to (she likes loud music).
+
+#II vocab ref="Main 59"
+The park is dirty because many people ______ litter on the paths.
+- make
++ drop
+- keep
+- hold
+= drop litter = xả rác.
+
+#II vocab ref="Main 60"
+The club is ______ by the Youth Union in my school.
+- cleaned up
+- picked up
+- based on
++ set up
+= set up = thành lập (the club was started by the Youth Union).
+
+#II grammar ref="Main 61"
+I think we are all able ______ a lot of things to protect our environment.
++ to do
+- do
+- doing
+- of doing
+= be able to + V = có thể làm gì.
+
+#II vocab ref="Main 62"
+Students are ______ to pick up litter that they see on the ground.
+- raised
+- attracted
++ reminded
+- decided
+= be reminded to + V = được nhắc nhở làm gì.
+
+#II vocab ref="Main 64"
+We should encourage people to use ______ bottles to reduce plastic waste.
+- renewable
+- remarkable
++ refillable
+- resolved
+= refillable bottles = chai đổ đầy lại được (they replace plastic bottles).
+
+#II vocab ref="Main 65"
+Children should be taught how to sort and recycle household items instead of ______ them.
+- cutting down
+- cleaning up
+- breaking down
++ throwing away
+= instead of throwing away = thay vì vứt đi.
+
+#II vocab ref="Main 67"
+He started to cycle to work ______ driving his own car last week.
+- in spite of
++ instead of
+- due to
+- because of
+= instead of + V-ing = thay vì (cycling replaces driving).
+
+#II vocab ref="Main 68"
+Scientists said that it took years for the material to ______ into small pieces.
++ break down
+- break up
+- turn down
+- turn up
+= break down (into) = phân hủy thành.
+
+#II grammar ref="Main 71"
+Rubbish will be ______ in the central market and in the streets around the schools.
+- pick up
++ picked up
+- to pick up
+- picking up
+= will be + V3 (passive): will be picked up.
+
+#II grammar ref="Main 72"
+The students are keen on ______ the voluntary activities because they can make new friends.
+- join
+- to join
++ joining
+- joined
+= be keen on + V-ing.
+
+#II vocab ref="Main 73"
+We can improve the environment in our school in many ways, and even small actions can make a big ______.
+- improvement
++ difference
+- diversity
+- contrast
+= make a difference = tạo ra sự khác biệt.
+
+#II vocab ref="Main 74"
+The ______ of greenhouse gases can cause climate change.
+- estimation
+- diffusion
+- ejection
++ emission
+= the emission of greenhouse gases = sự phát thải khí nhà kính.
+
+#II vocab ref="Main 75"
+Too much CO2 in the atmosphere can lead ______ increasing global temperatures and air pollution, and destroy the natural world.
+- for
+- at
++ to
+- from
+= lead to = dẫn đến.
+
+#II vocab ref="Main 76"
+Following the school's regulations is ______ for every teacher and student. They are not allowed to be late for school.
++ compulsory
+- optional
+- good
+- useful
+= compulsory = bắt buộc ("not allowed to be late").
+
+#II vocab ref="Main 77"
+These simple activities can help reduce your carbon footprint and your impact ______ the environment.
+- with
+- about
+- from
++ on
+= impact on = tác động lên.
+
+#II vocab ref="Main 78"
+Do you know the oldest type of ______ energy is the biomass that is derived from plant matter?
+- remarkable
+- significant
++ sustainable
+- affordable
+= sustainable energy = năng lượng bền vững (biomass from plants can be renewed).
+
+#II vocab ref="Main 79" fix="option C healthy → fast (healthy also fitted)"
+We buy ______ food at the farmers' market. It costs a little bit more, but we think it's better for our health.
++ organic
+- non-organic
+- fast
+- wealthy
+= organic food = thực phẩm hữu cơ (costs more but is better for our health).
+
+#II vocab ref="Main 80"
+In the UK, poor air quality is responsible ______ some 40,000 deaths each year.
+- to
++ for
+- in
+- with
+= be responsible for = là nguyên nhân gây ra.
+
+#II vocab ref="Main 81"
+______ car models always attract great attention at exhibitions.
++ Eco-friendly
+- Wealthy
+- Passionate
+- Portable
+= eco-friendly = thân thiện với môi trường.
+
+#II vocab ref="Main 82" fix="light bulb → light bulbs (article missing)"
+Switching to ______ light bulbs is one way to protect the environment.
+- energy-expending
+- energy-wasting
++ energy-saving
+- energy-lacking
+= energy-saving light bulbs = bóng đèn tiết kiệm điện.
+
+#II vocab ref="Main 83"
+More people ______ a green lifestyle because it is good for the environment.
++ adopt
+- conclude
+- compose
+- create
+= adopt a lifestyle = áp dụng một lối sống.
+
+#II vocab ref="Main 84"
+One of the most important ______ of energy is the Sun.
+- resources
+- bases
+- roots
++ sources
+= sources of energy = nguồn năng lượng.
+
+#II vocab ref="Main 85"
+They have already ______ a decision that they are going to buy a new house next month.
+- had
++ made
+- taken
+- got
+= make a decision = đưa ra quyết định.
+
+@ca on
+#II vocab ref="Last set 1"
+We should ______ our carbon footprint by using public transport more often.
+- raise
++ reduce
+- produce
+- emit
+= reduce our carbon footprint = giảm lượng khí thải các-bon (by using public transport).
+
+#II vocab ref="Last set 4"
+Turning off electrical appliances when they are not in use is an easy way to save ______.
+- environmental
+- emissions
++ electricity
+- chemicals
+= save electricity = tiết kiệm điện.
+
+#II vocab ref="Last set 5"
+We should use ______ bottles instead of buying single-use plastic bottles.
+- renewable
++ refillable
+- polluted
+- natural
+= refillable = có thể đổ đầy lại (the opposite of single-use).
+
+#II vocab ref="Last set 7"
+The factory was fined for polluting the river ______ toxic chemicals.
+- from
++ with
+- by
+- to
+= pollute sth with sth = làm ô nhiễm cái gì bằng cái gì.
+
+#II vocab ref="Last set 9"
+Many people are trying to ______ a greener lifestyle to protect the planet.
++ adopt
+- adapt
+- avoid
+- addict
+= adopt a lifestyle = áp dụng lối sống. (adapt = thích nghi.)
+
+#II vocab ref="Last set 10"
+The government needs to ______ immediate action to protect endangered animals.
+- make
+- have
++ take
+- give
+= take action = hành động.
+
+#II vocab ref="Last set 12" fix="added the missing letter A"
+Deforestation and illegal logging can severely damage the natural ______ of many wild animals.
+- lifestyles
+- behaviors
++ habitats
+- footprints
+= natural habitats = môi trường sống tự nhiên.
+
+// ---------- Word form – multiple choice ----------
+@ca off
+#III ref="Main 53"
+We'll organise more activities to raise local people's ______ of environmental issues.
++ awareness
+- aware
+- unaware
+- unawareness
+= raise + noun: raise awareness of = nâng cao nhận thức về.
+
+@ca on
+#III ref="Last set 2"
+The school campaign aims to raise students' ______ of environmental problems.
+- aware
++ awareness
+- unaware
+- unawareness
+= students' + noun → awareness (positive meaning: raise awareness).
+
+@ca off
+#III ref="Main 63"
+Eco-friendly car models always attract great ______ at exhibitions.
+- attend
++ attention
+- attentive
+- attentively
+= great + noun; attract attention = thu hút sự chú ý.
+
+#III ref="Main 66"
+They recommend that we bring a ______ bag when we go shopping.
+- usable
+- reuse
++ reusable
+- useful
+= a + adjective + bag; reusable = dùng lại được.
+
+#III ref="Main 69"
+Each of our small habits, such as leaving the room with the lights on, wastes ______.
+- electric
+- electrical
+- electrically
++ electricity
+= wastes + noun → electricity (điện).
+
+#III ref="Main 70"
+We shouldn't drop litter in the street because this will make the street dirty and ______ the environment.
+- polluted
+- pollution
++ pollute
+- polluting
+= will make … and (will) + V: parallel verb → pollute.
+
+@ca on
+#III ref="Last set 11"
+Using public transport is a highly ______ way to reduce air pollution.
++ effective
+- effect
+- effectively
+- ineffective
+= a highly + adjective + way; positive meaning → effective (hiệu quả).
+
+@src 500 câu hỏi trắc nghiệm
+#III ref="157"
+Scientists say that mass ______ can cause fast environmental pollution.
++ production
+- productive
+- productively
+- product
+= mass production = sản xuất hàng loạt (noun).
+
+#II vocab ref="90"
+Our river can be ______ by chemicals.
+- poisonous
++ contaminated
+- flooded
+- pollution
+= be contaminated by = bị nhiễm bẩn bởi.
+
+#II vocab ref="108"
+Solar energy is considered as one kind of ______ fuels.
+- various
++ alternative
+- replacing
+- changing
+= alternative fuels = nhiên liệu thay thế.
+
+#II vocab ref="109"
+The safe ______ of nuclear waste is a major international problem.
++ disposal
+- abandon
+- display
+- sale
+= the disposal of waste = việc xử lý chất thải.
+
+#II grammar ref="156"
+I ______ the result tomorrow. As soon as I hear, I ______ you.
+- am going to know – will tell
++ will know – will tell
+- will know – tell
+- am going to know – tell
+= Not a plan → will know; a promise → will tell.
+
+#II grammar ref="183"
+His photograph ______ on television.
+- is showing
+- showed
++ was shown
+- was showing
+= The photograph receives the action → passive: was shown.
+
+#II grammar ref="211"
+The children ______ for when she is away.
+- cared
++ will be cared
+- care
+- have cared
+= Future passive: will be cared for (sẽ được chăm sóc).
+
+#II grammar ref="219"
+The leaves of the tree ______ by the dust they raised.
+- was powdered
++ were powdered
+- is powdered
+- are powdered
+= Plural subject (the leaves) + past ("they raised") → passive: were powdered.
+
+#II grammar ref="226"
+Day-care centres are places where small children ______ during the day.
++ are cared for
+- care for
+- are cared of
+- care of
+= Children are looked after → passive: are cared for.
+
+#II grammar ref="227"
+This is a famous bed; it ______ in by Queen Elizabeth I.
+- slept
+- sleeps
++ was slept
+- has slept
+= Past passive: was slept in (the bed was used by the queen).
+
+#XI grammar ref="485"
+We should protect wild animals within their natural environment.
+> Wild animals
++ Wild animals should be protected within their natural environment.
+= should + V → passive: should be + V3.
+
+// ---------- Word form – write the word (WF 1–50) ----------
+@src U2 practice
+@ca off
+#IV word=use ref="WF 1"
+We should bring a ______ bag when we go shopping to reduce plastic waste, which needs many years to break down into small pieces.
++ reusable
+= Adjective before "bag": re- (again) + use + -able → reusable (dùng lại được).
+
+#IV word=refill ref="WF 2"
+One of the rules in the race is that candidates use their own ______ bottle instead of buying bottled water.
++ refillable
+= Adjective before "bottle": refill + -able → refillable.
+
+#IV word=electric ref="WF 3"
+Turning off ______ appliances is an easy way to save energy.
++ electrical
+= electrical appliances = thiết bị điện.
+
+#IV word=hot ref="WF 4" fix="answer heaten → heat (heaten is not an English word)"
+You can take shorter showers because the less hot water you use, the less energy is needed to ______ the water.
++ heat
+= to + verb: hot (adj) → heat (v, đun nóng).
+
+#IV word=estimation ref="WF 5"
+Although calculating your carbon footprint can be difficult, it can still be ______ based on how big your family is.
++ estimated
+= Passive: can be + V3 → estimated (được ước tính).
+
+#IV word=achieve ref="WF 6"
+The invention of solar panels is a remarkable ______ in renewable energy.
++ achievement
+= a remarkable + noun → achievement (thành tựu).
+
+#IV word=achieve ref="WF 7"
+Setting a goal to plant one million trees in a year is difficult, but it is ______.
++ achievable
+= is + adjective; "difficult, but…" → achievable (có thể đạt được).
+
+#IV word=act ref="WF 8"
+We need to take immediate ______ against illegal logging before it's too late.
++ action
+= take action = hành động.
+
+#IV word=act ref="WF 9"
+Students are encouraged to ______ participate in local clean-up campaigns.
++ actively
+= Adverb before the verb "participate" → actively (tích cực).
+
+#IV word=act ref="WF 10"
+Sitting at home and being ______ will not help solve the climate crisis.
++ inactive
+= being + adjective; negative meaning → inactive (không hoạt động).
+
+#IV word=affect ref="WF 11"
+Plastic pollution has a devastating ______ on marine life.
++ effect
+= have an effect on = có ảnh hưởng tới.
+
+#IV word=affect ref="WF 12"
+Using public transport is a highly ______ way to reduce your carbon footprint.
++ effective
+= a highly + adjective + way → effective (hiệu quả).
+
+#IV word=avoid ref="WF 13"
+The destruction of the forest was an ______ consequence of building the new highway; there was no way around it.
++ unavoidable
+= an + adjective + noun; "no way around it" → unavoidable (không thể tránh).
+
+#IV word=avoid ref="WF 14"
+Due to the severe typhoon, the outdoor environmental workshop was ______ delayed.
++ unavoidably
+= Adverb before the V3 "delayed" → unavoidably.
+
+#IV word=aware ref="WF 15"
+The school's new campaign aims to raise environmental ______ among teenagers.
++ awareness
+= raise awareness = nâng cao nhận thức.
+
+#IV word=aware ref="WF 16"
+Many shoppers are still ______ of the damage caused by single-use plastics.
++ unaware
+= be + adjective + of; "still … of the damage" → unaware (không nhận thức được).
+
+#IV word=danger ref="WF 17"
+The giant panda was once highly ______, but its numbers are slowly increasing thanks to conservation efforts.
++ endangered
+= highly + adjective → endangered (có nguy cơ tuyệt chủng).
+
+#IV word=danger ref="WF 18"
+Throwing toxic chemicals into rivers seriously ______ the natural habitats of fish.
++ endangers
+= The subject "Throwing…" is singular → verb + -s: endangers (gây nguy hiểm).
+
+#IV word=differ ref="WF 19"
+Everyone can make a ______ by simply turning off the lights when leaving a room.
++ difference
+= make a difference = tạo ra sự khác biệt.
+
+#IV word=differ ref="WF 20"
+It is shocking that some people remain completely ______ to the suffering of wild animals, caring only about their own profits.
++ indifferent
+= remain + adjective + to; "caring only about their own profits" → indifferent (thờ ơ).
+
+#IV word=electric ref="WF 21"
+Please remember to unplug all ______ appliances, such as fans and TVs, when you are not using them.
++ electrical
+= electrical appliances = thiết bị điện.
+
+#IV word=electricity ref="WF 22"
+To reduce air pollution, the city plans to install more charging stations for ______ vehicles.
++ electric
+= electric vehicles = xe điện (things that run on electricity).
+
+#IV word=electric ref="WF 23"
+Turning off the air conditioner is an easy way to save ______ at home.
++ electricity
+= save + noun → electricity (điện).
+
+#IV word=emit ref="WF 24"
+The factory was heavily fined for its excessive greenhouse gas ______.
++ emissions
+= greenhouse gas emissions = khí thải nhà kính (plural noun).
+
+#IV word=emit ref="WF 25"
+Cars and trucks ______ a large amount of carbon dioxide into the atmosphere every day.
++ emit
+= Plural subject + present simple → emit (no change needed).
+
+#IV word=environment ref="WF 26"
+Using bamboo straws instead of plastic ones is much more ______ friendly.
++ environmentally
+= Adverb before the adjective "friendly" → environmentally friendly.
+
+#IV word=environment ref="WF 27"
+Greta Thunberg is one of the famous ______ who campaign for climate justice.
++ environmentalists
+= one of the + plural noun (people) → environmentalists (nhà hoạt động môi trường).
+
+#IV word=globe ref="WF 28"
+The burning of fossil fuels is considered the primary cause of ______ warming.
++ global
+= global warming = sự nóng lên toàn cầu.
+
+#IV word=global ref="WF 29"
+The internet has helped to ______ the green movement, connecting activists from all over the world.
++ globalize
++ globalise
+= helped to + verb → globalize (toàn cầu hóa).
+
+#IV word=nature ref="WF 30"
+We must protect the ______ resources of our planet for future generations.
++ natural
+= natural resources = tài nguyên thiên nhiên.
+
+#IV word=nature ref="WF 31"
+The sudden heatwave in the middle of winter felt completely ______.
++ unnatural
+= felt + adjective; heat in winter → unnatural (bất thường).
+
+#IV word=pollute ref="WF 32"
+The local river is heavily ______ with untreated waste from the nearby industrial zone.
++ polluted
+= is (heavily) + V3 → polluted (bị ô nhiễm).
+
+#IV word=pollute ref="WF 33"
+Carbon dioxide and methane are two of the major ______ causing climate change.
++ pollutants
+= two of the major + plural noun → pollutants (chất gây ô nhiễm).
+
+#IV word=produce star ref="WF 34"
+This organic farm only sells fresh agricultural ______ at the weekend market.
++ produce
+= agricultural produce = nông sản (produce here is a noun, stressed on the first syllable).
+
+#IV word=produce ref="WF 35"
+Eco-friendly ______ like biodegradable soap are becoming very popular among young consumers.
++ products
+= Plural noun after "Eco-friendly" (verb "are") → products.
+
+#IV word=produce star ref="WF 36"
+Using harsh chemical cleaners to clean the local lake is actually ______ and will end up harming marine life even more.
++ counterproductive
+= is + adjective; it does the opposite of what you want → counterproductive (phản tác dụng).
+
+#IV word=produce ref="WF 37"
+The factory introduced a new, highly ______ method for recycling old batteries.
++ productive
+= a new, highly + adjective + method → productive (hiệu quả, năng suất).
+
+#IV word=protect ref="WF 38"
+Wearing a hat and applying sunscreen provides essential ______ against harmful UV rays.
++ protection
+= essential + noun → protection (sự bảo vệ).
+
+#IV word=protect ref="WF 39"
+The mother bear is fiercely ______ of her cubs when strangers approach.
++ protective
+= be + adjective + of → protective (che chở).
+
+#IV word=sustain ref="WF 40"
+Planting trees and using solar power are prime examples of ______ development.
++ sustainable
+= sustainable development = phát triển bền vững.
+
+#IV word=sustain ref="WF 41"
+The rapid consumption of coal and oil is completely ______ for the future of our planet.
++ unsustainable
+= is completely + adjective; negative meaning → unsustainable.
+
+#IV word=sustain star ref="WF 42"
+During the severe drought, the local wildlife struggled to find enough water and ______ to survive.
++ sustenance
+= Noun after "water and" → sustenance (thức ăn, nguồn nuôi sống).
+
+#IV word=benefit ref="WF 43"
+Walking or cycling to school is highly ______ to both your physical health and the environment.
++ beneficial
+= is highly + adjective + to → beneficial (có lợi).
+
+#IV word=benefit ref="WF 44"
+Local communities can greatly ______ from participating in tree-planting events.
++ benefit
+= can (greatly) + verb + from → benefit (no change needed).
+
+#IV word=responsible ref="WF 45"
+It is highly ______ to leave your campfire burning when you leave the forest.
++ irresponsible
+= It is highly + adjective; a careless act → irresponsible (vô trách nhiệm).
+
+#IV word=responsible ref="WF 46"
+We all must take ______ for keeping our school campus clean and green.
++ responsibility
+= take responsibility for = chịu trách nhiệm về.
+
+#IV word=recycle ref="WF 47"
+Please make sure to separate your garbage and put the glass jars in the ______ bin.
++ recycling
+= recycling bin = thùng tái chế.
+
+#IV word=reduce ref="WF 48"
+There has been a significant ______ in air pollution since the new traffic laws were introduced.
++ reduction
+= a significant + noun → reduction (sự giảm).
+
+#IV word=harm ref="WF 49"
+Using natural fertilizers like compost is entirely ______ to the soil and groundwater.
++ harmless
+= is entirely + adjective; natural fertilizers are safe → harmless (vô hại).

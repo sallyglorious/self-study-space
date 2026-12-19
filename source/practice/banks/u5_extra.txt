@@ -1,0 +1,678 @@
+// Unit 5 – Inventions: extra questions from the new files
+// Sources: U5_further_practice.docx (Tests 1–2, 5B VI word form, 5C present perfect), U4-5 review (Unit 5 items), "500 câu hỏi"
+// Items already in the Unit 5 bank are removed by the duplicate check.
+@unit 5
+@src U5 further practice
+@ca on
+
+#II vocab ref="Test 1 Q6"
+It is thought that Google ______ cars may transform the way we move around cities in the future.
+- driving
+- driver
+- motionless
++ driverless
+= driverless cars = xe tự lái.
+
+#II vocab ref="Test 1 Q7"
+Retinal implants are meant to partially restore vision to people who have lost their ______.
+- view
+- scene
+- scenery
++ sight
+= lose one's sight = mất thị lực.
+
+#II vocab ref="Test 1 Q8"
+Biotech drugs, which are ______ from living cells, provide some of the best efforts at curing diseases such as diabetes and Alzheimer's.
+- done
++ made
+- caused
+- formed
+= be made from = được làm từ.
+
+#II grammar ref="Test 1 Q9"
+The cocoons of silkworms were first used ______ silk by the Chinese.
++ to make
+- for make
+- to making
+- to be made
+= be used to V = được dùng để làm gì: used to make silk.
+
+#II grammar ref="Test 1 Q10" fix="'to make paper money, playing cards or the world's oldest book – the Diamond Sutra' removed (doubtful facts); sentence shortened"
+Paper was first ______ by the Chinese in the 2nd century.
+- to invent
+- inventing
+- being invented
++ invented
+= Passive: was first + V3 → was first invented.
+
+#II vocab ref="Test 1 Q11"
+The magnetic compass was first used to determine the correct ______ by the Chinese.
+- way
+- road
+- path
++ direction
+= determine the direction = xác định phương hướng.
+
+#II vocab ref="Test 1 Q12"
+Gunpowder was first used to make beautiful displays of ______ for celebrations in the 9th century by the Chinese.
+- firing
+- fires
++ fireworks
+- firework
+= displays of fireworks = màn bắn pháo hoa (plural).
+
+#II vocab ref="Test 1 Q13"
+IBM Watson is an artificially intelligent computer system ______ of answering questions posed in natural language.
++ capable
+- aware
+- able
+- fond
+= be capable of + V-ing = có khả năng. (able goes with to V.)
+
+#II grammar ref="Test 1 Q14"
+YouTube ______ to become the world's most popular video-sharing website since 2005.
+- grows
+- grew
++ has grown
+- have grown
+= since 2005 → present perfect; YouTube is singular → has grown.
+
+#II vocab ref="Test 1 Q15"
+The Apple iPad ______ the single most popular tablet PC ever since 2010.
+- has existed
+- has stayed
++ has remained
+- has continued
+= remain + noun = vẫn là.
+
+#II vocab ref="Test 2 Q6"
+Smartphone technology is so successful that we have trouble imagining a day ______ them.
+- with
++ without
+- off
+- about
+= a day without smartphones = một ngày không có điện thoại thông minh.
+
+#II vocab ref="Test 2 Q8" fix="the stem already contained the answer ('networking sites'): the blank moved to 'networking'"
+With smartphones, you can also stay connected with others through social ______ sites like Twitter or Facebook.
+- work
+- worker
+- working
++ networking
+= social networking sites = mạng xã hội.
+
+#II vocab ref="Test 2 Q9" fix="options B offers → prevents and D provides → removes (both also fitted)"
+Samsung Galaxy Tab ______ Flash Player as well as voice and video calls.
++ supports
+- prevents
+- displays
+- removes
+= support (software, calls) = hỗ trợ.
+
+#II vocab ref="Test 2 Q10"
+Blu-ray was first commercially ______ in 2006, and it uses a blue laser to read or write data to a disc.
+- performed
+- allowed
++ introduced
+- supplied
+= be introduced = được giới thiệu, ra mắt.
+
+#III ref="Test 2 Q12"
+3-D ______ is used to produce complex tools and components.
+- print
++ printing
+- printer
+- blueprint
+= 3-D printing = công nghệ in 3D (the process, not the machine).
+
+#II grammar ref="Test 2 Q13"
+Engineers ______ the finished bionic contact lenses on rabbits for up to twenty minutes.
+- have yet tested
++ have already tested
+- have performed
+- have done
+= test sth on animals = thử nghiệm trên động vật; already goes between have and V3.
+
+#II grammar ref="Test 2 Q14"
+Eastman Kodak Company ______ many OLED-equipped products since 1987.
+- produces
+- produced
+- is produced
++ has produced
+= since 1987 → present perfect: has produced.
+
+#II grammar ref="Test 2 Q15"
+Wearable sensors, such as the Fitbit, Nike FuelBand and Jawbone UP, ______ the most important part of the fitness world for the last few years.
+- become
+- becomes
++ have become
+- has become
+= for the last few years → present perfect; plural subject (sensors) → have become.
+
+// cloze passages (Test 1 IV, Test 2 IV)
+@group U5-FIT sec=VI title="THE FITBIT FLEX" ref="Test 1 IV"
+The Fitbit Flex is a mobile device aimed at (26) ______ your exercise, diet, and sleep. It's very easy to wear it all the time. It is very light and comfortable, and it looks casual and natural on your wrist. When I need to wear a watch, I have one that sits (27) ______ the Flex quite easily. You can get different Fitbit Flex wristbands, reasonably priced, (28) ______ dozens of fun colours!
+
+I was pleasantly surprised to learn how many steps I walk during my normal working day. I actually find ways to fit in even more activities (29) ______, so I can watch the numbers go up. It's water-resistant, so I can wear it in the shower or in the rain (30) ______ worrying about keeping it dry. The Fitbit synchronizes with my smartphone via Bluetooth.
+
+Tracking food items (31) ______ it possible for the Dashboard to display a calorie budget for you, comparing calories consumed versus calories burned. It will use the daily calorie total you create to show you how many calories are (32) ______ in the day.
+
+While I'm sleeping, the Fitbit Flex measures the movements of my wrist, logging my sleep (33) ______ awake, restless, or asleep. It has been (34) ______ to see my sleep pattern each night and over time.
+
+There is a notification alert to let me know when my battery is running low. After 10 minutes or so in the charging cable, it's good to go again. The Fitbit Flex battery needs (35) ______ every 3 to 5 days.
+@end
+#VI vocab group=U5-FIT blank=26
+- planning
++ measuring
+- taking
+- following
+= aimed at measuring your exercise = nhằm đo lượng vận động.
+
+#VI prep group=U5-FIT blank=27
+- under
+- over
+- besides
++ next to
+= next to = bên cạnh (the watch sits beside the Flex on the wrist). besides = ngoài ra.
+
+#VI prep group=U5-FIT blank=28
++ in
+- on
+- with
+- at
+= in dozens of colours = với hàng chục màu (in + colour).
+
+#VI colloc group=U5-FIT blank=29
+- at home
+- at school
++ at work
+- at times
+= "during my normal working day" → at work.
+
+#VI prep group=U5-FIT blank=30
+- but
+- except for
+- despite
++ without
+= without + V-ing = mà không cần.
+
+#VI sva group=U5-FIT blank=31
++ makes
+- make
+- causes
+- cause
+= make it possible for sb to V; a V-ing subject (Tracking food items) takes a singular verb → makes.
+
+#VI grammar group=U5-FIT blank=32 fix="added 'are' before the blank so the sentence is grammatical"
+- leave
++ left
+- leaving
+- to leave
+= be left = còn lại: how many calories are left.
+
+#VI prep group=U5-FIT blank=33
+- like
+- such
++ as
+- rather
+= log sth as … = ghi nhận là …
+
+#VI wordform group=U5-FIT blank=34
++ fascinating
+- fascinated
+- fascination
+- fascinates
+= It has been + adjective describing the thing → -ing adjective: fascinating.
+
+#VI grammar group=U5-FIT blank=35
+- to charge
+- being charged
+- be charged
++ charging
+= need + V-ing has a passive meaning: needs charging = needs to be charged.
+
+@group U5-IWATCH sec=VI title="REASONS WHY I WOULD BUY AN IWATCH" ref="Test 2 IV"
+As a principal and a teacher, I think my days are incredibly busy. I often don't have the time to check messages (26) ______ my phone or computer during the day because there is rarely a free moment during my workday. This has often (27) ______ to my missing important email messages, phone calls, or text messages from my family members or schoolchildren's parents. I too often (28) ______ to feel the buzzing of my phone in my (29) ______, or if I am incredibly busy, I am not able to pull it out to look at the reason for the alert.
+
+I would love the ability to have alerts right on my (30) ______ to glance at really quickly. This would help me, even during the busiest parts of the day, to quickly know (31) ______ there is an important message or phone call that I need to attend to.
+
+One of my least favourite parts of the day is sorting through my email box at the end of a busy school day. How (32) ______ would it be to be able to (33) ______ email and other messages with a quick flick of a button on the iWatch as they arrive during the day? I imagine the iWatch buzzing with an incoming email and then offering buttons to quickly archive, delete, or send the message to a specific (34) ______. Being able to (35) ______ incoming messages as they arrive throughout the day would save me from having to spend the time sorting through all alerts and messages at the end of the day.
+@end
+#VI prep group=U5-IWATCH blank=26
++ on
+- at
+- in
+- by
+= check messages on my phone = xem tin nhắn trên điện thoại.
+
+#VI grammar group=U5-IWATCH blank=27
+- lead
++ led
+- leading
+- been leading
+= has (often) + V3: lead – led – led. lead to = dẫn đến.
+
+#VI lookverb group=U5-IWATCH blank=28
+- miss
+- take
++ fail
+- forget
+= fail to V = không làm được (I don't notice the buzzing). miss + V-ing, not to V.
+
+#VI vocab group=U5-IWATCH blank=29
+- computer
++ pocket
+- shop
+- showroom
+= the phone is in my pocket ("pull it out").
+
+#VI vocab group=U5-IWATCH blank=30
+- hand
+- arm
+- finger
++ wrist
+= You wear a watch on your wrist (cổ tay).
+
+#VI grammar group=U5-IWATCH blank=31
++ if
+- how
+- why
+- when
+= know if (= whether) there is … = biết liệu có … hay không.
+
+#VI vocab group=U5-IWATCH blank=32
+- hard
+- difficult
++ awesome
+- nervous
+= How awesome would it be …? = Thật tuyệt biết bao nếu … (a positive idea).
+
+#VI vocab group=U5-IWATCH blank=33
+- plan
++ organize
+- delete
+- send
+= organize email = sắp xếp thư (archive, delete or move).
+
+#VI vocab group=U5-IWATCH blank=34
+- sender
+- computer
+- file
++ folder
+= send the message to a folder = chuyển thư vào thư mục.
+
+#VI lookverb group=U5-IWATCH blank=35
++ handle
+- deal
+- carry out
+- solve
+= handle messages = xử lý tin nhắn. (deal needs with.)
+
+// Word form (5B VI)
+@ca off
+#IV word=require ref="5B VI.1" fix="(4G) → (5G): the fifth generation is 5G"
+In 2019, the International Telecommunication Union specified a set of ______ for the fifth generation (5G) standards.
++ requirements
+= a set of + plural noun → requirements (yêu cầu).
+
+#IV word=replace ref="5B VI.2"
+Apple's new iPad Pro is aimed at businesses as a(n) ______ for computers.
++ replacement
+= a + noun + for → replacement (vật thay thế).
+
+#IV word=imagine ref="5B VI.3"
+The Apple iPad succeeded in capturing the public's ______ and started a new trend.
++ imagination
+= capture the public's imagination = thu hút sự chú ý, gây ấn tượng với công chúng.
+
+#IV word=achieve ref="5B VI.4"
+When scientists discovered genetic engineering, they considered it their greatest ______.
++ achievement
+= their greatest + noun → achievement (thành tựu).
+
+#IV word=tradition ref="5B VI.5"
+Hybrid cars are better for the environment than ______ cars.
++ traditional
+= Adjective before "cars" → traditional (truyền thống).
+
+#IV word=inspire ref="5B VI.6a" fix="one question with two blanks split into two questions"
+Edison said, "Genius is one percent ______ and ninety-nine percent perspiration!"
++ inspiration
+= one percent + noun → inspiration (cảm hứng).
+
+#IV word=perspire star ref="5B VI.6b" fix="one question with two blanks split into two questions"
+Edison said, "Genius is one percent inspiration and ninety-nine percent ______!"
++ perspiration
+= ninety-nine percent + noun → perspiration (mồ hôi = hard work).
+
+#IV word=efficient ref="5B VI.7"
+In the early 20th century, Nikola Tesla invented his own engine with high fuel ______, using smooth discs.
++ efficiency
+= high fuel + noun → efficiency (hiệu suất).
+
+#IV word=cook ref="5B VI.8"
+The invention of the electric rice ______ by Mitsubishi Electric in 1940 makes it possible to have perfectly cooked rice for sushi.
++ cooker
+= rice + noun (machine) → cooker (nồi). A cook is a person.
+
+// Present perfect (5C I and II)
+@ca on
+#XI grammar ref="5C I.1"
+I bought these jeans two months ago. (have – use the present perfect and for or since)
+> I
++ I have had these jeans for two months.
++ I've had these jeans for two months.
+= bought … ago → have had … for + a period of time.
+
+#XI grammar ref="5C I.2"
+It last rained in September. (not rain – use the present perfect and for or since)
+> It
++ It hasn't rained since September.
++ It has not rained since September.
+= last + past simple → hasn't + V3 … since + a point in time.
+
+#XI grammar ref="5C I.3"
+Mr Thanh started working here six months ago. (work – use the present perfect and for or since)
+> Mr Thanh
++ Mr Thanh has worked here for six months.
++ Mr Thanh has been working here for six months.
+= started … ago → has worked / has been working … for.
+
+#XI grammar ref="5C I.4"
+We moved into this house last summer. (live – use the present perfect and for or since)
+> We
++ We have lived in this house since last summer.
++ We've lived in this house since last summer.
++ We have been living in this house since last summer.
++ We've been living in this house since last summer.
+= moved … last summer → have lived … since last summer.
+
+#XI grammar ref="5C I.5"
+Hoa started learning the piano when she was seven. (play – use the present perfect and for or since)
+> Hoa
++ Hoa has played the piano since she was seven.
++ Hoa has been playing the piano since she was seven.
+= since + a past clause: since she was seven.
+
+#XI grammar ref="5C I.6"
+They stopped eating meat a long time ago. (not eat – use the present perfect and for or since)
+> They
++ They haven't eaten meat for a long time.
++ They have not eaten meat for a long time.
+= stopped … a long time ago → haven't + V3 … for a long time.
+
+#XI grammar ref="5C I.7"
+Nick met Phong four years ago. (know – use the present perfect and for or since)
+> Nick
++ Nick has known Phong for four years.
+= met … ago → has known … for (know is a state verb, so not "has been knowing").
+
+#II grammar ref="5C II.1"
+"Where's Tony?" "He ______ to the travel agent's, and he hasn't come back."
+- has been
+- has been going
++ has gone
+- had gone
+= has gone to = đã đi đến (và chưa về). has been to = đã từng đến (và đã về).
+
+#II grammar ref="5C II.2"
+We think they ______ all that is necessary.
++ have done
+- doing
+- had done
+- would do
+= Present perfect: the result matters now.
+
+#II grammar ref="5C II.3"
+I'd like to see that football match because I ______ one this year.
+- don't see
+- can't see
+- hardly see
++ haven't seen
+= this year (not finished) → present perfect.
+
+#II grammar ref="5C II.4"
+I can't believe that you ______ all three exercises. You only started five minutes ago.
++ have finished
+- have been finishing
+- finished
+- are finishing
+= A finished result that surprises us now → have finished.
+
+#II grammar ref="5C II.5"
+Up to now, the discount ______ to children under ten years old.
++ has only applied
+- only applies
+- was only applied
+- only applied
+= Up to now → present perfect.
+
+#II grammar ref="5C II.7"
+Their children ______ lots of new friends since they ______ to that town.
++ have made – moved
+- were making – have moved
+- made – are moving
+- made – have been moving
+= present perfect + since + past simple.
+
+#II grammar ref="5C II.8"
+Jane is a wonderful singer. Her mother tells me that she ______ professionally since she was four.
+- has been sung
+- was singing
+- is singing
++ has been singing
+= since she was four, still continuing → present perfect continuous.
+
+#II grammar star ref="5C II.9"
+He ______ off alone a month ago, and ______ of since.
++ set – hasn't been heard
+- was setting – hasn't heard
+- set – hasn't heard
+- was setting – hadn't been heard
+= a month ago → past simple (set off); since → present perfect; nobody hears from him → passive: hasn't been heard of.
+
+#II grammar ref="5C II.10"
+None of the students ______ to class yet.
+- are coming
+- hadn't come
+- haven't come
++ have come
+= yet → present perfect; "None" is already negative, so no "not".
+
+// U4-5 review (Unit 5 items)
+@src U4-5 review (further practice)
+#II vocab ref="Review Q6"
+Using a smartphone, you can keep fit with health and fitness ______ to track miles walked and the calories you have consumed.
+- appliances
++ apps
+- devices
+- equipment
+= fitness apps = ứng dụng sức khỏe (on a smartphone).
+
+#II vocab ref="Review Q8"
+The boat rudder was first invented to steer large ships, which ______ the Chinese to build huge ships as early as 200 AD.
+- made
+- let
++ enabled
+- kept
+= enable sb to V = giúp ai có thể. (made / let take V0.)
+
+#II grammar ref="Review Q9"
+The Tesla coil is used ______ extremely powerful electrical fields.
++ to create
+- to solve
+- to offer
+- to permit
+= be used to V; create electrical fields = tạo ra điện trường.
+
+#II grammar ref="Review Q12"
+Apple ______ over 1 billion iPhones globally since the first generation in 2007.
+- sells
+- sold
++ has already sold
+- have already sold
+= since 2007 → present perfect; Apple (a company) → has.
+
+#II grammar ref="Review Q13"
+The bio-artificial liver device ______ hope to all those who ______ from extreme liver failure since its introduction.
+- give – is suffering
++ has given – are suffering
+- gives – suffers
+- are giving – are suffering
+= since its introduction → has given; "those" is plural → are suffering.
+
+#II grammar ref="Review Q14"
+3-D printing is used ______ complex tools and components.
+- bring out
+- to bring out
+- produce
++ to produce
+= be used to V; produce tools = sản xuất dụng cụ.
+
+// 500 câu hỏi
+@src 500 câu hỏi trắc nghiệm
+#II vocab ref="143"
+Some economists argue that new ______ causes unemployment while others feel that it allows more jobs to be created.
+- science
+- ideas
+- engineering
++ technology
+= new technology causes unemployment = công nghệ mới gây thất nghiệp (singular verb causes).
+
+#II vocab ref="171"
+Sorry I'm late. The car broke ______.
+- into
+- in
+- out
++ down
+= break down = (máy móc, xe) bị hỏng.
+
+#II grammar ref="179"
+He says he ______ the report since nine o'clock.
+- typed
+- types
++ has typed
+- is typing
+= since nine o'clock → present perfect.
+
+#II grammar ref="180" fix="in the last four years → for the last four years"
+He ______ in that company for the last four years.
+- works
+- worked
+- is working
++ has been working
+= for the last four years → present perfect continuous.
+
+#II grammar ref="188"
+She's been saving for two years. She ______ $2,000.
++ has saved
+- saves
+- saved
+- has been saving
+= A finished amount ($2,000) → present perfect simple: has saved.
+
+#II vocab ref="192" fix="is the most wonderful invention in → was the most wonderful invention of"
+The ______ was the most wonderful invention of the 20th century.
+- furniture
+- astronaut
+- machinery
++ computer
+= the computer = máy tính (an invention).
+
+#II grammar ref="194"
+He lost his job, and he ______ able to find another one.
+- can
++ has not been
+- could
+- could be
+= has not been able to = vẫn chưa thể (up to now).
+
+#II vocab ref="196"
+"Do you have any idea how you will achieve that objective?" "Yes, I have it all ______."
+- figures
+- figured for
+- figured in
++ figured out
+= figure sth out = tìm ra cách giải quyết.
+
+#XI grammar ref="471"
+I have not been to Australia before.
+> This is the first time
++ This is the first time I have been to Australia.
++ This is the first time I've been to Australia.
+= This is the first time + S + have/has + V3.
+
+@group U5-APPLE sec=VI title="BIRTH OF THE COMPUTER" ref="500 câu hỏi, Passage 1"
+If you are looking at a modern laptop computer, it's hard to believe that computers were once huge devices (231) ______ only to government or big businesses. Today's computers are often not much bigger than a typewriter and are taken for (232) ______ in homes, schools, and offices. Technological (233) ______ made the small personal computer possible, but two electronic whiz kids working in a garage actually brought it about.
+
+Steve Jobs and Stephen Wozniak first met at Hewlett-Packard, an electronics firm in California. Jobs was a high-school student when William Hewlett, the president, took him (234) ______ as a summer employee. Wozniak, a college dropout, was also working there, and the two got along right away. Jobs and Wozniak went separate ways in 1972. When they got together again in 1974, Wozniak was spending a lot of time with a local computer club, and he (235) ______ Jobs to join the group. Jobs immediately saw the (236) ______ for a small computer. He (237) ______ up with Wozniak, a brilliant engineer, to build one. The two designed the Apple I computer in Jobs's bedroom, and they put the prototype (238) ______ in his garage. With $1,300 in capital (239) ______ by selling Jobs's car and Wozniak's scientific calculator, they set up their first production line. Apple I, which they brought out in 1976, had sales of $600, a(n) (240) ______ beginning. By 1980, Apple Computers, which had started four years earlier as a project in a garage, had a market value of $1.2 billion.
+@end
+#VI vocab group=U5-APPLE blank=231 fix="option B accessible → probable (accessible also fitted); 'Steven Jobs' → 'Steve Jobs' in the passage"
+- ready
+- probable
+- possible
++ available
+= available only to … = chỉ dành cho …
+
+#VI colloc group=U5-APPLE blank=232
++ granted
+- free
+- common
+- admissible
+= take sth for granted = coi là điều hiển nhiên.
+
+#VI colloc group=U5-APPLE blank=233
+- attacks
+- thrusts
++ advances
+- exploits
+= technological advances = những tiến bộ công nghệ.
+
+#VI phrasal group=U5-APPLE blank=234
+- up
++ on
+- in
+- off
+= take sb on = thuê, nhận ai vào làm.
+
+#VI lookverb group=U5-APPLE blank=235
++ convinced
+- impressed
+- imposed
+- confirmed
+= convince sb to V = thuyết phục ai làm gì.
+
+#VI vocab group=U5-APPLE blank=236
+- ability
++ potential
+- essence
+- capacity
+= see the potential for sth = thấy tiềm năng của.
+
+#VI phrasal group=U5-APPLE blank=237
+- met
++ teamed
+- collected
+- gathered
+= team up with sb = hợp tác với ai.
+
+#VI phrasal group=U5-APPLE blank=238
+- up
+- on
++ together
+- along
+= put sth together = lắp ráp.
+
+#VI colloc group=U5-APPLE blank=239
+- pawned
+- attracted
++ raised
+- realized
+= raise capital = huy động vốn.
+
+#VI vocab group=U5-APPLE blank=240
+- aspiring
+- advancing
++ promising
+- speeding
+= a promising beginning = một khởi đầu đầy hứa hẹn.

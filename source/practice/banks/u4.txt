@@ -1,0 +1,1548 @@
+// Unit 4 – For a better community
+// Sources: U4_practice.pdf, U4_further_practice.docx (Tests 1–2, word-form passages), U4-5 review (Unit 4 items), "500 câu hỏi"
+@unit 4
+@src U4 practice
+@ca off
+
+// ---------- Vocabulary 1–50 ----------
+#II vocab ref="Vocab 1"
+He is very ______. He is always willing to give a lot of money to charity.
+- selfish
++ generous
+- enthusiastic
+- modest
+= generous = hào phóng (gives a lot of money).
+
+#II vocab ref="Vocab 2"
+The school is difficult to get to because it is located in a ______ area.
++ remote
+- cheerful
+- central
+- residential
+= remote area = vùng sâu vùng xa (difficult to get to).
+
+#II vocab ref="Vocab 3" fix="option A give → spend (give also fitted)"
+If you don't have time to volunteer, you can ______ money and food.
+- spend
+- make
++ donate
+- take
+= donate money and food = quyên góp tiền và thức ăn.
+
+#II vocab ref="Vocab 4"
+We ______ funds to build more public libraries in this mountainous area.
+- build
+- pay
++ raise
+- loan
+= raise funds = gây quỹ.
+
+#II vocab ref="Vocab 5"
+This clean water project will ______ the people in the village.
++ benefit
+- donate
+- raise
+- volunteer
+= benefit sb = mang lại lợi ích cho ai.
+
+#II vocab ref="Vocab 6" fix="option C a feeling of → a reason of (a feeling of also fitted)"
+The purpose of this community project is to help strengthen ______ belonging.
++ a sense of
+- a bond of
+- a reason of
+- a purpose of
+= a sense of belonging = cảm giác gắn bó, thuộc về.
+
+#II vocab ref="Vocab 7"
+One great benefit of volunteering activities is ______ contact with other teenagers with similar interests.
++ coming into
+- coming across
+- coming up
+- coming in
+= come into contact with = tiếp xúc với.
+
+#II vocab ref="Vocab 8"
+Volunteers become well ______ of the problems facing the world.
++ aware
+- concerned
+- helpful
+- interested
+= be aware of = nhận thức được. (concerned goes with about.)
+
+#II vocab ref="Vocab 9"
+A lot of generous businessmen have ______ valuable contributions to helping needy people.
+- done
+- taken
++ made
+- given
+= make a contribution to = đóng góp cho.
+
+#II vocab ref="Vocab 10"
+For a cleaner and greener community, everyone should ______ the amount of rubbish and take care of our environment.
+- increase
++ reduce
+- contribute
+- ignore
+= reduce the amount of rubbish = giảm lượng rác.
+
+#II vocab ref="Vocab 11"
+On the door of the house where Louis Braille was born are the words: "He opened the door of ______ to all those who cannot see".
++ knowledge
+- information
+- news
+- material
+= the door of knowledge = cánh cửa tri thức (Braille made reading possible for blind people).
+
+#II vocab ref="Vocab 12"
+They visit a retirement home and ______ time doing fun activities with the elderly there.
++ spend
+- take
+- waste
+- lose
+= spend time + V-ing = dành thời gian làm gì.
+
+#II vocab ref="Vocab 13"
+You can ______ books, clothes, medicine and money to this charity.
+- donor
++ donate
+- devote
+- lend
+= donate sth to a charity = quyên góp cho tổ chức từ thiện.
+
+#II vocab ref="Vocab 14"
+He feels ______ about teaching English to children in remote areas.
++ excited
+- interested
+- helpful
+- useful
+= feel excited about = hào hứng về. (interested goes with in.)
+
+#II vocab ref="Vocab 15"
+Both CARE and Oxfam have programmes to help people in underdeveloped countries ______ their lives.
+- make
++ improve
+- reinforce
+- start
+= improve their lives = cải thiện cuộc sống.
+
+#II vocab ref="Vocab 16"
+Life is sometimes very hard for ______ families in big cities.
+- well-paid
+- high-income
++ low-income
+- unpaid
+= low-income families = gia đình thu nhập thấp.
+
+#II vocab ref="Vocab 17"
+Taking care of the old, the sick and the homeless is the ______ in developing countries.
+- top preference
++ top priority
+- utmost importance
+- chief priority
+= top priority = ưu tiên hàng đầu.
+
+#II vocab ref="Vocab 18"
+Volunteer work helps young people know their strong and weak points before they enter the ______.
+- job world
+- professional market
++ labour market
+- position market
+= the labour market = thị trường lao động.
+
+#II vocab ref="Vocab 19"
+If we ______ the roads in this area, the economy can develop.
+- stretch
+- increase
++ widen
+- restrict
+= widen the roads = mở rộng đường.
+
+#II vocab ref="Vocab 20"
+Teaching English is a good example of a volunteer job which often turns ______ a career.
+- out
++ into
+- up
+- off
+= turn into = trở thành.
+
+#II vocab ref="Vocab 21"
+Mr Chen is more ______ now because he has finally agreed to allow his daughter to join an overseas volunteer programme in Africa.
+- single-minded
+- narrow-minded
+- absent-minded
++ open-minded
+= open-minded = cởi mở (he finally agreed).
+
+#II vocab ref="Vocab 22"
+Befriending can offer volunteers the opportunity to provide support and friendship to a person who may be going ______ a difficult period.
+- up
+- on
+- off
++ through
+= go through = trải qua (a difficult time).
+
+#II grammar ref="Vocab 23"
+Volunteers play a key role in ______ through education and skill training.
+- development driving community
+- driving development community
++ driving community development
+- development community driving
+= in + V-ing + object: driving (thúc đẩy) + community development (sự phát triển cộng đồng).
+
+#II vocab ref="Vocab 24" fix="two answers were marked; only A is correct (we say 'register for', not 'register to')"
+We encourage citizens to ______ free training in life-saving skills.
++ apply for
+- participate
+- donate to
+- register to
+= apply for training = đăng ký khóa huấn luyện. (participate needs in; register goes with for.)
+
+#II vocab ref="Vocab 25" fix="option D relevant → possible (relevant also fitted)"
+Skills learned in this training are ______ to many real-life community situations.
+- practical
+- useful
++ applicable
+- possible
+= applicable to = có thể áp dụng cho.
+
+#II vocab ref="Vocab 26" fix="answer C advertise → B offer: 'offer free training programmes' is what the sentence means"
+The organization will ______ free training programmes for unemployed young people in the city.
+- apply
++ offer
+- advertise
+- join
+= offer training programmes = cung cấp các chương trình đào tạo.
+
+#II vocab ref="Vocab 27"
+The charity keeps a ______ of supplies ready for emergencies.
+- donation
++ stock
+- list
+- group
+= a stock of supplies = kho dự trữ đồ dùng.
+
+#II vocab ref="Vocab 28" fix="option D by mistake → by heart (by mistake also fitted)"
+He broke the window ______ when he was playing football in the garden.
++ by accident
+- on purpose
+- by coincidence
+- by heart
+= by accident = vô tình (he didn't want to break it).
+
+#II vocab ref="Vocab 29" fix="option B by accident → on time (by accident also fitted)"
+We both chose the same seat completely ______.
+- on purpose
+- on time
+- with intent
++ by coincidence
+= by coincidence = trùng hợp (two people did the same thing by chance).
+
+#II vocab ref="Vocab 30"
+They became more ______ after practising their public speaking skills.
+- confused
++ confident
+- stronger
+- practical
+= confident = tự tin (after practising speaking in public).
+
+#II vocab ref="Vocab 31" fix="option A took part in → took off (took part in also fitted)"
+He ______ organising a fundraising event for the local hospital, but unfortunately it has now ended.
+- took off
++ became involved in
+- joined in
+- attended
+= become involved in + V-ing = tham gia vào việc gì.
+
+#II vocab ref="Vocab 32" fix="option B charity → factory (charity also fitted)"
+Our group of people who love children donated food and clothes to the ______ last weekend.
+- community
+- factory
+- organisation
++ orphanage
+= orphanage = trại trẻ mồ côi (a group who loves children).
+
+#II vocab ref="Vocab 33" fix="options C organization and D institution → donor and patient (both also fitted)"
+She has been volunteering for the same ______ for more than ten years.
++ charity
+- applicant
+- donor
+- patient
+= volunteer for a charity = làm tình nguyện cho một tổ chức từ thiện.
+
+#II vocab ref="Vocab 34" fix="option B devote → deliver (devote also fitted)"
+Local businesses agreed to ______ part of their profits to community development projects.
++ donate
+- deliver
+- invest
+- apply
+= donate sth to = quyên góp cho. (invest goes with in.)
+
+#II vocab ref="Vocab 35"
+Prices for transport ______ greatly between rural areas and big cities.
+- remain
+- stabilise
++ vary
+- fix
+= vary = khác nhau, thay đổi.
+
+#II vocab ref="Vocab 36"
+Weather conditions in the mountains can be highly ______ during the rainy season.
+- constant
+- stable
+- predictable
++ variable
+= variable = hay thay đổi.
+
+#II vocab ref="Vocab 37"
+The authorities warned residents about possible ______ due to unstable slopes.
+- floods
++ landslides
+- drought
+- earthquakes
+= landslides = sạt lở đất (unstable slopes).
+
+#II vocab ref="Vocab 38"
+By joining this programme, you will ______ knowledge from experienced humanitarian workers.
+- share
+- take
++ gain
+- possess
+= gain knowledge = thu được kiến thức.
+
+#II grammar ref="Vocab 39"
+Donors provided ______ for the emergency response teams.
++ high-quality equipment
+- equipment high-quality
+- quality high equipment
+- high equipment quality
+= Adjective before the noun: high-quality equipment.
+
+#II vocab ref="Vocab 40"
+We are always ______ your continued support for community development projects.
+- careless of
++ thankful for
+- doubtful about
+- bored with
+= be thankful for = biết ơn về.
+
+#II vocab ref="Vocab 41" fix="option B life skills → language skills (life skills also fitted)"
+First aid and CPR are essential ______ that everyone should learn.
+- self-reliance skills
+- language skills
+- survival skills
++ life-saving skills
+= life-saving skills = kỹ năng cứu người.
+
+#II vocab ref="Vocab 42"
+The project's main ______ is to provide clean drinking water for rural families.
+- obstacle
+- reason
++ aim
+- failure
+= the main aim is to V = mục tiêu chính là.
+
+#II vocab ref="Vocab 43" fix="two answers were marked: option C furthermore → therefore"
+The shelter needs more blankets; ______, they require extra volunteers during the night shift.
++ what is more
+- however
+- therefore
+- although
+= what is more = hơn nữa (adds another need).
+
+#II vocab ref="Vocab 44"
+______ offering scholarships, the charity also provides free textbooks to students.
+- Because
+- Despite
++ Besides
+- Beside
+= Besides + V-ing = ngoài việc… (also). Beside = bên cạnh (place).
+
+#II vocab ref="Vocab 45"
+Store extra water bottles ______ sudden power cuts or water shortages.
+- with regard to
++ in case of
+- on account of
+- with a view to
+= in case of = phòng khi.
+
+#II vocab ref="Vocab 46"
+The shelter received a large donation of clothes, most of which were ______ by the public.
+- unhelpful
+- unkind
++ unwanted
+- unnecessary
+= unwanted = không còn dùng đến (people gave away clothes they didn't want).
+
+@ca on
+#II vocab ref="Vocab 47"
+The charity is dedicated ______ helping children suffering from serious illnesses.
+- up
+- on
++ to
+- through
+= be dedicated to + V-ing = tận tâm với.
+
+@ca off
+#II vocab ref="Vocab 48" fix="option D non-profit community group → non-profit shop (also fitted)"
+The Red Cross is a well-known ______ that provides aid during emergencies.
+- for-profit business
+- profit-making company
++ non-profit organization
+- non-profit shop
+= non-profit organization = tổ chức phi lợi nhuận.
+
+#II vocab ref="Vocab 49"
+The country earns money from the ______ of rice to other nations.
++ export
+- donations
+- imports
+- charities
+= the export of rice = việc xuất khẩu gạo (earns money).
+
+#II vocab ref="Vocab 50"
+Please be ______ with these important documents; they are needed for the funding application.
+- essential
+- reckless
++ careful
+- indifferent
+= be careful with = cẩn thận với.
+
+// ---------- Past simple vs past continuous (when / while) ----------
+#II grammar ref="Tense 1"
+While we ______ information for our presentation last month, we discovered that lots of people in our neighbourhood needed help.
++ were collecting
+- are collecting
+- collect
+- collected
+= While + past continuous (longer action), past simple (shorter action).
+
+#II grammar ref="Tense 2"
+When we visited Mrs Lan this morning, she ______ her lunch.
+- is preparing
++ was preparing
+- has prepared
+- prepares
+= An action in progress when something else happened → past continuous.
+
+#II grammar ref="Tense 3"
+While we were helping people in the flooded area, he ______ an expensive holiday abroad.
++ was enjoying
+- is enjoying
+- enjoys
+- has enjoyed
+= Two long actions at the same time → both past continuous.
+
+#II grammar ref="Tense 4"
+When we came to the local orphanage, we ______ another group of volunteers there.
+- meet
+- were meeting
+- will meet
++ met
+= Two short actions one after the other → past simple.
+
+#II grammar ref="Tense 5"
+When we were on a volunteer tour, we ______ to public places to collect rubbish every day.
+- were going
++ went
+- have gone
+- had gone
+= A repeated action in the past ("every day") → past simple.
+
+#II grammar ref="Tense 6"
+While Tom and I ______, someone ______ at the door.
++ were talking – knocked
+- were talking – was knocking
+- talked – knocked
+- talked – was knocking
+= While + past continuous, past simple for the action that interrupted.
+
+#II grammar ref="Tense 7"
+The phone was engaged when I called. Who ______ to?
++ were you talking
+- were you talked
+- was you talking
+- did you talk
+= In progress when I called → past continuous question: were you talking.
+
+#II grammar ref="Tense 8"
+I ______ near the fence when suddenly I ______ the voices.
+- stood – heard
+- stood – was hearing
++ was standing – heard
+- was standing – was hearing
+= Past continuous (background) + when + past simple (sudden action).
+
+#II grammar ref="Tense 9"
+We ______ the roof for Mrs Smith, an elderly childless woman, when it ______ with rain.
+- were mending – was pouring
+- mended – poured
+- mended – was pouring
++ were mending – poured
+= Past continuous (in progress) + when + past simple (it started to pour).
+
+#II grammar ref="Tense 10"
+While I ______ for him to call, he ______ a good time at the party.
+- waited – was having
++ was waiting – was having
+- was waiting – had
+- was waited – was waiting
+= Two long actions at the same time → both past continuous.
+
+#II grammar ref="Tense 11"
+While Lauda ______ round a corner, he suddenly ______ control of his Ferrari.
+- went – lost
+- was going – was losing
++ was going – lost
+- went – was losing
+= While + past continuous; "suddenly" → past simple.
+
+#II grammar ref="Tense 12"
+While we ______ in the rain, Sally's mother ______ past.
+- stood – drove
++ were standing – drove
+- were standing – was driving
+- stood – was driving
+= Past continuous (long action) + past simple (short action).
+
+#II grammar ref="Tense 13"
+While some volunteers ______ the disabled children, others ______ some furniture in the orphanage.
++ were teaching – were repairing
+- taught – repaired
+- were teaching – repaired
+- taught – were repairing
+= Two long actions at the same time → both past continuous.
+
+#II grammar ref="Tense 14"
+I ______ in the queue when I ______ that I had lost my wallet.
+- was standing – was realizing
+- stood – was realizing
++ was standing – realized
+- stood – realized
+= Past continuous (background) + when + past simple.
+
+#II grammar ref="Tense 15"
+Where ______ you ______ when I ______ you on the bus last night?
+- did – go – saw
+- were – going – was seeing
+- did – go – was seeing
++ were – going – saw
+= Where were you going (in progress) when I saw you (short action)?
+
+#II grammar ref="Tense 16" fix="two options were 'was finding': option B → were finding"
+While the students were doing their group work, they ______ a rare insect in the school garden.
+- was finding
+- were finding
+- founded
++ found
+= While + past continuous, past simple for the short action: find – found – found.
+
+#II grammar ref="Tense 17"
+While her parents were watching TV, the little girl ______ into the living room and ______ down on the sofa.
+- was walking – laid
+- walked – lied
++ walked – lay
+- walked – laid
+= Short actions → past simple. lie (nằm) – lay – lain; lay (đặt) – laid.
+
+#II grammar ref="Tense 18"
+While the class was working quietly on the exercise, a student ______ his hand to ask a question.
+- was raising
+- rose
++ raised
+- rised
+= raise + object (his hand) – raised. rise has no object (rise – rose).
+
+#II grammar ref="Tense 19"
+While it was pouring last night, the river quickly ______ over its banks and flooded the streets.
+- flew
+- was flowing
++ flowed
+- flown
+= flow – flowed (chảy). fly – flew (bay).
+
+#II grammar ref="Tense 20"
+The dog was barking loudly at the thunder when its owner gently ______ its head to calm it down.
+- was stroking
++ stroked
+- strike
+- struck
+= when + past simple (short action): stroke – stroked (vuốt ve). strike – struck (đánh).
+
+#II grammar star ref="Inversion 21"
+So loud ______ that it woke up everyone in the house.
+- the thunder was
+- did the thunder be
++ was the thunder
+- the thunder were
+= So + adjective + be + subject + that…: So loud was the thunder that…
+
+#II grammar star ref="Inversion 22"
+At no point during the long flight ______ to take a nap.
+- she tried
++ did she try
+- was she trying
+- she was trying
+= Negative phrase first → inversion: At no point did she try…
+
+#II grammar star ref="Inversion 23"
+Not only ______ late for the meeting, but he also forgot his laptop.
+- he was
++ was he
+- did he be
+- he were
+= Not only + auxiliary + subject: Not only was he late…
+
+#II grammar star ref="Inversion 24"
+Rarely ______ such a spectacular performance when they were in London.
+- they were seeing
++ did they see
+- they saw
+- were they seeing
+= Rarely + did + subject + V0: Rarely did they see…
+
+#II grammar star ref="Inversion 25"
+Only when the storm started ______ how dangerous the situation was.
+- they realized
+- they were realizing
++ did they realize
+- were they realizing
+= Only when + clause + inversion: Only when the storm started did they realize…
+
+// ---------- Word form – multiple choice 1–20 ----------
+#III ref="WF I.1"
+I was working as a volunteer at our local centre for community ______.
++ development
+- developmental
+- developmentally
+- develop
+= community development = sự phát triển cộng đồng (noun after for community).
+
+#III ref="WF I.2"
+The clean water project will ______ the people in the village.
+- beneficial
+- beneficially
+- benefits
++ benefit
+= will + V0 → benefit.
+
+#III ref="WF I.3"
+Our club needs more ______ to clean up the park at the weekend.
+- volunteer
++ volunteers
+- volunteering
+- voluntary
+= more + plural noun (people) → volunteers.
+
+#III ref="WF I.4"
+There are ______ opportunities for teenagers to volunteer these days.
+- ending
+- ended
++ endless
+- end
+= Adjective before the noun: endless (vô tận).
+
+#III ref="WF I.5"
+We were very ______ to help children organise after-school activities.
++ excited
+- exciting
+- excite
+- excitement
+= People's feelings → -ed adjective: excited.
+
+#III ref="WF I.6"
+Our charity groups received generous ______ from the local people.
+- donor
+- donation
++ donations
+- donate
+= generous + plural noun (no article) → donations.
+
+#III ref="WF I.7"
+To build a better community, you need to create a sense of ______.
+- belong
++ belonging
+- belongings
+- belonged
+= a sense of belonging = cảm giác gắn bó. (belongings = đồ đạc.)
+
+#III star ref="WF I.8"
+Because nobody stepped forward to lead the clean-up team, Nam was ______ chosen for the job.
+- voluntary
+- voluntarily
+- involuntary
++ involuntarily
+= Adverb before "chosen"; he didn't offer → involuntarily (không tự nguyện).
+
+#III ref="WF I.9"
+Joining the weekend clean-up project was a ______ decision made by hundreds of local residents.
++ voluntary
+- volunteer
+- volunteering
+- voluntarily
+= a + adjective + decision → voluntary (tự nguyện).
+
+#III ref="WF I.10"
+It is ______ that all the students in class 10A chose to do a project on "Helping the needy".
+- surprisingly
++ surprising
+- surprised
+- surprise
+= It is + adjective (describing the fact) → surprising.
+
+#III ref="WF I.11"
+Last year, I was ______ at maths. I couldn't even do simple addition in my head.
+- hope
+- hopeful
++ hopeless
+- hoped
+= be hopeless at = rất kém về.
+
+#III ref="WF I.12"
+They were so ______ about joining the local volunteer group that they couldn't sleep last night.
+- excite
++ excited
+- exciting
+- excitement
+= People's feelings → excited.
+
+#III ref="WF I.13"
+The local government provides financial support to the children of ______ parents.
+- needful
+- needed
+- need-based
++ needy
+= needy = nghèo, thiếu thốn.
+
+#III ref="WF I.14"
+Speaking in front of the community improved his ______ and communication skills.
++ confidence
+- confident
+- confidential
+- confidentiality
+= his + noun → confidence (sự tự tin).
+
+#III ref="WF I.15"
+He heard about the volunteer position in a public ______ last Monday.
+- announce
+- announcer
++ announcement
+- announced
+= a public + noun → announcement (thông báo).
+
+#III ref="WF I.16"
+Volunteering can be ______ sometimes, but it can help us find a purpose in life.
++ tiring
+- tired
+- tiredness
+- tireless
+= can be + adjective describing the activity → tiring (mệt mỏi).
+
+#III ref="WF I.18"
+The doctor gave ______ help to poor patients in remote areas, never asking for a single coin.
+- valueless
++ invaluable
+- unvalued
+- value
+= invaluable = vô cùng quý giá (not "without value").
+
+#III ref="WF I.19"
+It would be ______ to judge these underprivileged young people without knowing how hard their lives are.
+- charity
+- charitable
+- charitably
++ uncharitable
+= It would be + adjective; negative meaning → uncharitable (thiếu khoan dung).
+
+#III ref="WF I.20"
+Everyone in the poor village admired the ______ of the nurses who stayed to help during the flood.
+- selfish
+- selfless
+- selflessly
++ selflessness
+= the + noun + of → selflessness (lòng vị tha).
+
+// ---------- Word form – write the word 1–25 ----------
+#IV word=practice ref="WF III.1"
+Donating food and other essential items is ______ and helpful to local people.
++ practical
+= is + adjective + and helpful → practical (thiết thực).
+
+#IV word=interest ref="WF III.2"
+We are looking for volunteers for an ______ project in our local area.
++ interesting
+= an + adjective + noun → interesting.
+
+#IV word=care ref="WF III.3"
+You made so many ______ mistakes. Please check the detailed record of all donated things again.
++ careless
+= Adjective before "mistakes" → careless (bất cẩn).
+
+#IV word=help ref="WF III.4"
+Homeless children are ______ victims who need our protection.
++ helpless
+= Adjective before "victims" → helpless (không nơi nương tựa).
+
+#IV word=participate ref="WF III.5"
+She was recognised for her active ______ in community activities.
++ participation
+= her active + noun → participation (sự tham gia).
+
+#IV word=various ref="WF III.6"
+A ______ of voices in community meetings ensures that different opinions are heard and considered.
++ variety
+= a variety of = nhiều, đa dạng.
+
+#IV word=mountain ref="WF III.7"
+He decided to help build schools in the ______ area.
++ mountainous
+= Adjective before "area" → mountainous (miền núi).
+
+#IV word=advantage ref="WF III.8"
+These ______ children face many problems and really need our help.
++ disadvantaged
+= Adjective; "need our help" → disadvantaged (thiệt thòi).
+
+#IV word=voluntarily ref="WF III.9"
+She wishes she could do some ______ work this summer.
++ volunteer
++ voluntary
+= volunteer work / voluntary work = công việc tình nguyện.
+
+#IV word=develop ref="WF III.10"
+It's in the poorer, ______ region of the country that the biggest problems exist.
++ underdeveloped
+= the poorer + adjective + region → underdeveloped (kém phát triển).
+
+#IV word=collaborate ref="WF III.11"
+Community development requires a ______ effort from local authorities, neighbourhoods, and individuals.
++ collaborative
+= Adjective before "effort" → collaborative (hợp tác).
+
+#IV word=apply ref="WF III.12"
+Each ______ must submit a letter of motivation for joining the project.
++ applicant
+= Each + singular noun (person) → applicant (người nộp đơn).
+
+#IV word=charity ref="WF III.13"
+The foundation is a ______ organisation helping disabled children access education.
++ charitable
+= Adjective before "organisation" → charitable (từ thiện).
+
+#IV word=heart ref="WF III.14"
+All the ______ members of the club agreed to donate their pocket money to the local orphanage.
++ warm-hearted
++ kind-hearted
++ big-hearted
++ good-hearted
+= Compound adjective: warm-hearted / kind-hearted (tốt bụng).
+
+#IV word=contribute ref="WF III.15"
+The volunteer club received an award for its enormous ______ to improving clean water supplies in remote areas.
++ contributions
++ contribution
+= its + noun + to → contribution(s) (sự đóng góp).
+
+#IV word=privilege ref="WF III.16"
+Providing ______ children with educational opportunities is the society's top priority.
++ underprivileged
+= Adjective; children who need help → underprivileged (thiệt thòi).
+
+#IV word=conscience star ref="WF III.17"
+She is such a ______ volunteer that she is always the first to arrive and the last to leave.
++ conscientious
+= such a + adjective + noun → conscientious (tận tâm).
+
+#IV word=poor star ref="WF III.18"
+Years of severe drought have ______ many farming families in this remote region.
++ impoverished
+= have + V3 → impoverished (làm cho nghèo đi).
+
+#IV word=equal ref="WF III.19"
+The charity was set up to reduce health ______ between big cities and remote mountain villages.
++ inequalities
++ inequality
+= reduce + noun; negative meaning → inequalities (sự bất bình đẳng).
+
+#IV word=sustain ref="WF III.20"
+Relying only on one-time donations is ______ if the shelter wants to help homeless people for many years.
++ unsustainable
+= is + adjective; negative meaning → unsustainable (không bền vững).
+
+#IV word=government star ref="WF III.21"
+Co-operation between ______ organisations and the state is not always easy.
++ non-governmental
+= non-governmental organisations (NGOs) = tổ chức phi chính phủ.
+
+#IV word=money ref="WF III.22"
+Besides ______ donations, the orphanage also welcomes old books, warm clothes, and toys.
++ monetary
+= Adjective before "donations" → monetary (bằng tiền).
+
+#IV word=access ref="WF III.23"
+Many remote villages in the highlands remain ______ due to severe landslides and damaged roads.
++ inaccessible
+= remain + adjective; negative meaning → inaccessible (không thể tiếp cận).
+
+#IV word=able ref="WF III.24"
+That initiative has ______ hundreds of low-income people to start their own small businesses.
++ enabled
+= has + V3; enable sb to V = giúp ai có thể.
+
+#IV word=human ref="WF III.25"
+The programme was recognised for its ______ commitment to protecting vulnerable residents in border communes.
++ humanitarian
+= Adjective before "commitment" → humanitarian (nhân đạo).
+
+// ---------- Sentence arrangement ----------
+#V letter ref="Arrangement 1"
+head: Dear Sir or Madam,
+a. I am writing to apply for the post of a volunteer at your charity centre.
+b. Actually, last summer, I spent a month there helping to take care of young kids.
+c. I can spend hours listening to and talking with other people.
+d. I saw the advertisement on my school notice board last week.
+e. I am available for an interview on any day after 4:30 p.m. If my application is successful, I can start work immediately.
+f. I am also patient and caring.
+g. I have experience in volunteering in my local orphanage.
+h. I look forward to hearing from you.
+tail: Yours faithfully,
++ a – d – g – b – c – f – e – h
+- d – a – b – g – f – c – e – h
+- a – d – b – g – c – f – h – e
+- a – g – b – d – f – c – e – h
+= Reason for writing (a) → where I saw the advert (d) → experience (g, then b gives details) → personal qualities (c, f) → availability (e) → closing (h).
+
+#V para ref="Arrangement 2"
+a. People think the Muddy Dog Challenge is exciting and meaningful. It's a great way to bond with your pet while helping other animals.
+b. The participants can choose a 2.5-kilometre or 5-kilometre run with up to 20 fun and muddy challenges.
+c. The Muddy Dog Challenge is an interesting charity event. There are many competitions in many places across the UK every year.
+d. They can do it with or without their furry friends. In 2019, the competitions raised over one million pounds for Battersea Dogs and Cats Home.
+e. It aims to raise money to help animals at Battersea Dogs and Cats Home – a charity that has cared for dogs and cats since 1860.
+tail: Both the owners and their dogs will have a lot of fun at the Muddy Dog Challenge.
+- c – b – e – a – d
+- c – a – e – b – d
+- a – c – b – e – d
++ c – e – b – d – a
+= Introduce the event (c) → its aim (e) → what participants do (b, d) → what people think (a) → closing line.
+
+#V conv ref="Arrangement 3"
+a. Ben: Yes, last weekend I helped clean up a local river, and it made me feel thankful for the environment and community.
+b. Anna: That sounds amazing! I think I want to participate too, and maybe even boost my confidence while developing my communication skills.
+c. Anna: Hey, have you ever got involved in any volunteering activities?
+- b – a – c
+- a – b – c
++ c – a – b
+- c – b – a
+= Question (c) → answer (a) → reaction (b).
+
+#V conv ref="Arrangement 4"
+a. Mai: That's wonderful! I think I want to get involved and contribute some money too.
+b. Huy: Absolutely! Helping them also boosts our confidence and inspires others to come into contact with acts of kindness.
+c. Huy: Me too! It's a simple way to participate in volunteering activities and support education.
+d. Huy: I just heard about a campaign where people donate money to help poor students buy necessities.
+e. Mai: Plus, seeing how grateful the students are really makes you feel thankful for what you have.
+- d – e – c – a – b
+- b – a – c – e – d
+- b – e – d – a – c
++ d – a – c – e – b
+= News (d) → Mai wants to join (a) → "Me too!" (c) → "Plus…" adds a reason (e) → "Absolutely!" agrees (b).
+
+#V conv ref="Arrangement 5"
+a. Linh: That's right. They organise courses to help teachers improve their teaching skills and use digital technology in classrooms.
+b. Linh: Exactly! Plus, they offer training on life-saving skills for both teachers and students, and help children and households who are in need.
+c. Minh: They also create more opportunities for children in remote areas by giving them books and school materials so they can have access to learning.
+d. Linh: Have you heard about Save the Children? It's an international NGO that helps improve children's lives around the world.
+e. Minh: Yes, I know! They started their work in Vietnam in 1990 and provide practical support in areas like education and training.
+- b – c – a – e – d
+- d – c – a – e – b
++ d – e – a – c – b
+- b – e – a – c – d
+= Question (d) → "Yes, I know!" (e) → "That's right" + more (a) → "They also…" (c) → "Exactly! Plus…" (b).
+
+#V letter ref="Arrangement 6" fix="sentence f was broken ('there's can join it') and no option had a logical order: f rewritten, option B → e – d – c – a – b – f"
+head: Hi Billy,
+a. You can even donate some of the clothes you don't want any more. There's also an art sale.
+b. Some of the most talented students in school have created amazing paintings, and we sell them at low prices.
+c. In the morning, there's a clothes sale. We have collected old and unused clothes, so you can buy anything you want.
+d. We did a similar event last year, and it was really good. It starts at 9:30 and finishes at about 3:00 in the afternoon.
+e. How are you? This Saturday, my school is organising an event to raise money for disabled children.
+f. In the afternoon, there's a book sale. We have got some great books by a famous author.
+tail: Do you fancy coming? My family can pick you up at 9:00 on Saturday morning.
+tail: Let me know if you can come.
+tail: Claire
+- d – e – a – f – c – b
++ e – d – c – a – b – f
+- a – f – e – c – b – d
+- a – e – d – b – f – c
+= Greeting and the event (e) → time (d) → morning: clothes sale (c, a) → art sale (b) → afternoon (f).
+
+#V para ref="Arrangement 8"
+a. These days, UNICEF works to improve children's lives by giving them what they need to live a happy and healthy life.
+b. The United Nations International Children's Emergency Fund, or UNICEF, is a special programme of the United Nations.
+c. There are many ways to support the work of UNICEF, from donating money to volunteering at events.
+d. It is an international organisation whose original aim was to provide emergency food and healthcare to children in Europe after World War II.
+e. Do you want to help UNICEF raise money?
++ b – d – a – e – c
+- d – b – e – a – c
+- e – a – d – b – c
+- a – c – b – d – e
+= What UNICEF is (b) → its original aim (d) → its work today (a) → question to the reader (e) → how to help (c).
+
+#V para ref="Arrangement 9"
+a. By widening pavements, adding protected cycle lanes, and mixing housing with small clinics and grocers, cities allow residents of all ages to move around independently.
+b. For decades, many modern cities were designed mainly around private cars, forcing residents to travel long distances for basic errands.
+c. However, planners must also ensure affordable housing in every district so that walkable green neighbourhoods do not become only for wealthy buyers.
+d. To reverse this trend, urban theorist Carlos Moreno proposed the "15-minute city", a model in which everyone can reach work, school, healthcare, and parks within a short walk or bike ride.
+e. This shift not only cuts traffic emissions but also revitalises local high streets and increases daily social contact among neighbours.
++ b – d – a – e – c
+- d – b – a – c – e
+- b – a – d – e – c
+- d – a – e – b – c
+= Problem (b) → solution: "To reverse this trend" (d) → how it works (a) → benefits: "This shift" (e) → a warning: "However" (c).
+
+#V para ref="Arrangement 10"
+a. Equipped with digital scales, microscopes, and water-testing strips, ordinary citizens can now record microplastic levels and chemical runoff along hundreds of miles of coastline.
+b. Environmental agencies often lack the staff and budget to monitor every local stream, beach, and wetland continuously.
+c. Ultimately, involving local people in scientific monitoring does more than fill data gaps; it builds lasting care for the environment within the community itself.
+d. When thousands of these verified neighbourhood measurements are combined with university research, regulators gain the solid evidence needed to hold polluters accountable.
+e. Citizen science projects have stepped in to bridge this gap by training residents to collect reliable environmental data in their own backyards.
+- b – a – e – d – c
+- e – b – a – d – c
++ b – e – a – d – c
+- b – e – d – a – c
+= Problem (b) → "this gap" is filled by citizen science (e) → what citizens do (a) → "these measurements" are used (d) → conclusion: "Ultimately" (c).
+
+// ---------- Sentence transformation ----------
+#XI grammar key=WHEN ref="Transformation 1"
+We were cleaning the local park. During that time, it started to rain.
+> We were cleaning the local park
++ We were cleaning the local park when it started to rain.
+= Past continuous (in progress) + when + past simple (the action that interrupted).
+
+#XI grammar key=WHILE ref="Transformation 2"
+I started watching the film at 7 p.m. My friend called me at 7:30 p.m.
+>
++ While I was watching the film, my friend called me.
++ My friend called me while I was watching the film.
+= While + past continuous (longer action), past simple (shorter action).
+
+#XI grammar key=WHILE ref="Transformation 3"
+The students cleaned the park and chatted about their weekend at the same time.
+>
++ While the students were cleaning the park, they were chatting about their weekend.
++ The students were chatting about their weekend while they were cleaning the park.
++ While the students were cleaning the park, they chatted about their weekend.
+= Two actions at the same time → While + past continuous.
+
+#XI grammar key=WHEN ref="Transformation 4"
+On his return to the charity centre, the volunteers were sorting donated clothes.
+>
++ When he returned to the charity centre, the volunteers were sorting donated clothes.
++ The volunteers were sorting donated clothes when he returned to the charity centre.
+= On his return = When he returned (past simple) + past continuous for the action in progress.
+
+#XI grammar key=WHILE ref="Transformation 5"
+In the middle of their drive to the orphanage, the car broke down.
+>
++ While they were driving to the orphanage, the car broke down.
++ The car broke down while they were driving to the orphanage.
+= in the middle of their drive = while they were driving (past continuous).
+
+#XI grammar key=WHILE ref="Transformation 6" fix="also accept 'while her father was abroad' (simplest answer)"
+She had more freedom when her father was abroad.
+> She had more freedom
++ She had more freedom while her father was abroad.
++ She had more freedom while her father was travelling abroad.
++ She had more freedom while her father was traveling abroad.
+= when = while here: the whole time her father was away. (travel abroad = be abroad; go abroad = the journey.)
+
+#XI grammar key=UPON ref="Transformation 7"
+When she graduated from university, she immediately joined the volunteer programme.
+> Upon
++ Upon graduating from university, she immediately joined the volunteer programme.
++ Upon her graduation from university, she immediately joined the volunteer programme.
++ Upon graduating from university, she joined the volunteer programme.
++ Upon her graduation from university, she joined the volunteer programme.
+= Upon + V-ing / Upon + noun = ngay khi (immediately after).
+
+#XI grammar key=DISCUSSION open ref="Transformation 8" fix="answer 'Upon the committee's discussion…' → 'During the committee's discussion…': upon means 'immediately after', but the lights went out while they were discussing"
+While the committee was discussing the charity project, the lights went out.
+>
++ During the committee's discussion of the charity project, the lights went out.
++ During the committee's discussion about the charity project, the lights went out.
++ In the middle of the committee's discussion of the charity project, the lights went out.
++ The lights went out during the committee's discussion of the charity project.
+= While + clause = During + noun: during the committee's discussion of…
+
+@ca on
+#XI grammar star ref="Transformation 9"
+The storm was so strong that the rescue team was waiting for hours before they could move.
+> So strong
++ So strong was the storm that the rescue team was waiting for hours before they could move.
++ So strong was the storm that the rescue team had to wait for hours before they could move.
+= So + adjective + be + subject + that…: So strong was the storm that…
+
+@ca off
+#XI grammar star ref="Transformation 10"
+The students didn't know that they were inspiring the entire neighbourhood.
+> Little did
++ Little did the students know that they were inspiring the entire neighbourhood.
+= Little did + subject + V0 = hoàn toàn không biết.
+
+@ca on
+#XI grammar star ref="Transformation 11"
+She rarely complained about the bad conditions while she was working at the construction site.
+> Hardly ever
++ Hardly ever did she complain about the bad conditions while she was working at the construction site.
+= Hardly ever + did + subject + V0 (inversion).
+
+@ca off
+#XI grammar star ref="Transformation 12"
+At no point during the marathon were the runners taking a break.
+> The runners
++ The runners weren't taking a break at any point during the marathon.
++ The runners were not taking a break at any point during the marathon.
++ The runners didn't take a break at any point during the marathon.
+= At no point + inversion = not … at any point (normal word order).
+
+// ---------- U4 further practice (workbook tests) ----------
+@src U4 further practice
+@ca on
+#II vocab ref="Test 1 Q6"
+I particularly have a(n) ______ in working with children.
+- luck
+- opportunity
+- chance
++ interest
+= have an interest in + V-ing = quan tâm, thích làm gì.
+
+#II vocab ref="Test 1 Q7"
+The win ______ the confidence of the football team.
+- rose
+- helped
+- grew
++ boosted
+= boost confidence = tăng sự tự tin.
+
+#III ref="Test 1 Q8"
+They had to sit through ______ meetings, and they felt very tired.
+- finishing
+- ending
++ endless
+- ends
+= Adjective before "meetings" → endless (dài bất tận).
+
+#II vocab ref="Test 1 Q9"
+The elderly people in our neighbourhood appreciated the ______ of the place.
+- cleaning out
+- cleaning away
++ cleaning up
+- cleaning on
+= clean up a place = dọn dẹp sạch.
+
+#II vocab ref="Test 1 Q10" fix="options put in the past to match the sentence"
+Many teenagers ______ their applications to become volunteers in that summer campaign.
+- gave out
+- gave in
++ sent in
+- sent away
+= send in an application = nộp đơn.
+
+#III ref="Test 1 Q11"
+Many people who ______ think that they are very fortunate to live the way they do and want to give something back to society.
++ volunteer
+- volunteers
+- volunteering
+- voluntary
+= who + verb (plural subject "people") → volunteer.
+
+#III ref="Test 1 Q12"
+I would like to continue to lend a helping hand to achieve the goal of giving all children an equal chance of having ______ futures.
+- succeed
+- successive
++ successful
+- succeeding
+= Adjective before "futures" → successful.
+
+#II grammar ref="Test 1 Q13"
+Last year we ______ in the Community Village project in Mai Chau, Hoa Binh, while the disabled artisans ______ to follow their trades.
+- join – are trying
++ joined – were trying
+- joined – had tried
+- were joining – were trying
+= Past simple (we joined) + while + past continuous (in progress).
+
+#II grammar ref="Test 1 Q14"
+During the volunteer programme, they ______ up international understanding while they ______ for the needs of the local community.
+- builds – are working
++ were building – were working
+- were building – worked
+- built – were working
+= Two actions in progress at the same time → both past continuous.
+
+#III ref="Test 1 Q15"
+______ also helped to set up and arrange two stalls, selling the products to visitors.
+- Volunteer
++ Volunteers
+- Volunteering
+- Voluntary
+= Subject (people who helped) with no article → plural noun: Volunteers.
+
+#II vocab ref="Test 2 Q7"
+Our school organised a pop concert to ______ money for charity.
++ raise
+- rise
+- give
+- bring
+= raise money for charity = gây quỹ từ thiện. (rise has no object.)
+
+#III ref="Test 2 Q8"
+You can donate the clothes you don't use any more – there's no point in having them ______ in the wardrobe.
+- unusual
+- reused
+- used
++ unused
+= unused = không dùng đến.
+
+#III ref="Test 2 Q9" fix="stop … emails → stop getting … emails"
+How can I stop getting ______ emails or junk emails every day?
+- wanted
++ unwanted
+- unwilling
+- uncertain
+= unwanted emails = thư không mong muốn.
+
+#II vocab ref="Test 2 Q10"
+Becoming a foreign volunteer had given her a new ______ of purpose in life.
+- direction
++ sense
+- taste
+- feeling
+= a sense of purpose = ý thức về mục đích sống.
+
+#III ref="Test 2 Q11"
+In our volunteer programme, the possibilities are ______, and all you need is determination and a little creativity.
+- end
+- ending
++ endless
+- everlasting
+= are + adjective → endless (vô tận).
+
+#II grammar ref="Test 2 Q12"
+While Tom ______ English to poor children in Phnom Penh last year, he ______ a lot about Cambodian culture.
+- is teaching – knows
+- taught – was knowing
++ was teaching – knew
+- was teaching – was knowing
+= While + past continuous; know is a state verb, so no continuous form → knew.
+
+#II grammar ref="Test 2 Q13"
+My passion for volunteering to help children ______ during my middle school years while I ______ for the summer community service.
+- begin – work
++ began – was working
+- have begun – have worked
+- was beginning – was working
+= Past simple (began) + while + past continuous.
+
+#II grammar ref="Test 2 Q14"
+Volunteers ______ games and ______ activities with disadvantaged children while they ______ at the centre.
+- played – had – worked
+- were having – having – were working
+- have played – playing – are working
++ played – had – were working
+= Past simple for the completed actions + while + past continuous for the longer background.
+
+// cloze passages (Test 1 IV, Test 2 IV)
+@group U4-WM sec=VI title="THINK GLOBALLY, ACT LOCALLY" ref="Test 1 IV"
+Wangari Maathai was the first African woman to receive the Nobel Peace Prize, in 2004. She was also the first woman from East and Central Africa to earn a doctorate (in biology), and the first female professor ever in her home country of Kenya. Maathai played an (26) ______ part in the (27) ______ for democracy in Kenya.
+
+As a young girl in Kenya, she was surrounded by a rich, beautiful forest. When she saw the forest being cut down, she understood how the lack of forests (28) ______ farming and life more difficult for her (29) ______. People fought over water and food. She decided to plant nine seedlings, and as the trees grew, she made plans to plant trees for (30) ______.
+
+In 1977, she (31) ______ a movement against the deforestation that was threatening the livelihood of farmers. The campaign (32) ______ women to plant trees in their local environments and to think ecologically. The so-called Green Belt Movement spread to other African countries and (33) ______ to the planting of over thirty million trees.
+
+Maathai's vision was not limited to working (34) ______ sustainable development; she saw tree-planting in a broader way which included democracy, (35) ______ and international solidarity. In the words of the Nobel Committee, "She thinks globally and acts locally."
+@end
+#VI wordform group=U4-WM blank=26
+- act
+- acting
++ active
+- action
+= play an active part in = đóng vai trò tích cực (adjective before "part").
+
+#VI colloc group=U4-WM blank=27
+- fighting
++ struggle
+- contribution
+- building
+= the struggle for democracy = cuộc đấu tranh vì dân chủ.
+
+#VI lookverb group=U4-WM blank=28
++ made
+- let
+- caused
+- brought
+= make + object + adjective: made farming and life more difficult.
+
+#VI vocab group=U4-WM blank=29
+- humanity
+- ability
+- responsibility
++ community
+= her community = cộng đồng của bà.
+
+#VI vocab group=U4-WM blank=30
++ peace
+- rest
+- life
+- fame
+= trees for peace = cây vì hòa bình (she later won the Nobel Peace Prize).
+
+#VI grammar group=U4-WM blank=31
+- starts
++ started
+- has started
+- was starting
+= In 1977 (finished past time) → past simple: started.
+
+#VI lookverb group=U4-WM blank=32
+- made
+- took
+- got
++ encouraged
+= encourage sb to V = khuyến khích ai làm gì (made needs V0; got needs to with a different meaning).
+
+#VI colloc group=U4-WM blank=33
+- caused
++ contributed
+- urged
+- lead
+= contribute to sth = góp phần vào. (lead would need the past form led.)
+
+#VI colloc group=U4-WM blank=34
++ for
+- to
+- with
+- at
+= work for sustainable development = làm việc vì sự phát triển bền vững.
+
+#VI nounphrase group=U4-WM blank=35
+- woman rights
+- women rights
+- woman's rights
++ women's rights
+= women's rights = quyền phụ nữ (possessive plural).
+
+@group U4-BUD sec=VI title="THE BUDDHA OF THE POOR" ref="Test 2 IV"
+More than 26,000 children now have bright, (26) ______ faces after receiving free operations. About 173,000 poor people received free treatment to regain their vision, and nearly 3,400 deaf children were given hearing aids. These are part of the (27) ______ of the Ho Chi Minh City Association for Support of Poor Patients, launched and run by Mr Nguyen Vinh Nghiep.
+
+Mr Nghiep, the former Chairman of the People's Committee of Ho Chi Minh City, retired in 1992 and (28) ______ his Association two years later. Together with his former colleagues, Mr Nghiep has (29) ______ billions of VND from individual (30) ______ and organizations to support more than a million poor people nationwide through seven major (31) ______ programmes, such as "For the children's smile" and "Wheelchairs for people with disabilities".
+
+Mr Nghiep said, "Helping one person to regain their (32) ______ means bringing happiness to him or her, freeing two or three more people from (33) ______ of the patient, and more importantly, building (34) ______ for poor patients in society."
+
+In 2002, Mr Nghiep, (35) ______ "The Buddha of the Poor", was given the national title of Labour Hero.
+@end
+#VI wordform group=U4-BUD blank=26
+- smile
+- smiles
++ smiling
+- smiley
+= bright, smiling faces = gương mặt rạng rỡ, tươi cười (adjective before "faces").
+
+#VI vocab group=U4-BUD blank=27
+- acts
+- acting
+- actions
++ activities
+= the activities of an association = các hoạt động của hội.
+
+#VI lookverb group=U4-BUD blank=28
++ established
+- set
+- put up
+- opened
+= establish an association = thành lập hội. (set would need up.)
+
+#VI colloc group=U4-BUD blank=29
++ raised
+- got
+- risen
+- requested
+= raise money = quyên góp tiền. (rise – rose – risen has no object.)
+
+#VI wordform group=U4-BUD blank=30
+- donating
++ donors
+- donations
+- charities
+= individual donors and organizations = các nhà hảo tâm và tổ chức (people giving money).
+
+#VI wordform group=U4-BUD blank=31
+- human
+- humanity
+- humanities
++ humanitarian
+= humanitarian programmes = các chương trình nhân đạo.
+
+#VI vocab group=U4-BUD blank=32
+- eyes
++ eyesight
+- views
+- ability
+= regain their eyesight = lấy lại thị lực.
+
+#VI colloc group=U4-BUD blank=33
+- looking after
+- dealing with
++ taking care
+- taking place
+= take care of the patient = chăm sóc người bệnh ("of" follows the blank).
+
+#VI vocab group=U4-BUD blank=34 fix="option B hope → houses (hope also fitted)"
++ trust
+- houses
+- future
+- dream
+= build trust = xây dựng niềm tin (poor patients trust society more).
+
+#VI grammar group=U4-BUD blank=35
+- knowing
++ known as
+- regarding as
+- regarding
+= Shortened relative clause: Mr Nghiep, (who is) known as "The Buddha of the Poor", …
+
+// Word form in passages (4B XI "Orphanage Volunteers Program in Kenya", 4B XII "Mother Teresa")
+#IV word=disadvantage ref="4B XI.1"
+Orphans in Kenyan orphanages are extremely ______ and have many painful experiences in their lives.
++ disadvantaged
+= are extremely + adjective → disadvantaged (thiệt thòi).
+
+#IV word=pain ref="4B XI.2"
+Orphans in Kenyan orphanages are extremely disadvantaged and have many ______ experiences in their lives.
++ painful
+= Adjective before "experiences" → painful (đau đớn).
+
+#IV word=love ref="4B XI.3"
+In fact, they have never experienced ______ and caring relationships.
++ loving
+= Adjective before "relationships" → loving (yêu thương).
+
+#IV word=care ref="4B XI.4"
+In fact, they have never experienced loving and ______ relationships.
++ caring
+= Adjective → caring (quan tâm, chăm sóc). careful / careless don't fit the meaning.
+
+#IV word=hope ref="4B XI.5"
+Through the education and sympathy they receive from you, the children are not ______ any more.
++ hopeless
+= are not + adjective; with your help they now have hope → not hopeless.
+
+#IV word=power star ref="4B XI.6" fix="sentence shortened so the word fits naturally; also accept empowered"
+With your help, they may become ______ enough to overcome poverty and exploitation.
++ powerful
++ empowered
+= become + adjective + enough → powerful (mạnh mẽ).
+
+#IV word=excite ref="4B XI.7"
+You will also be ______ to enjoy travel adventures in Kenya.
++ excited
+= be + adjective for people's feelings → excited.
+
+#IV word=challenge ref="4B XI.8"
+Volunteering in orphanages in Kenya will be one of the most ______ and rewarding experiences of your life.
++ challenging
+= the most + adjective + experiences → challenging (đầy thử thách).
+
+#IV word=reward ref="4B XI.9"
+Volunteering in orphanages in Kenya will be one of the most challenging and ______ experiences of your life.
++ rewarding
+= the most … and + adjective → rewarding (đáng giá, bổ ích).
+
+#IV word=meaning ref="4B XI.10" fix="sentence rewritten from 'experiences of your ______ life'"
+Volunteering in an orphanage will make your life more ______.
++ meaningful
+= make + O + more + adjective → meaningful (ý nghĩa).
+
+#IV word=fascinate ref="4B XII.1"
+During her early years, Mother Teresa was ______ by stories of missionary life and service.
++ fascinated
+= was + adjective for a person's feeling → fascinated (bị cuốn hút).
+
+#IV word=determine ref="4B XII.2"
+At the age of 18, Agnes was ______ to join the Loreto Sisters of Dublin.
++ determined
+= be determined to V = quyết tâm làm gì.
+
+#IV word=disadvantage ref="4B XII.3"
+She started teaching the ______ children of the slums.
++ disadvantaged
+= the + adjective + children → disadvantaged (thiệt thòi).
+
+#IV word=use ref="4B XII.4"
+Although she had no ______ equipment, she made use of what was available – writing in the dirt.
++ useful
+= Adjective before "equipment" → useful (hữu ích).
+
+#IV word=surround ref="4B XII.5"
+She began visiting the poor and ill in their families in the ______ slums.
++ surrounding
+= the + adjective + slums → surrounding (xung quanh).
+
+#IV word=hope ref="4B XII.6"
+Mother Teresa met many poor people who thought that their lives were ______.
++ hopeless
+= were + adjective; negative meaning → hopeless (vô vọng).
+
+#IV word=die ref="4B XII.7"
+The Missionaries of Charity opened homes for the ______ and refuges for orphans.
++ dying
+= the + adjective = a group of people: the dying (người sắp chết).
+
+#IV word=abandon ref="4B XII.8"
+They also opened refuges for the care and teaching of orphans and ______ children.
++ abandoned
+= Adjective before "children" → abandoned (bị bỏ rơi).
+
+#IV word=age ref="4B XII.9"
+There were also centres for the ______ and street people.
++ aged
++ elderly
+= the aged = người già (the + adjective = a group of people).
+
+#IV word=end ref="4B XII.10"
+Homes for the poor, hospitals, schools – the list of her work is ______.
++ endless
+= is + adjective → endless (kể không hết).
+
+// ---------- U4-5 review (Unit 4 items) ----------
+@src U4-5 review (further practice)
+#II grammar ref="Review Q7"
+People join and volunteer ______ they believe the cause is right, and this is the highest level of motivation.
+- or
++ because
+- so
+- but
+= because = vì (gives the reason).
+
+#II vocab ref="Review Q10"
+As a volunteer, you help our society ______ the needs of people from all walks of life.
+- require
++ meet
+- see
+- catch
+= meet the needs of = đáp ứng nhu cầu của.
+
+@src 500 câu hỏi trắc nghiệm
+#II grammar ref="190"
+The fire ______ out when they were having dinner.
+- breaks
+- was breaking
++ broke
+- has broken
+= Past continuous (having dinner) + when + past simple (the fire broke out).
+
+#XI grammar key=WHILE ref="488"
+Lan was cleaning the house. Her mother was cooking in the kitchen at the same time.
+> While
++ While Lan was cleaning the house, her mother was cooking in the kitchen.
++ While her mother was cooking in the kitchen, Lan was cleaning the house.
+= Two actions in progress at the same time → While + past continuous, past continuous.
