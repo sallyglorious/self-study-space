@@ -1581,3 +1581,51 @@ In 1995, Bob Dylan released the CD-ROM Highway 61 Interactive.
 + In 1995, the CD-ROM Highway 61 Interactive was released by Bob Dylan.
 + In 1995, the CD-ROM Highway 61 Interactive was released.
 = Past simple active → passive: was released (by Bob Dylan).
+
+// Huening Kai (TXT) cloze: the teacher's passage (shared by The Real IELTS), kept word for word; blanks and options by Claude, approved by the teacher (Dec 2026)
+@src Huening Kai cloze
+@ca on
+@group U3-KAI sec=VI title="HUENING KAI (TXT): STRIKING LOOKS AND OUTSTANDING MUSICAL TALENT" source="Shared by The Real IELTS"
+Huening Kai of TXT represents a growing generation of K-pop idols who (1) ______ not only for performance but also for musical involvement. Since debuting in 2019, he (2) ______ attention for his bright vocal tone, stable live singing and ability (3) ______ multiple instruments, including piano, guitar and drums. He has also participated in songwriting and production, earning credits with the Korea Music Copyright Association (KOMCA) at a relatively young age. This accomplishment has (4) ______ his reputation as a musician with (5) ______ rather than merely a commercially successful idol. In addition to his musical abilities, Huening Kai is widely recognised for his mixed Korean-American heritage, which contributes to his distinctive visual appearance and international appeal. Despite (6) ______ the youngest member of TXT, he is frequently praised for his sincerity, emotional expressiveness and hardworking attitude, qualities that have helped him gain a loyal global fanbase and increasing influence within the K-pop industry.
+@end
+#VI grammar group=U3-KAI blank=1
+- recognise
+- are recognising
++ are recognised
+- have recognised
+= Passive voice: the idols are recognised (by other people) = được công nhận. The three active forms give the wrong meaning.
+
+#VI grammar group=U3-KAI blank=2
+- attracted
++ has attracted
+- was attracting
+- had attracted
+= Since + V-ing / a point in time → present perfect: has attracted = đã thu hút (từ lúc ra mắt đến nay).
+
+#VI grammar group=U3-KAI blank=3
++ to play
+- play
+- playing
+- played
+= ability + to V = khả năng làm gì: ability to play.
+
+#VI colloc group=U3-KAI blank=4
+- lengthened
+- tightened
+- widened
++ strengthened
+= strengthen a reputation = củng cố danh tiếng. Lengthen, tighten and widen do not go with "reputation".
+
+#VI nounphrase group=U3-KAI blank=5
+- artistic genuine ambition
++ genuine artistic ambition
+- ambition genuine artistic
+- genuine ambition artistic
+= Adjective order: opinion (genuine) → type (artistic) → noun (ambition) = tham vọng nghệ thuật thực sự.
+
+#VI grammar group=U3-KAI blank=6
+- be
+- to be
++ being
+- been
+= Despite + V-ing: Despite being = mặc dù là.
