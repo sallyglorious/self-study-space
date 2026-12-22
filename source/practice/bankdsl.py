@@ -3,7 +3,7 @@
 @unit 2                      unit for the following items
 @src U2 practice             source label shown in the review sheet
 @ca on|off                   on = answers below were supplied by Claude (no answer in the teacher's file)
-@group KEY sec=VI title="…"  passage text follows (blanks written "(n) ______"), ends with @end
+@group KEY sec=VI title="…" [source="…"]  passage text follows (blanks written "(n) ______"), ends with @end
 #SEC focus k=v …             new question. SEC = II III IV V VI VII VIII XI (site numbering)
    keys: ref=… star  fix="what was changed"  rec (recycled from another exercise type)
          word=cue (IV)  key=KEYWORD (XI)  open (XI: student may self-mark)  blank=n group=KEY (cloze)  unit=n
@@ -38,7 +38,7 @@ def parse(path):
         if s.startswith('@group'):
             close(); parts = shlex.split(s[6:])
             kv = dict(p.split('=', 1) for p in parts[1:])
-            grp = dict(key=parts[0], sec=kv['sec'], title=kv.get('title', ''), text='', source='', src=src, unit=unit, ref=kv.get('ref', ''))
+            grp = dict(key=parts[0], sec=kv['sec'], title=kv.get('title', ''), text='', source=kv.get('source', ''), src=src, unit=unit, ref=kv.get('ref', ''))
             continue
         if s.startswith('#'):
             close(); parts = shlex.split(s[1:])
