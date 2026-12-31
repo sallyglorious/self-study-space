@@ -417,11 +417,10 @@ G(6, T, "Negative forms", """
 | **may, might** | may not, might not | possibly not |
 | **will, would** | will not / won't, wouldn't | not going to happen |
 | **should, ought to** | shouldn't, ought not to | giving advice: not a good idea |
-| **shall** | shall not | asking for advice or suggestions (use with I, we) |
 | **must** | mustn't | not allowed (internal: the speaker decides) |
 | **have to** | don't / doesn't / didn't have to (present: don't / doesn't, past: didn't) | no obligation, optional (external: laws, schedules, bosses, situations) |
 | **need to** | needn't, don't / doesn't / didn't need to (present: don't / doesn't, past: didn't) | not necessary |
-""")
+""", rn="'shall not' row removed (teacher, 31 Dec)")
 G(6, T, "Rules to remember", """
 - Nếu S(A) là people / someone / somebody / no one / nobody hoặc đại từ nhân xưng (I / you / we / they / he / she / it), ta **bỏ "by O"**.
 - Nếu S(A) là no one / nobody, ta **thêm "not"** vào động từ bị động.
