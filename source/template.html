@@ -136,7 +136,7 @@ form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12p
       <button type="button" class="mode" data-mode="review" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="8" width="20" height="16" rx="3"/><path d="M9 4h17a3 3 0 0 1 3 3v13"/></svg><b>Review</b><span>Flashcards for words and phrases, plus short grammar notes.</span></button>
       <button type="button" class="mode" data-mode="practice"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 17l6 6L26 9"/></svg><b>Practice</b><span>Choose question types, get tips and an explanation for every answer.</span></button>
       <button type="button" class="mode" data-mode="game" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="10" width="26" height="14" rx="7"/><path d="M10 14v6M7 17h6"/><circle cx="21" cy="15.5" r="1.4" fill="currentColor"/><circle cx="24" cy="18.5" r="1.4" fill="currentColor"/></svg><b>Game</b><span>Learn while you relax.</span></button>
-      <button type="button" class="mode" data-mode="exam" disabled><em>Coming soon</em><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><b>Exam</b><span>Five full practice tests with a timer.</span></button>
+      <button type="button" class="mode" data-mode="exam"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 10h10M11 15h10M11 20h6"/></svg><b>Exam</b><span>Full practice tests with a timer and a mark at the end.</span></button>
     </div>
   </div>
   <div class="step" id="stepTypes" hidden>
@@ -146,12 +146,17 @@ form.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12p
     <div class="perrow"><span>Questions from each type</span><div class="seg" role="group" aria-label="Questions from each type" id="perPick"><button type="button" data-per="10">10</button><button type="button" data-per="20">20</button><button type="button" data-per="0">All</button></div></div>
     <div class="perrow"><span>Question order</span><div class="seg" role="group" aria-label="Question order" id="ordPick"><button type="button" data-shuf="0">In order</button><button type="button" data-shuf="1">Shuffle</button></div></div>
   </div>
-  <div class="step">
+  <div class="step" id="stepPapers" hidden>
+    <h3><span class="n">2</span><span class="t">Choose a paper</span></h3>
+    <p class="hint">The clock starts only when you press “Start the exam” on the next page.</p>
+    <div class="units" id="paperPick"></div>
+  </div>
+  <div class="step" id="stepUnits">
     <h3><span class="n" id="nUnits">2</span><span class="t">Choose units</span></h3>
     <p class="hint">Pick one or more units, or all of them.</p>
     <div class="units" id="unitPick"></div>
   </div>
-  <div class="step">
+  <div class="step" id="stepAdv">
     <h3><span class="n" id="nAdv">3</span><span class="t">Advanced (optional)</span></h3>
     <p class="hint">Turn this on if you want challenging content too.</p>
     <label class="switch" for="advToggle"><input type="checkbox" id="advToggle"><span><b>Include advanced content</b><small id="advSmall">Adds the sections marked Advanced.</small></span></label>
@@ -486,6 +491,80 @@ body.ref-open{overflow:hidden}
 </div></section>
 
 <style>
+.xbar{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
+.xbar .wrap{display:flex;align-items:center;gap:8px 16px;min-height:60px;flex-wrap:wrap}
+.xbar b.pc{font-family:Lexend,sans-serif;font-size:17px;margin-right:auto}
+.xclock{display:flex;align-items:center;gap:8px;font:700 24px Lexend,sans-serif;font-variant-numeric:tabular-nums;color:var(--hl)}
+.xclock svg{width:22px;height:22px}
+.xclock.low{background:#fff;color:#cf373d;border-radius:999px;padding:2px 14px}
+.xmapbtn{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:none;color:#fff;font-weight:600;font-size:15px}
+.xbar .btn{min-height:44px}
+.xgrid{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:28px;align-items:start;padding-top:24px}
+.xmap{position:sticky;top:84px;border:2px solid var(--line);border-radius:18px;padding:14px;background:var(--bg)}
+.xmap h3{font-size:15px;margin:0 0 10px;color:var(--head)}
+.xmap .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.xmap button{min-height:36px;padding:0;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Lexend,sans-serif}
+.xmap button.on{background:var(--blue-ink);border-color:var(--blue-ink);color:var(--bg)}
+.xmap button.right{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.xmap button.wrong{background:color-mix(in srgb,var(--warn) 12%,var(--bg));border-color:var(--warn);color:var(--warn)}
+.xmap p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.xpart{margin:0 0 40px}
+.xpart>h3{font-size:21px;color:var(--head)}
+.xpart .xin{margin:6px 0 16px;font-weight:600}
+.xpart .xhead{font:700 17px Lexend,sans-serif;margin:0 0 12px}
+.xpart .psg{margin-bottom:18px}
+@media(min-width:861px){.xpart .psg{position:static;max-height:none}}
+.xq{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;padding:16px 0;border-top:1px solid var(--line);scroll-margin-top:84px}
+.xq .no{font:700 17px/1.55 Lexend,sans-serif;color:var(--blue-ink)}
+.xq .st{margin:0 0 10px;font-size:17px;line-height:1.55}
+.xq .qlines{margin-bottom:12px}
+.xo{display:grid;gap:8px;grid-template-columns:1fr}
+.xo.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.xo.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.xo label{position:relative;display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:46px;border-radius:12px;border:2px solid var(--line);cursor:pointer;line-height:1.35}
+.xo input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.xo i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;font:normal 700 13px Lexend,sans-serif}
+.xo label:hover{border-color:var(--blue-ink)}
+.xo label:has(:checked){border-color:var(--blue-ink);background:var(--soft)}
+.xo label:has(:checked) i{background:var(--blue-ink);color:var(--bg)}
+.xo label:has(:focus-visible){outline:3px solid var(--hl);outline-offset:2px}
+.xres .xo label,.xres .xo input{cursor:default}
+.xres .xo label{border-color:var(--line);background:none}
+.xres .xo label.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.xres .xo label.right i{background:var(--ok);color:var(--on-ok)}
+.xres .xo label.wrong{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--bg))}.xres .xo label.wrong i{background:var(--warn);color:var(--bg)}
+.xw{width:100%;max-width:420px;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:9px 14px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+textarea.xw{max-width:none;min-height:74px;resize:vertical;display:block}
+.xw:focus{outline:none;border-color:var(--blue-ink)}
+.xw::placeholder{color:var(--muted)}
+.xq .prompt{margin:0 0 8px}
+.xq .yours{margin:0 0 6px}.xq .yours s{text-decoration-color:var(--warn);text-decoration-thickness:2px}
+.xq .corr{margin:0;font-weight:600;color:var(--ok)}
+.xq .none{margin:0 0 8px;color:var(--warn);font-weight:600;font-size:15px}
+.xaudio audio,.xaudio iframe{display:block;width:100%;max-width:560px;border:0;margin:0 0 16px}.xaudio iframe{height:90px;border-radius:12px}
+.xrules{margin:14px 0 22px;padding-left:20px}.xrules li{margin:6px 0}
+#paperPick{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.xerr{color:var(--warn);font-weight:600;margin:12px 0 0}
+.xmark{font-family:Lexend,sans-serif;font-weight:700;font-size:clamp(48px,9vw,76px);line-height:1;color:var(--blue-ink)}
+.xmark small{font-size:.4em;color:var(--muted);font-weight:500}
+.xfact{margin:10px 0 4px;font-size:17px}
+.xdlg{border:0;border-radius:18px;padding:24px;width:min(460px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.xdlg::backdrop{background:rgba(13,19,48,.55)}
+.xdlg h2{font-size:22px;color:var(--head)}
+.xdlg p{margin:10px 0 0}
+.xdlg .go-row{margin-top:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){
+  .xgrid{grid-template-columns:minmax(0,1fr);padding-top:16px}
+  .xmap{display:none;position:fixed;top:auto;left:12px;right:12px;bottom:12px;z-index:30;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  .xmap.open{display:block}.xmap .g{grid-template-columns:repeat(10,1fr);gap:5px}
+}
+@media(min-width:901px){.xmapbtn{display:none}}
+@media(max-width:600px){.xo.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.xo.c2{grid-template-columns:1fr}.xq{grid-template-columns:28px minmax(0,1fr);gap:0 6px}.xbar .wrap{padding-block:8px;gap:8px 10px}.xbar b.pc{font-size:15px}.xbar b.pc span{display:none}.xbar .wrap{flex-wrap:nowrap}.xbar .btn,.xmapbtn{white-space:nowrap}.xclock{font-size:20px}.xbar .btn{padding:0 16px}.xmapbtn{padding:0 10px;font-size:14px}}
+</style>
+<section id="v-exam" hidden><div id="examArea"></div><p class="vh" id="xLive" aria-live="assertive"></p></section>
+<dialog id="xDlg" class="xdlg" aria-labelledby="xDlgT"><h2 id="xDlgT">Hand in your paper?</h2><p id="xDlgP"></p>
+  <div class="go-row"><button type="button" class="btn" id="xYes">Hand in now</button><button type="button" class="btn ghost" id="xNo">Keep working</button></div></dialog>
+
+<style>
 .foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:22px}
 </style>
 <footer class="foot"><div class="wrap">Self-Study Space · Global Success 10 · Units 2–6</div></footer>
@@ -581,7 +660,7 @@ function renderWho() {
 $('#changeName').addEventListener('click', () => {
   if (cur === 'vocab' || cur === 'phrases') noteDeck(); sync();
   $('#inName').value = ''; $('#inEmail').value = '';
-  S.student = null; saveS(); renderWho(); go('start');
+  S.student = null; saveS(); loadX(); renderWho(); go('start');
 });
 
 /* ---------- start ---------- */
@@ -602,13 +681,16 @@ $('#joinForm').addEventListener('submit', async e => {
   if (!res) { err('Could not connect. Check your internet and try again.'); return; }
   if (res.closed) { err('The class list is not connected yet. Please try again later.'); return; }
   if (!res.ok) { err('This email is not on the class list. Check the spelling, or ask your teacher to add it.'); $('#inEmail').focus(); return; }
-  S.student = { name, email, cls: res.cls || '' }; saveS(); loadP(); mergeServer(res.progress); renderWho(); go('setup');
+  S.student = { name, email, cls: res.cls || '' }; saveS(); loadP(); loadX(); mergeServer(res.progress); renderWho(); go('setup');
 });
 
 /* ---------- setup ---------- */
 const countFor = n => C.vocab.filter(r => r.units.includes(n)).length + C.phrases.filter(r => r.units.includes(n)).length;
 function renderSetup() {
-  const prac = S.mode === 'practice';
+  const prac = S.mode === 'practice', exam = S.mode === 'exam';
+  $('#stepPapers').hidden = !exam; $('#stepUnits').hidden = $('#stepAdv').hidden = exam;
+  $('#goMode').textContent = 'Start';
+  if (exam) { $('#stepTypes').hidden = true; $$('#modePick .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode)); renderPapers(); return; }
   if (!S.secs) S.secs = [];   // students tick the types they want (tapping a card ticks it and shows its tips)
   $('#stepTypes').hidden = !prac;
   S.secs = S.secs.filter(id => SEC_AVAIL().includes(id));
@@ -671,7 +753,7 @@ $('#perPick').addEventListener('click', e => { const b = e.target.closest('butto
 $('#ordPick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.shuf = !!+b.dataset.shuf; saveS(); renderSetup(); });
 $('#modePick').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.disabled) return; S.mode = b.dataset.mode; saveS(); renderSetup(); });
 $('#advToggle').addEventListener('change', e => { S.adv = e.target.checked; saveS(); renderSetup(); });
-$('#goMode').addEventListener('click', () => { if (S.mode === 'practice') { buildPractice(); } go(S.mode); });
+$('#goMode').addEventListener('click', () => { if (S.mode === 'practice') { buildPractice(); } if (S.mode === 'exam' && !X.cur) { X.res = null; saveX(); } go(S.mode); });
 
 /* ---------- review hub ---------- */
 function renderReview() {
@@ -1084,8 +1166,184 @@ document.addEventListener('keydown', e => {
   if (k >= 0) answer(q, k);
 });
 
+/* ---------- exam ----------
+   Papers come from the teacher's Apps Script after the email check, without their answer keys.
+   The script starts the clock, marks the paper and returns the correct answers. */
+const X = { list: null, err: '', pick: null, cur: null, res: null, last: {}, sending: false, fail: '', opening: false, said: {} };
+const exKey = () => KEY + '.ex.' + slug(S.student);
+const loadX = () => { const d = S.student ? store.get(exKey(), {}) : {}; X.cur = d.cur || null; X.res = d.res || null; X.last = d.last || {}; X.list = null; X.pick = null; X.fail = ''; X.sending = false; X.said = {}; };
+const saveX = () => { if (S.student) store.set(exKey(), { cur: X.cur, res: X.res, last: X.last }); };
+loadX();
+async function api(action, data) {
+  const r = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(Object.assign({ action, email: S.student.email, name: S.student.name }, data)) });
+  return r.json();
+}
+const leftMs = () => X.cur ? Math.max(0, X.cur.endsAt - Date.now()) : 0;
+const clockTxt = ms => { const s = Math.ceil(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const examQs = p => p.parts.flatMap(x => x.qs);
+const doneN = () => examQs(X.cur.paper).filter(q => String(X.cur.ans[q.n] || '').trim()).length;
+
+function loadPapers() {
+  if (X.loading) return;
+  if (!ENDPOINT) { X.err = 'Exam mode works on the live website only.'; return; }
+  X.loading = true; X.err = '';
+  api('exams').then(r => { if (r && r.ok) { X.list = r.papers; if (!r.papers.length) X.err = 'There are no exam papers yet. Please check again later.'; } else X.err = r && r.error ? 'The exam papers aren’t ready yet. Please check again later.' : 'This email is not on the class list. Ask your teacher to add it.'; })
+    .catch(() => { X.err = 'Could not load the exam papers. Check your internet and try again.'; })
+    .finally(() => { X.loading = false; if (cur === 'setup' && S.mode === 'exam') renderSetup(); });
+}
+function renderPapers() {
+  if (!X.list && !X.err) loadPapers();
+  if (X.cur) X.pick = X.cur.code;   // one paper at a time
+  else if (X.list && X.list.length && !X.list.some(p => p.code === X.pick)) X.pick = X.list[0].code;
+  $('#paperPick').innerHTML = X.list && X.list.length ? X.list.map(p => {
+    const on = X.cur && X.cur.code === p.code, l = X.last[p.code];
+    return `<button type="button" class="unit" data-code="${esc(p.code)}" aria-pressed="${p.code === X.pick}"${X.cur && !on ? ' disabled' : ''}><b>Paper ${esc(p.code)}</b><small>${esc(p.title)}</small><small>${p.count} questions · ${p.minutes} minutes${on ? ' · in progress' : l ? ` · last mark ${l.mark}/10` : ''}</small></button>`;
+  }).join('') : `<p class="hint">${X.err ? esc(X.err) + (ENDPOINT ? ' <button type="button" class="link inl" id="paperRetry">Try again</button>' : '') : 'Loading the papers…'}</p>`;
+  const p = X.list && X.list.find(x => x.code === X.pick);
+  $('#goMode').disabled = !p; $('#goMode').textContent = p && X.cur && X.cur.code === p.code ? 'Continue' : 'Next';
+  $('#setupMsg').textContent = p ? 'Paper ' + p.code + ' · ' + p.minutes + ' minutes' : '';
+}
+$('#paperPick').addEventListener('click', e => {
+  if (e.target.closest('#paperRetry')) { X.err = ''; X.list = null; renderSetup(); return; }
+  const b = e.target.closest('[data-code]'); if (b) { X.pick = b.dataset.code; renderSetup(); }
+});
+
+const blankTxt = t => fmt(t.replace(/_{4,}/g, '______'));
+function optsHTML(q, ans, item) {
+  const L = 'ABCD', w = Math.max(...q.opts.map(o => o.length)), c = w <= 15 ? 'c4' : w <= 40 ? 'c2' : '';
+  return `<div class="xo ${c}" role="radiogroup" aria-label="Question ${q.n}">${q.opts.map((o, k) => {
+    const v = L[k], cls = item ? (v === item.ans ? 'right' : v === ans ? 'wrong' : '') : '';
+    return `<label class="${cls}"><input type="radio" name="xq${q.n}" value="${v}"${ans === v ? ' checked' : ''}${item ? ' disabled' : ''}><i>${v}</i><span>${esc(o)}</span></label>`;
+  }).join('')}</div>`;
+}
+function examQ(q, ans, item) {
+  let h = '';
+  if (q.lines) h += `<div class="qlines">${q.lines.map((l, k) => `<div><b>${'abcdef'[k]}.</b> ${fmt(l)}</div>`).join('')}</div>`;
+  else if (q.stem) h += `<p class="st">${blankTxt(q.stem)}${q.word ? ` <span class="kw">${esc(q.word)}</span>` : ''}</p>`;
+  if (q.prompt) h += `<p class="prompt">→ ${esc(q.prompt)} …</p>`;
+  if (item && !String(ans || '').trim()) h += '<p class="none">You left this blank.</p>';
+  if (!q.kind) h += optsHTML(q, ans, item);
+  else if (item) h += (String(ans || '').trim() ? `<p class="yours">Your answer: ${item.ok ? `<b>${esc(ans)}</b> ✓` : `<s>${esc(ans)}</s>`}</p>` : '') + (item.ok ? '' : `<p class="corr">Correct answer: ${esc(item.ans)}</p>`);
+  else h += q.kind === 'rewrite' ? `<textarea class="xw" data-n="${q.n}" rows="2" maxlength="300" spellcheck="false" autocapitalize="off" placeholder="Type the rest of the sentence" aria-label="Question ${q.n}">${esc(ans || '')}</textarea>`
+    : `<input class="xw" data-n="${q.n}" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type your answer" aria-label="Question ${q.n}" value="${esc(ans || '')}">`;
+  return `<div class="xq" id="xq${q.n}"><div class="no">${q.n}</div><div>${h}</div></div>`;
+}
+const gapTxt = (n, v) => v ? `(${n}) <b class="fill">${esc(v)}</b>` : `(${n}) ______`;
+const optOf = (q, v) => v ? q.opts['ABCD'.indexOf(v)] : '';
+function audioHTML(url) {
+  const id = (String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/) || [])[1];
+  if (id) return `<div class="xaudio"><iframe src="https://drive.google.com/file/d/${id}/preview" title="Listening recording" allow="autoplay"></iframe></div>`;
+  return /^https:\/\//.test(url) ? `<div class="xaudio"><audio controls preload="metadata" src="${esc(url)}"></audio></div>` : '';
+}
+function paperHTML(p, ans, items) {
+  return p.parts.map(x => {
+    let psg = '';
+    if (x.text) psg = `<div class="psg"><div class="ptx">${x.text.split(/\n\s*\n/).map(t => `<p>${blankTxt(t).replace(/\((\d+)\) ______/g, (m, n) => { const q = x.qs.find(o => o.n === +n); return q ? `<span data-gap="${n}">${gapTxt(n, optOf(q, items ? items[n].ans : ans[n]))}</span>` : m; })}</p>`).join('')}</div></div>`;
+    return `<section class="xpart"><h3>${esc(x.title)}</h3><p class="xin">${fmt(x.instr)}</p>${x.audio ? audioHTML(x.audio) : ''}${x.head ? `<p class="xhead">${esc(x.head)}</p>` : ''}${psg}${x.qs.map(q => examQ(q, ans[q.n], items && items[q.n])).join('')}</section>`;
+  }).join('');
+}
+const mapHTML = (p, cls) => `<aside class="xmap" id="xMap" aria-label="Question list"><h3>Questions</h3><div class="g">${examQs(p).map(q => `<button type="button" data-q="${q.n}" class="${cls(q)}">${q.n}</button>`).join('')}</div>`;
+const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3 2M9 2h6"/></svg>';
+
+function renderExam() {
+  const A = $('#examArea');
+  if (X.cur) {
+    const p = X.cur.paper;
+    A.innerHTML = `<div class="xbar"><div class="wrap"><b class="pc"><span>Paper </span>${esc(p.code)}</b><span class="xclock" id="xClock" role="timer">${CLOCK}<span></span></span><button type="button" class="xmapbtn" id="xMapBtn" aria-expanded="false"></button><button type="button" class="btn y" id="xSubmit">Hand in</button></div></div>
+      <div class="wrap page" style="padding-top:0"><p class="xerr" id="xErr" role="alert" hidden></p><div class="xgrid"><div id="xPaper">${paperHTML(p, X.cur.ans)}<button type="button" class="btn" id="xSubmit2">Hand in my paper</button></div>${mapHTML(p, q => String(X.cur.ans[q.n] || '').trim() ? 'on' : '')}<p id="xLeftN"></p></aside></div></div>`;
+    paintExam(); tick(); return;
+  }
+  if (X.res) return renderResult(A);
+  const p = X.list && X.list.find(x => x.code === X.pick);
+  if (!p) { go('setup'); return; }
+  const l = X.last[p.code];
+  A.innerHTML = `<div class="wrap page"><div class="crumbs"><a href="#setup">Choose another paper</a></div><div class="intro"><div class="big">${esc(p.code)}</div><h3>${esc(p.title)}</h3><p class="meta">${esc(p.name)} · ${p.count} questions · ${p.minutes} minutes${l ? ` · your last mark: ${l.mark}/10` : ''}</p>
+    <ul class="xrules"><li>You have <b>${p.minutes} minutes</b>. The clock starts when you press the button.</li><li>The clock keeps running if you refresh or leave the page.</li><li>Your answers are saved on this device as you go.</li><li>When the time is up, your paper is handed in for you.</li><li>You see your mark and the correct answers as soon as you hand in.</li></ul>
+    <button type="button" class="btn" id="xStart">Start the exam</button><p class="xerr" id="xErr" role="alert" hidden></p></div></div>`;
+}
+function paintExam() {   // small updates only, so typing is never interrupted
+  if (!X.cur || !$('#xLeftN')) return;
+  const total = examQs(X.cur.paper).length, n = doneN();
+  $('#xMapBtn').textContent = `${n}/${total} done`; $('#xLeftN').textContent = `${n} of ${total} answered`;
+  $$('#xMap [data-q]').forEach(b => b.classList.toggle('on', !!String(X.cur.ans[b.dataset.q] || '').trim()));
+  const er = $('#xErr'); er.hidden = !X.fail; er.innerHTML = X.fail ? esc(X.fail) + ' <button type="button" class="link inl" id="xAgain">Try again</button>' : '';
+  $$('#xSubmit,#xSubmit2').forEach(b => { b.disabled = X.sending; });
+  $('#xSubmit').textContent = X.sending ? 'Sending…' : 'Hand in';
+  if (X.sending || leftMs() <= 0) $$('#xPaper input,#xPaper textarea').forEach(i => { i.disabled = true; });
+  else $$('#xPaper :disabled').forEach(i => { i.disabled = false; });
+}
+function setAns(n, v) {
+  if (!X.cur || X.sending || leftMs() <= 0) return;
+  X.cur.ans[n] = v; saveX(); paintExam();
+  const g = $(`[data-gap="${n}"]`); if (g) g.innerHTML = gapTxt(n, optOf(examQs(X.cur.paper).find(q => q.n === +n), v));
+}
+function tick() {
+  if (!X.cur) return;
+  const ms = leftMs(), c = $('#xClock');
+  if (cur === 'exam' && c) { c.lastElementChild.textContent = clockTxt(ms); c.classList.toggle('low', ms <= 300000); }
+  for (const m of [10, 5, 1]) if (ms <= m * 60000 && ms > (m - 1) * 60000 && !X.said[m]) { X.said[m] = 1; $('#xLive').textContent = `${m} minute${m > 1 ? 's' : ''} left`; }
+  if (ms <= 0 && !X.sending && Date.now() > (X.retryAt || 0)) sendExam(true);
+}
+setInterval(tick, 500);
+async function startExam() {
+  if (X.opening) return;
+  X.opening = true; const b = $('#xStart'), er = $('#xErr'); b.disabled = true; b.textContent = 'Opening…'; er.hidden = true;
+  let r; try { r = await api('exam', { code: X.pick }); } catch { r = null; }
+  X.opening = false;
+  if (r && r.ok) {
+    X.cur = { code: r.paper.code, id: r.attempt, paper: r.paper, endsAt: Date.now() + r.left * 1000, ans: {} };
+    X.res = null; X.fail = ''; X.said = {}; X.retryAt = 0; saveX(); renderExam(); window.scrollTo(0, 0); return;
+  }
+  b.disabled = false; b.textContent = 'Start the exam'; er.hidden = false;
+  er.textContent = r ? 'This paper isn’t ready yet. Please ask your teacher.' : 'Could not connect. Check your internet and try again.';
+}
+async function sendExam(auto) {
+  if (!X.cur || X.sending) return;
+  const c = X.cur; X.sending = true; X.fail = ''; paintExam();
+  let r; try { r = await api('submit', { code: c.code, attempt: c.id, answers: c.ans }); } catch { r = null; }
+  X.sending = false;
+  if (X.cur !== c) return;
+  if (!r || !r.ok) {
+    X.retryAt = Date.now() + 15000;
+    X.fail = 'Your paper hasn’t been sent yet. Your answers are safe on this device.'; paintExam(); return;
+  }
+  X.res = { code: c.code, paper: c.paper, ans: c.ans, r, auto: !!auto }; X.cur = null;
+  X.last[c.code] = { mark: r.mark, right: r.right, total: r.total }; saveX();
+  if ($('#xDlg').open) $('#xDlg').close();
+  if (auto) $('#xLive').textContent = 'Time is up. Your paper has been handed in.';
+  if (cur === 'exam') { renderExam(); window.scrollTo(0, 0); }
+}
+function renderResult(A) {
+  const { paper: p, ans, r, auto } = X.res;
+  A.innerHTML = `<div class="wrap page xres"><div class="crumbs"><a href="#setup">Choose a paper</a></div>
+    <div class="intro"><h3>Paper ${esc(p.code)}: ${auto ? 'time is up' : 'handed in'}</h3>${auto ? '<p class="meta">Your answers were handed in automatically.</p>' : ''}
+      <div class="xmark">${r.mark}<small> / 10</small></div><p class="xfact"><b>${r.right}</b> of ${r.total} questions correct${r.used ? ` · ${r.used} minute${r.used > 1 ? 's' : ''} used` : ''}</p>
+      <div class="scroll"><table class="sumtab"><thead><tr><th>Part</th><th>Correct</th></tr></thead><tbody>${r.parts.map(x => `<tr><td>${esc(x.title)}</td><td>${x.right}/${x.total}</td></tr>`).join('')}</tbody></table></div>
+      <p class="meta">Your teacher can see your mark and your written answers.</p>
+      <div class="go-row"><button type="button" class="btn" id="xRedo">Take this paper again</button><a class="btn ghost" href="#setup">Choose a paper</a></div></div>
+    <h2 style="margin-top:48px">Check your answers</h2>
+    <div class="xgrid"><div id="xPaper">${paperHTML(p, ans, r.items)}</div>${mapHTML(p, q => r.items[q.n].ok ? 'right' : 'wrong')}<p>Green is correct. Red is wrong or blank.</p></aside></div></div>`;
+}
+$('#examArea').addEventListener('change', e => { if (e.target.type === 'radio') setAns(e.target.name.slice(2), e.target.value); });
+$('#examArea').addEventListener('input', e => { if (e.target.matches('.xw')) setAns(e.target.dataset.n, e.target.value); });
+$('#examArea').addEventListener('click', e => {
+  const t = e.target, q = t.closest('[data-q]');
+  if (q) { $('#xMap').classList.remove('open'); $('#xMapBtn')?.setAttribute('aria-expanded', 'false'); $('#xq' + q.dataset.q).scrollIntoView({ block: 'start' }); $('#xq' + q.dataset.q + ' :is(input,textarea):not(:disabled)')?.focus({ preventScroll: true }); return; }
+  if (t.closest('#xMapBtn')) { const o = $('#xMap').classList.toggle('open'); $('#xMapBtn').setAttribute('aria-expanded', o); return; }
+  if (t.closest('#xStart')) { startExam(); return; }
+  if (t.closest('#xAgain')) { sendExam(leftMs() <= 0); return; }
+  if (t.closest('#xRedo')) { X.pick = X.res.code; X.res = null; saveX(); if (X.list) renderExam(); else { S.mode = 'exam'; saveS(); go('setup'); } window.scrollTo(0, 0); return; }
+  if (t.closest('#xSubmit,#xSubmit2')) {
+    const miss = examQs(X.cur.paper).filter(o => !String(X.cur.ans[o.n] || '').trim()).map(o => o.n);
+    $('#xDlgP').textContent = miss.length ? `You haven’t answered ${miss.length === 1 ? 'question' : miss.length + ' questions:'} ${miss.length > 12 ? miss.slice(0, 12).join(', ') + '…' : miss.join(', ')}. You can’t change anything after you hand in.` : 'You’ve answered every question. You can’t change anything after you hand in.';
+    $('#xDlg').showModal();
+  }
+});
+$('#xYes').addEventListener('click', () => { $('#xDlg').close(); sendExam(false); });
+$('#xNo').addEventListener('click', () => $('#xDlg').close());
+
 /* ---------- routing ---------- */
-const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar', practice: 'v-practice' };
+const VIEWS = { start: 'v-start', setup: 'v-setup', review: 'v-review', vocab: 'v-cards', phrases: 'v-cards', grammar: 'v-grammar', practice: 'v-practice', exam: 'v-exam' };
 let cur = null;
 function go(name) { if (location.hash !== '#' + name) location.hash = name; else show(); }
 function show() {
@@ -1109,6 +1367,7 @@ function show() {
   }
   if (name === 'grammar') renderGrammar();
   if (name === 'practice') renderPractice();
+  if (name === 'exam') renderExam();
   if (prev !== name) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', show);
@@ -1118,7 +1377,7 @@ window.claude?.hot?.snapshot?.(() => ({ i: D.i, kind: D.kind, ids: D.ids, shuffl
 function start(data) {
   if (data && data.ids) { Object.assign(D, { shuffle: data.shuffle, onlyLearn: data.onlyLearn }); restoring = { i: data.i }; }
   renderWho(); show();
-  if (S.student && ENDPOINT) checkEmail(S.student.email).then(r => { if (r && r.ok === false) { S.student = null; saveS(); renderWho(); go('start'); } else if (r && r.ok) { mergeServer(r.progress); if (cur === 'review') renderReview(); } }).catch(() => {});
+  if (S.student && ENDPOINT) checkEmail(S.student.email).then(r => { if (r && r.ok === false) { S.student = null; saveS(); loadX(); renderWho(); go('start'); } else if (r && r.ok) { mergeServer(r.progress); if (cur === 'review') renderReview(); } }).catch(() => {});
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
 }
