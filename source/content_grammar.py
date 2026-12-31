@@ -406,7 +406,7 @@ G(6, T, "Modals and their uses", """
 """, rn="Hexagon diagram on page 1 rewritten as a table")
 G(6, T, "From active to passive", """
 @diagram passive-modals
-""", rn="Arrow diagram on page 2, redrawn in source/diagrams/passive-modals.html")
+""", rn="Arrow diagram on page 2, redrawn in source/diagrams/passive-modals.html; V1 written as V0 to match the other units (teacher, 31 Dec)")
 G(6, T, "Negative forms", """
 `S + negative modal + be + V3/ed`
 | Modal | Negative form | Meaning |
