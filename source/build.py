@@ -9,6 +9,7 @@ UNITS = [
     dict(n=3, title="Music"),
     dict(n=4, title="For a Better Community"),
     dict(n=5, title="Inventions"),
+    dict(n=6, title="Gender Equality"),
 ]
 
 def assign_ids(rows, prefix):
@@ -39,6 +40,7 @@ content = dict(
     phrases=public([r for r in PHRASES if not r["hidden"]], ["id", "unit", "units", "phrase", "meaning", "example", "level"]),
     grammar=public(GRAMMAR, ["id", "unit", "units", "topic", "heading", "content", "level"]),
     practice=load_practice(),
+    diagrams={os.path.splitext(f)[0]: open(f"diagrams/{f}", encoding="utf-8").read().replace("\n", "") for f in sorted(os.listdir("diagrams"))},
 )
 
 if __name__ == "__main__":

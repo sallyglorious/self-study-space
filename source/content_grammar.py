@@ -1,9 +1,11 @@
-# Grammar notes, Units 2-5. One entry = one section of a topic.
+# Grammar notes, Units 2-6. One entry = one section of a topic.
 # Mini-markup used in "content":
 #   - text      bullet            * text   compact list (shown in columns)
 #   | a | b |   table row (first row = header)
 #   E.g.: ...   example           → ...    follow-on example / result
 #   > text      highlighted note  `...`    formula      **...** bold
+#   !!...!!     important point (red)
+#   @diagram x  the diagram in diagrams/x.html
 #   any other line = paragraph
 
 GRAMMAR = []
@@ -390,3 +392,48 @@ E.g.: My parents **encourage me to study** abroad.
 E.g.: I **need to wash** my car.
 E.g.: My car **needs washing**. (= needs to be washed)
 """)
+
+# ---------------- UNIT 6 ----------------
+T = "Passive voice with modals"
+G(6, T, "Modals and their uses", """
+| Modal | Use | Example |
+| **can / could** | ability, possibility | Women **can be trained** as pilots. |
+| **may / might** | possibility | More women **may be elected** this year. |
+| **must / have to** | obligation, responsibility | Helmets **must be worn** on motorbikes. |
+| **need to** | necessity | Everyone's voice **needs to be heard**. |
+| **should / ought to / shall** | advice | Housework **should be shared** equally. |
+| **will / would** | future | More schools **will be built** for girls. |
+""", rn="Hexagon diagram on page 1 rewritten as a table")
+G(6, T, "From active to passive", """
+@diagram passive-modals
+""", rn="Arrow diagram on page 2, redrawn in source/diagrams/passive-modals.html; V1 written as V0 to match the other units (teacher, 31 Dec)")
+G(6, T, "Negative forms", """
+`S + negative modal + be + V3/ed`
+| Modal | Negative form | Meaning |
+| **can, could** | cannot / can't, couldn't | not able, not possible |
+| **may, might** | may not, might not | possibly not |
+| **will, would** | will not / won't, wouldn't | not going to happen |
+| **should, ought to** | shouldn't, ought not to | giving advice: not a good idea |
+| **must** | mustn't | not allowed (internal: the speaker decides) |
+| **have to** | don't / doesn't / didn't have to | no obligation, optional (external: laws, schedules, bosses, situations) |
+| **need to** | needn't, don't / doesn't / didn't need to | not necessary |
+""", rn="'shall not' row and the (present…, past…) notes removed (teacher, 31 Dec)")
+G(6, T, "Rules to remember", """
+- Nếu S(A) là people / someone / somebody / no one / nobody hoặc đại từ nhân xưng (I / you / we / they / he / she / it), ta !!bỏ "by O"!!.
+- Nếu S(A) là no one / nobody, ta !!thêm "not"!! vào động từ bị động.
+E.g.: !!No!! one should treat girls unfairly.
+→ Girls **should** !!not!! **be treated** unfairly.
+- Với **động từ có 2 tân ngữ** (e.g., give, send, offer, provide…), nếu O(thing) trở thành chủ ngữ, ta cần !!thêm giới từ!! (thường là !!to!! hoặc !!for!!) trước O(person).
+E.g.: Companies must offer women equal pay.
+→ Equal pay **must be offered** !!to!! women by companies.
+→ Women **must be offered** equal pay by companies.
+""")
+G(6, T, "Common phrases and their modals", """
+| Common phrases | Corresponding modals |
+| `It is possible to + V0` `be able to + V0` `be capable of + Ving` | can / could |
+| `Perhaps…,` `Maybe…,` `It is possible that…` | may / might / could |
+| `It is necessary to + V0` `be required/obliged to + V0` `It is mandatory/compulsory + to V0` | must / have to |
+| `It is necessary to + V0` | need to |
+| `It is not necessary to + V0` `There is no need to + V0` | don't have to / needn't |
+| `It is a good idea to + V0` `It is advisable to + V0` `be supposed to + V0` `had better + V0` | should / ought to |
+""", rn="'needn't to' corrected to 'needn't' (needn't + V0, no 'to')")

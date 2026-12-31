@@ -1,4 +1,4 @@
-# Vocabulary flashcards for Global Success 10, Units 2-5
+# Vocabulary flashcards for Global Success 10, Units 2-6
 # One entry = one flashcard. family/notes are multi-line text.
 # Family line format: "word (pos) /ipa/ – meaning"
 
@@ -45,7 +45,10 @@ electrical appliances, electrical engineer
 electric vehicle (EV)""", rn="Merged with WORD FORM #8 (electric)")
 V(2, "emission", "n", "/ɪˈmɪʃən/", "sự thải ra, khí thải", family="emit (v) – phát ra, toả ra",
   notes="carbon/greenhouse gas emissions", rn="Merged with WORD FORM #9 (emit)")
-V(2, "encourage", "v", "/ɪnˈkʌrɪdʒ/", "khuyến khích, động viên")
+V((2, 6), "encourage", "v", "/ɪnˈkʌrɪdʒ/", "khuyến khích, động viên", family="""
+discourage (v) – làm nản lòng
+encouragement (n) /ɪnˈkʌrɪdʒmənt/ – sự khuyến khích
+discouragement (n) – sự làm nản lòng""", rn="Shared card for Units 2 and 6; word family from the Unit 6 file")
 V(2, "energy", "n", "/ˈenədʒi/", "năng lượng", notes="energy bill")
 V(2, "estimate", "v", "/ˈestɪmeɪt/", "ước tính, ước lượng", notes="""
 estimate sth at sth – ước tính cái gì ở mức nào
@@ -344,13 +347,13 @@ communicative (a) /kəˈmjuːnəkətɪv/ – hoạt ngôn, có khả năng giao 
 V(5, "display", "v, n", "/dɪˈspleɪ/", "hiển thị")
 V(5, "drive", "v", "/draɪv/", "lái", family="driverless (a) /ˈdraɪvələs/ – không người lái")
 V(5, "e-reader", "n", "/ˈiː riːdə(r)/", "thiết bị đọc sách điện tử")
-V(5, "education", "n", "/ˌedʒəˈkeɪʃən/", "giáo dục", family="""
+V((5, 6), "education", "n", "/ˌedʒəˈkeɪʃən/", "giáo dục", family="""
 educate (v) /ˈedʒukeɪt/ – giáo dục, dạy dỗ
 educational (a) /ˌedʒəˈkeɪʃənəl/ – thuộc giáo dục
 educative (a) /ˈedʒəkeɪtɪv/ – có tính giáo dục
-educated (a) /ˈedʒəkeɪtɪd/ – được đào tạo, có học thức""", notes="""
+educated (a) ≠ uneducated (a) /ˈedʒəkeɪtɪd/ – được đào tạo, có học thức ≠ thất học""", notes="""
 educational apps/games
-educated people""", rn="IPA format tidied")
+educated people""", rn="IPA format tidied. Shared card for Units 5 and 6 (Unit 6 'educate'); 'uneducated' from the Unit 6 file")
 V(5, "emotion", "n", "/ɪˈməʊʃən/", "cảm xúc", family="""
 emotional (a) /ɪˈməʊʃənəl/ – thuộc về cảm xúc, xúc động
 unemotional (a) /ˌʌnɪˈməʊʃənəl/ – not showing your feelings
@@ -396,3 +399,57 @@ valuable (a) /ˈvæljəbəl/ – có giá trị cao, quan trọng
 valueless (a) /ˈvæljuːləs/ – không có giá trị
 invaluable (a) /ɪnˈvæljuəbl/ – vô giá""", notes="value of/to", rn="IPA format tidied")
 V(5, "wipe away", "phr v", "/waɪp əˈweɪ/", "tẩy, lau sạch")
+
+# ---------------- UNIT 6 ----------------
+# "encourage" is a shared card in Unit 2; "educate / education" is a shared card in Unit 5.
+V(6, "Air Force", "n", "/ˈeə fɔːs/", "lực lượng không quân")
+V(6, "airline pilot", "n", "/ˈeəlaɪn ˌpaɪlət/", "phi công", notes="aero- (tiền tố) – thuộc hàng không")
+V(6, "child marriage", "n", "/ˈtʃaɪld ˌmærɪdʒ/", "tảo hôn")
+V(6, "cosmonaut", "n", "/ˈkɒzmənɔːt/", "phi hành gia (Liên Xô / Nga)", family="""
+cosmic (a) /ˈkɒzmɪk/ – (thuộc) vũ trụ
+cosmos (n) /ˈkɒzmɒs/ – vũ trụ
+= astronaut (n) /ˈæstrənɔːt/ – phi hành gia (nói chung / châu Âu)
+= taikonaut (n) /ˈtaɪkənɔːt/ – phi hành gia (Trung Quốc)""", rn="IPA was blank for this row: added by Claude – please check")
+V(6, "decide", "v", "/dɪˈsaɪd/", "quyết định", family="""
+decision (n) /dɪˈsɪʒn/ – sự quyết định, quyết định
+decision-making (n) /dɪˈsɪʒn ˌmeɪkɪŋ/ – việc ra quyết định
+decisive (a) ≠ indecisive (a) /dɪˈsaɪsɪv/ ≠ /ˌɪndɪˈsaɪsɪv/ – quyết đoán ≠ thiếu quyết đoán""",
+  notes="make / reach a decision – đưa ra quyết định")
+V(6, "discriminate", "v", "/dɪˈskrɪmɪneɪt/", "phân biệt đối xử (với ai)", family="""
+discrimination (n) /dɪˌskrɪmɪˈneɪʃn/ – sự phân biệt đối xử
+discriminatory (a) /dɪˈskrɪmɪnətəri/ – mang tính phân biệt đối xử""", notes="discriminate against sb")
+V(6, "dream", "n, v", "/driːm/", "giấc mơ, ước mơ; mơ ước (làm) điều gì", notes="dream of/about (doing) sth")
+V(6, "equal ≠ unequal", "a", "/ˈiːkwəl/", "bình đẳng, ngang bằng ≠ không bình đẳng", family="""
+equally (adv) ≠ unequally (adv) /ˈiːkwəli/ – một cách bình đẳng, như nhau
+equality (n) ≠ inequality (n) /iˈkwɒləti/ – sự bình đẳng ≠ sự bất bình đẳng""")
+V(6, "Football Association (FA)", "n", "/ˈfʊtbɔːl əˌsəʊsiˈeɪʃn/", "Liên đoàn Bóng đá (Anh)", rn="(n) added")
+V(6, "gender equality", "n", "/ˌdʒendər iˈkwɒləti/", "bình đẳng giới")
+V(6, "kindergarten", "n", "/ˈkɪndəɡɑːtn/", "trường mẫu giáo", family="kindergarten teacher (n) /ˈkɪndəɡɑːtn ˌtiːtʃə(r)/ – giáo viên mẫu giáo")
+V(6, "lead", "v", "/liːd/", "lãnh đạo, dẫn dắt", family="""
+leading (a) /ˈliːdɪŋ/ – hàng đầu, dẫn đầu
+leader (n) /ˈliːdə(r)/ – người lãnh đạo
+leadership (n) /ˈliːdəʃɪp/ – khả năng / vai trò lãnh đạo""")
+V(6, "low-paying", "a", "/ˌləʊ ˈpeɪɪŋ/", "trả lương thấp")
+V(6, "medical school", "n", "/ˈmedɪkl skuːl/", "trường y", family="""
+medical (a) /ˈmedɪkəl/ – (thuộc) y tế, y khoa
+medicine (n) /ˈmedəsən/ or /ˈmedsən/ – thuốc; y học""", rn="Meanings of 'medical' and 'medicine' were blank: drafted by Claude – please check")
+V(6, "parachute", "v", "/ˈpærəʃuːt/", "nhảy dù", family="parachutist (n) /ˈpærəʃuːtɪst/ – người nhảy dù")
+V(6, "secretary", "n", "/ˈsekrətri/", "thư ký")
+V(6, "skill", "n", "/skɪl/", "kỹ năng", family="""
+skilful (a) /ˈskɪlfl/ – khéo léo
+skilled (a) ≠ unskilled (a) /skɪld/ – lành nghề ≠ không có tay nghề""")
+V(6, "surgeon", "n", "/ˈsɜːdʒən/", "bác sĩ phẫu thuật", family="surgery (n) /ˈsɜːdʒəri/ – phẫu thuật",
+  notes="do/perform/carry out surgery – tiến hành phẫu thuật")
+V(6, "treat", "v", "/triːt/", "đối xử; điều trị", family="treatment (n) /ˈtriːtmənt/ – sự đối xử; sự điều trị")
+V(6, "trip", "n", "/trɪp/", "chuyến đi", notes="""
+trip to
+go on / take a trip""")
+V(6, "victim", "n", "/ˈvɪktɪm/", "nạn nhân")
+V(6, "violent ≠ non-violent", "a", "/ˈvaɪələnt/", "bạo lực ≠ phi bạo lực", family="""
+violently (adv) /ˈvaɪələntli/ – một cách bạo lực
+violence (n) ≠ non-violence (n) /ˈvaɪələns/ – bạo lực ≠ phi bạo lực
+violate (v) /ˈvaɪəleɪt/ – vi phạm, xâm phạm
+violation (n) /ˌvaɪəˈleɪʃən/ – sự vi phạm, sự xâm phạm
+violator (n) – người vi phạm""", notes="""
+violence against
+domestic violence /dəˌmestɪk ˈvaɪələns/ – bạo lực gia đình""", rn="IPA column was one line lower than the words: lined up")
