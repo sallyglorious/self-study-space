@@ -10,7 +10,7 @@ How it is built:
 
 - **The website** is `index.html`, published with GitHub Pages.
 - **Sign-in and progress** use the Apps Script in `apps-script/Code.gs`, which runs inside the teacher's private Google Sheet (Students, Progress and Saved tabs). Student emails are never stored in this repository.
-- **Content source** is in `source/`. `build.py` turns the `content_*.py` files, the practice files in `source/practice/` and `template.html` into the page. `config.json` holds the Apps Script web-app URL.
+- **Content source** is in `source/`. `build.py` turns the `content_*.py` files, the diagrams in `source/diagrams/`, the practice files in `source/practice/` and `template.html` into the page. `config.json` holds the Apps Script web-app URL.
 
 Practice questions:
 

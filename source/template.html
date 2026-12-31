@@ -295,6 +295,21 @@ details.topic[open] summary::after{transform:rotate(-135deg)}
 .sec table{border-collapse:collapse;min-width:520px;width:100%;font-size:15px}
 .sec th,.sec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .sec th{font-family:Lexend,sans-serif;font-weight:500;background:var(--soft)}
+.sec b.imp,.sec .eg b.imp{color:var(--warn)}
+.dg{--dgg:light-dark(#2f7d1e,#86d873);--dgr:light-dark(#b8145a,#ff86b5);--dgk:light-dark(#4b5563,#a9c0d4);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;max-width:760px}
+.dg svg{display:block;width:100%;height:auto;font-family:Lexend,sans-serif;fill:var(--ink)}
+.dg .g{fill:var(--dgg);color:var(--dgg)}.dg .r{fill:var(--dgr);color:var(--dgr)}
+.dg .tk text,.dg .pl text,.dg .lb text{text-anchor:middle}
+.dg .tk{font-size:15.5px;font-weight:700}.dg .sb{font-size:9px}.dg .pl{font-size:10px}.dg .rw{font-size:10.5px}
+.dg .lb{font:italic 8px "Be Vietnam Pro",sans-serif}
+.dg .ln path{fill:none;stroke-width:1.1}.dg .ln .k{stroke:var(--dgk)}.dg .ln .g{stroke:var(--dgg)}.dg .ln .r{stroke:var(--dgr)}
+.dg .hk{fill:var(--dgk)}.dg .hg{fill:var(--dgg)}.dg .hr{fill:var(--dgr)}
+.dg .adv-order{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.dg .ti{color:var(--blue-ink);font-family:Lexend,sans-serif}
+.dg .cols{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 5px;margin-top:8px;font-size:14px;text-align:center;line-height:1.3}
+.dg .c{display:grid;grid-template-columns:auto auto;column-gap:5px;align-items:end;justify-items:center}
+.dg .c u{text-decoration:none}.dg .c i{font-style:normal;grid-column:-2;margin-top:4px;white-space:nowrap}.dg .c b{grid-column:-2}.dg .c u{grid-column:1;grid-row:1}
+@media(max-width:600px){.dg{padding:12px 8px}.dg .lb{font-size:11.5px}.dg .rw{font-size:11.5px}.dg .ln path{stroke-width:1.4}.dg .cols{justify-content:flex-start;gap:12px 8px}}
 .hidden-adv{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:15px;padding:12px 0}
 </style>
 <section id="v-grammar" class="page" hidden><div class="wrap">
@@ -805,7 +820,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------- grammar ---------- */
 function inline(s) {
-  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/!!([^!]+)!!/g, '<b class="imp">$1</b>');
 }
 function md(text) {
   const L = text.split('\n'); let h = '', i = 0;
@@ -813,6 +828,7 @@ function md(text) {
   while (i < L.length) {
     const l = L[i].trim();
     if (!l) { i++; continue; }
+    if (l.startsWith('@diagram ')) { h += C.diagrams[l.slice(9).trim()] || ''; i++; continue; }
     if (l.startsWith('|')) {
       const rows = []; while (i < L.length && L[i].trim().startsWith('|')) rows.push(cells(L[i++]));
       h += `<div class="scroll"><table><thead><tr>${rows[0].map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;

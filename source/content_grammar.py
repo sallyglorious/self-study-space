@@ -4,6 +4,8 @@
 #   | a | b |   table row (first row = header)
 #   E.g.: ...   example           → ...    follow-on example / result
 #   > text      highlighted note  `...`    formula      **...** bold
+#   !!...!!     important point (red)
+#   @diagram x  the diagram in diagrams/x.html
 #   any other line = paragraph
 
 GRAMMAR = []
@@ -403,13 +405,8 @@ G(6, T, "Modals and their uses", """
 | **will / would** | future | More schools **will be built** for girls. |
 """, rn="Hexagon diagram on page 1 rewritten as a table")
 G(6, T, "From active to passive", """
-`(A): S(A) + modal + V0 + O`
-`(P): S(P) + modal + be + V3/ed + (by O)`
-E.g.: The students **must water** the plants.
-→ The plants **must be watered** by the students.
-- Order of adverbs: `S + modal + be + V3/ed + (adv of manner) + (adv of place) + (by O) + (adv of time)`
-E.g.: The plants must be watered **carefully in the garden by the students every day**.
-""", rn="Diagram on page 2 rewritten as formula lines; V1 written as V0 to match your other notes")
+@diagram passive-modals
+""", rn="Arrow diagram on page 2, redrawn in source/diagrams/passive-modals.html")
 G(6, T, "Negative forms", """
 `S + negative modal + be + V3/ed`
 | Modal | Negative form | Meaning |
@@ -422,13 +419,13 @@ G(6, T, "Negative forms", """
 | **need to** | needn't, don't / doesn't / didn't need to | not necessary |
 """, rn="'shall not' row and the (present…, past…) notes removed (teacher, 31 Dec)")
 G(6, T, "Rules to remember", """
-- Nếu S(A) là people / someone / somebody / no one / nobody hoặc đại từ nhân xưng (I / you / we / they / he / she / it), ta **bỏ "by O"**.
-- Nếu S(A) là no one / nobody, ta **thêm "not"** vào động từ bị động.
-E.g.: No one should treat girls unfairly.
-→ Girls **should not be treated** unfairly.
-- Với **động từ có 2 tân ngữ** (e.g., give, send, offer, provide…), nếu O(thing) trở thành chủ ngữ, ta cần **thêm giới từ** (thường là to hoặc for) trước O(person).
+- Nếu S(A) là people / someone / somebody / no one / nobody hoặc đại từ nhân xưng (I / you / we / they / he / she / it), ta !!bỏ "by O"!!.
+- Nếu S(A) là no one / nobody, ta !!thêm "not"!! vào động từ bị động.
+E.g.: !!No!! one should treat girls unfairly.
+→ Girls **should** !!not!! **be treated** unfairly.
+- Với **động từ có 2 tân ngữ** (e.g., give, send, offer, provide…), nếu O(thing) trở thành chủ ngữ, ta cần !!thêm giới từ!! (thường là !!to!! hoặc !!for!!) trước O(person).
 E.g.: Companies must offer women equal pay.
-→ Equal pay **must be offered to** women by companies.
+→ Equal pay **must be offered** !!to!! women by companies.
 → Women **must be offered** equal pay by companies.
 """)
 G(6, T, "Common phrases and their modals", """
