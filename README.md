@@ -4,7 +4,7 @@ Self-practice website for Global Success 10 (Units 2–6):
 
 - **Review mode**: vocabulary and phrase flashcards and grammar notes (Units 2–6).
 - **Practice mode**: question types I–XI for Units 2–5, with tips in Vietnamese ("Cách làm bài") and an explanation for every answer. Reading comprehension (IX, X) shows tips only; its passages are kept for Exam mode (`source/practice/exam_reserve.json`). Two reference pages open from the tips: *How to form a word* and *Phrasal verbs & idioms*.
-- **Exam mode**: full papers with a 60-minute clock, automatic hand-in, a mark out of 10 and answer checking. **The papers and their answer keys are not in this repository** – see below.
+- **Exam mode**: full papers with a clock (each paper sets its own time), automatic hand-in, a mark out of 10 and answer checking. **The papers and their answer keys are not in this repository** – see below.
 - Game mode is coming.
 
 How it is built:
@@ -17,6 +17,7 @@ Exam papers:
 
 - Papers and keys are in `Exams.gs`, a second script file that only the teacher keeps, next to `Code.gs` in the Google Sheet's Apps Script. Never commit it here: this repository is public.
 - The site asks the script for a paper after the email check. The script starts the clock, marks the paper and adds a row to the *Exam results* tab.
+- Each paper sets its own `minutes`. A part can have `head`, `text` (lines starting with • become a list) and `source`. An arrangement question can have `lead` and `tail` lines for a letter's opening and closing.
 - To add or change a paper, edit `Exams.gs`, then Deploy → Manage deployments → pencil → New version → Deploy.
 
 Practice questions:

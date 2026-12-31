@@ -1218,7 +1218,8 @@ function optsHTML(q, ans, item) {
 }
 function examQ(q, ans, item) {
   let h = '';
-  if (q.lines) h += `<div class="qlines">${q.lines.map((l, k) => `<div><b>${'abcdef'[k]}.</b> ${fmt(l)}</div>`).join('')}</div>`;
+  const hd = a => (a || []).map(l => `<div class="hd">${fmt(l)}</div>`).join('');   // a letter's opening and closing lines
+  if (q.lines) h += `<div class="qlines">${hd(q.lead)}${q.lines.map((l, k) => `<div><b>${'abcdef'[k]}.</b> ${fmt(l)}</div>`).join('')}${hd(q.tail)}</div>`;
   else if (q.stem) h += `<p class="st">${blankTxt(q.stem)}${q.word ? ` <span class="kw">${esc(q.word)}</span>` : ''}</p>`;
   if (q.prompt) h += `<p class="prompt">→ ${esc(q.prompt)} …</p>`;
   if (item && !String(ans || '').trim()) h += '<p class="none">You left this blank.</p>';
@@ -1238,7 +1239,9 @@ function audioHTML(url) {
 function paperHTML(p, ans, items) {
   return p.parts.map(x => {
     let psg = '';
-    if (x.text) psg = `<div class="psg"><div class="ptx">${x.text.split(/\n\s*\n/).map(t => `<p>${blankTxt(t).replace(/\((\d+)\) ______/g, (m, n) => { const q = x.qs.find(o => o.n === +n); return q ? `<span data-gap="${n}">${gapTxt(n, optOf(q, items ? items[n].ans : ans[n]))}</span>` : m; })}</p>`).join('')}</div></div>`;
+    const txt = t => blankTxt(t).replace(/\((\d+)\) ______/g, (m, n) => { const q = x.qs.find(o => o.n === +n); return q ? `<span data-gap="${n}">${gapTxt(n, optOf(q, items ? items[n].ans : ans[n]))}</span>` : m; });
+    const par = t => /^•/.test(t) ? `<ul>${t.split('\n').map(l => `<li>${txt(l.replace(/^•\s*/, ''))}</li>`).join('')}</ul>` : `<p>${txt(t)}</p>`;
+    if (x.text) psg = `<div class="psg"><div class="ptx">${x.text.split(/\n\s*\n/).map(par).join('')}</div>${x.source ? `<div class="src">[${esc(x.source)}]</div>` : ''}</div>`;
     return `<section class="xpart"><h3>${esc(x.title)}</h3><p class="xin">${fmt(x.instr)}</p>${x.audio ? audioHTML(x.audio) : ''}${x.head ? `<p class="xhead">${esc(x.head)}</p>` : ''}${psg}${x.qs.map(q => examQ(q, ans[q.n], items && items[q.n])).join('')}</section>`;
   }).join('');
 }
