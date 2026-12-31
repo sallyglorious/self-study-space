@@ -9,6 +9,7 @@ UNITS = [
     dict(n=3, title="Music"),
     dict(n=4, title="For a Better Community"),
     dict(n=5, title="Inventions"),
+    dict(n=6, title="Gender Equality"),
 ]
 
 def assign_ids(rows, prefix):

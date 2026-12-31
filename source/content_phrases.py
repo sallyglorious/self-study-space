@@ -1,4 +1,4 @@
-# Phrases, phrasal verbs, collocations and paraphrase structures, Units 2-5
+# Phrases, phrasal verbs, collocations and paraphrase structures, Units 2-6
 # One entry = one flashcard. phrase/meaning can be multi-line.
 
 PHRASES = []
@@ -171,3 +171,45 @@ P(5, """It is useless/pointless to V0…
 = There's no point in Ving…""", "vô ích (khi làm gì)", rn="Diacritics added")
 P(5, """It takes/took + O + [time] + to V0…
 = S + spend(s)/spent + [time] + Ving…""", "ai đó mất bao lâu để làm gì", rn=DRAFT)
+
+# ---------------- UNIT 6 ----------------
+P(6, "be/work under pressure", "chịu áp lực/làm việc dưới áp lực")
+P(6, "carry (serious health) risks", "mang đến rủi ro (sức khỏe nghiêm trọng)")
+P(6, "draw…interests", "thu hút sự quan tâm")
+P(6, "dream comes true", "ước mơ trở thành hiện thực")
+P(6, "focus on", "tập trung vào")
+P(6, "give back to the community", "đóng góp lại cho cộng đồng")
+P(6, "give birth (to sb)", "have a baby")
+P(6, """give sb equal rights
+promote/achieve gender equality""", """trao cho ai quyền bình đẳng
+thúc đẩy/đạt được bình đẳng giới""")
+P(6, "improve sb's fitness", "cải thiện thể lực của ai")
+P(6, """offer sb sth
+offer sth to sb
+provide sb with sth
+provide sth to sb""", "cung cấp, đem lại cho ai cái gì")
+P(6, "perform an operation on sb", "thực hiện ca phẫu thuật cho ai")
+P(6, "protect sb from/against sth", "bảo vệ ai khỏi điều gì")
+# Row 13 of the file (job / career / labour / work) is one card per word
+P(6, """job opportunities
+job/labor market
+job vacancy
+job security""", """cơ hội việc làm
+thị trường lao động
+vị trí tuyển dụng
+sự ổn định việc làm""")
+P(6, """career choices
+career advancement
+career ladder""", """lựa chọn nghề nghiệp
+sự thăng tiến trong sự nghiệp
+nấc thang sự nghiệp""")
+P(6, """child labour
+manual labour
+labour force""", """lao động trẻ em
+lao động chân tay
+lực lượng lao động""")
+P(6, """flexible working hours
+working conditions
+work-life balance""", """giờ làm việc linh hoạt
+điều kiện làm việc
+cân bằng giữa công việc cuộc sống""")
